@@ -2,8 +2,8 @@ cmake_minimum_required(VERSION 3.30)
 project(SDLRe  LANGUAGES CXX)
 
 set(CXX_STANDARD 20)
-set(CXX_STANdARF_REQUIRED OFF)
-set(CXX_EXTENTIONS OFF)
+set(CXX_STANDARD_REQUIRED OFF)
+set(CXX_EXTENSIONS OFF)
 find_package(SDL2 REQUIRED)
 find_package(SDL2_image REQUIRED)
 

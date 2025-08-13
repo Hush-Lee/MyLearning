@@ -27,13 +27,13 @@ int creatTiemrFd(){
 }
 
 struct timespec howMuchTimeFromNow(Timestamp when){
-	int64_t microseconds=when.microSecondSinceEpoch()-Timestamp::now().microSecondSinceEpoch();
+	int64_t microseconds=when.microSecondsSinceEpoch()-Timestamp::now().microSecondsSinceEpoch();
 	if(microseconds<100){
 		microseconds=100;
 	}
 	struct timespec ts;
-	ts.tv_sec=static_cast<time_t>(microseconds/Timestamp::kMicrosecondsPerSecond);
-	ts.tv_nsec=static_cast<long>((microseconds%Timestamp::kMicrosecondsPerSecond)*1000);
+	ts.tv_sec=static_cast<time_t>(microseconds/Timestamp::kMicroSecondsPerSecond);
+	ts.tv_nsec=static_cast<long>((microseconds%Timestamp::kMicroSecondsPerSecond)*1000);
 	return ts;
 }
 

@@ -9,7 +9,7 @@ CountDownLatch::CountDownLatch(int count):
 }
 void CountDownLatch::wait(){
 	std::unique_lock<std::mutex>lk(mutex_);
-	condition_.wait(lk,count_<=0);
+	condition_.wait(lk,[this](){return this->count_<=0;});
 }
 void CountDownLatch::countDown(){
 	std::lock_guard<std::mutex>lg(mutex_);

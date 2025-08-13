@@ -1,6 +1,7 @@
 #include "EventLoopThreadPool.hpp"
 #include "Classes.hpp"
 #include "EventLoopThread.hpp"
+#include <EventLoop.hpp>
 #include <cassert>
 #include <cstddef>
 #include <cstdio>
@@ -24,7 +25,7 @@ void EventLoopThreadPool::start(const ThreadInitCallback& cb){
 	started_=true;
 	for(int i=0;i<numThreads_;++i){
 		char buf[name_.size()+32];
-		snprintf(buf,buf.size(), "%s%d",name_.c_str(),i);
+		snprintf(buf,sizeof(buf), "%s%d",name_.c_str(),i);
 		EventLoopThread *t=new EventLoopThread(cb,buf);
 		threads_.push_back(std::unique_ptr<EventLoopThread>(t));
 		loops_.push_back(t->startLoop());
@@ -53,7 +54,7 @@ EventLoop* EventLoopThreadPool::getLoopForHash(size_t hashCode){
 	baseLoop_->assertInLoopThread();
 	EventLoop* loop=baseLoop_;
 	if(!loops_.empty()){
-		loop=loops_.[hashCode%loops_.size()];
+		loop=loops_[hashCode%loops_.size()];
 	}
 	return loop;
 }

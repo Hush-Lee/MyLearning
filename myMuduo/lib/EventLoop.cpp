@@ -1,4 +1,4 @@
-#include "EventLoop.hpp"
+#include <EventLoop.hpp>
 #include <algorithm>
 #include <cassert>
 #include <mutex>
@@ -8,15 +8,15 @@
 #include <unistd.h>
 #include <utility>
 #include <vector>
-#include "Callback.hpp"
-#include "CurrentThread.hpp"
-#include "Logging.hpp"
-#include "Poller.hpp"
-#include "TimerQueue.hpp"
-#include "Channel.hpp"
-#include "Timestamp.hpp"
-#include "SocketOps.hpp"
-#include "TimerId.hpp"
+#include <Callback.hpp>
+#include <CurrentThread.hpp>
+#include <Logging.hpp>
+#include <Poller.hpp>
+#include <TimerQueue.hpp>
+#include <Channel.hpp>
+#include <Timestamp.hpp>
+#include <SocketOps.hpp>
+#include <TimerId.hpp>
 namespace {
 
 thread_local EventLoop* t_loopInThisThread=0;
@@ -51,7 +51,7 @@ EventLoop::EventLoop():
 	eventHandling_(false),
 	callingPendingFunctors_(false),
 	iteration_(0),
-	threadId_(tid()),
+	threadId_(CurrentThread::tid()),
 	poller_(Poller::newDefaultPoller(this) ),
 	timerQueue_(new TimerQueue(this)),
 	wakeupFd_(creatEventfd()),
@@ -69,7 +69,7 @@ EventLoop::EventLoop():
 }
 
 EventLoop::~EventLoop(){
-	LOG_DEBUG<<"EventLoop "<<this<<" of thread "<<threadId_<<" destructs in thread "<<tid();
+	LOG_DEBUG<<"EventLoop "<<this<<" of thread "<<threadId_<<" destructs in thread "<<CurrentThread::tid();
 	wakeupChannel_->disableAll();
 	wakeupChannel_->remove();
 	::close(wakeupFd_);
@@ -177,7 +177,7 @@ bool EventLoop::hasChannel(Channel*channel){
 void EventLoop::abortNotInLoopThread(){
 	LOG_FATAL<<"EventLoop::abortNotInLoopThread - EventLoop "<<this
 		<<" was created in threadId_ = "<<threadId_
-		<<",current thread id = "<<tid();
+		<<",current thread id = "<<CurrentThread::tid();
 }
 
 void EventLoop::wakeup(){

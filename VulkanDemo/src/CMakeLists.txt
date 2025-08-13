@@ -6,7 +6,12 @@ target_include_directories(VulkanDemo PRIVATE
     ${CMAKE_SOURCE_DIR}/include
 )
 
+
+
 target_link_libraries(VulkanDemo PRIVATE
-    VulkanDemoLib
+	Vulkan::Vulkan	
+	SDL2::SDL2
+
+#	VulkanDemoLib
 )
 

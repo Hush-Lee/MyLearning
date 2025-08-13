@@ -3,7 +3,7 @@
 //
 // Author: Shuo Chen (chenshuo at chenshuo dot com)
 
-#include "LogStream.hpp"
+#include <LogStream.hpp>
 #include <string>
 
 #include <algorithm>
@@ -215,22 +215,22 @@ void FixedBuffer<SIZE>::cookieEnd()
 
 void LogStream::staticCheck()
 {
-  static_assert(kMaxNumericSize - 10 > std::numeric_limits<double>::digits10,
-                "kMaxNumericSize is large enough");
-  static_assert(kMaxNumericSize - 10 > std::numeric_limits<long double>::digits10,
-                "kMaxNumericSize is large enough");
-  static_assert(kMaxNumericSize - 10 > std::numeric_limits<long>::digits10,
-                "kMaxNumericSize is large enough");
-  static_assert(kMaxNumericSize - 10 > std::numeric_limits<long long>::digits10,
-                "kMaxNumericSize is large enough");
+  static_assert(kMaxNumberSize - 10 > std::numeric_limits<double>::digits10,
+                "kMaxNumberSize is large enough");
+  static_assert(kMaxNumberSize - 10 > std::numeric_limits<long double>::digits10,
+                "kMaxNumberSize is large enough");
+  static_assert(kMaxNumberSize - 10 > std::numeric_limits<long>::digits10,
+                "kMaxNumberSize is large enough");
+  static_assert(kMaxNumberSize - 10 > std::numeric_limits<long long>::digits10,
+                "kMaxNumberSize is large enough");
 }
 
 template<typename T>
 void LogStream::formatInteger(T v)
 {
-  if (buffer_.avail() >= kMaxNumericSize)
+  if (buffer_.avail() >= kMaxNumberSize)
   {
-    size_t len = convert(buffer_.current(), v);
+    size_t len = convert<T>(const_cast<char*>(buffer_.current()), v);
     buffer_.add(len);
   }
 }
@@ -286,9 +286,9 @@ LogStream& LogStream::operator<<(unsigned long long v)
 LogStream& LogStream::operator<<(const void* p)
 {
   uintptr_t v = reinterpret_cast<uintptr_t>(p);
-  if (buffer_.avail() >= kMaxNumericSize)
+  if (buffer_.avail() >= kMaxNumberSize)
   {
-    char* buf = buffer_.current();
+    char* buf = const_cast<char*>(buffer_.current());
     buf[0] = '0';
     buf[1] = 'x';
     size_t len = convertHex(buf+2, v);
@@ -300,9 +300,9 @@ LogStream& LogStream::operator<<(const void* p)
 // FIXME: replace this with Grisu3 by Florian Loitsch.
 LogStream& LogStream::operator<<(double v)
 {
-  if (buffer_.avail() >= kMaxNumericSize)
+  if (buffer_.avail() >= kMaxNumberSize)
   {
-    int len = snprintf(buffer_.current(), kMaxNumericSize, "%.12g", v);
+    int len = snprintf(const_cast<char*>(buffer_.current()), kMaxNumberSize, "%.12g", v);
     buffer_.add(len);
   }
   return *this;

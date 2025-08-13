@@ -1,4 +1,5 @@
 #include "EventLoopThread.hpp"
+#include <EventLoop.hpp>
 #include <cassert>
 #include <condition_variable>
 #include <functional>
@@ -25,7 +26,7 @@ EventLoop* EventLoopThread::startLoop(){
 	thread_.start();
 	EventLoop*loop=nullptr;
 	std::unique_lock<std::mutex>ul(mutex_);
-	cond_.wait(ul,loop_!=nullptr);
+	cond_.wait(ul,[this](){return this->loop_!=nullptr;});
 	loop=loop_;
 	return loop;
 }
@@ -43,5 +44,5 @@ void EventLoopThread::threadFunc(){
 	}
 	loop.loop();
 	std::lock_guard<std::mutex>lg(mutex_);
-	loop=nullptr;
+	loop_=nullptr;
 }

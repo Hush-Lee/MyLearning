@@ -53,10 +53,6 @@ void test_async(){
 	print("primes: {} {:.3}\n",pt.count,pt.dur);
 }
 
-
-
-
-
 void test_thread(char** argv){
 	test_async();
 	std::thread t1(fthread,1);

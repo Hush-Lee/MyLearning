@@ -12,6 +12,7 @@
 #include <functional>
 #include <sys/socket.h>
 #include <memory>
+#include <TimerId.hpp>
 const int Connector::kMaxRetryDelayMs;
 
 Connector::Connector(EventLoop*loop,const InetAddress& serverAddr):loop_(loop),
@@ -56,7 +57,7 @@ void Connector::stopInLoop(){
 
 void Connector::connect(){
 	int sockfd=sockets::createNonblockingOrDie(serverAddr_.family());
-	int ret=sockets::connect(sockfd,serverAddr_.getSockAddr);
+	int ret=sockets::connect(sockfd,serverAddr_.getSockAddr());
 	int savedError=(ret==0)?0:errno;
 	switch (savedError) {
 		case 0:

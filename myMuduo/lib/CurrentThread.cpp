@@ -3,7 +3,7 @@
 //
 // Author: Shuo Chen (chenshuo at chenshuo dot com)
 
-#include "muduo/base/CurrentThread.h"
+#include <CurrentThread.hpp>
 
 #include <cxxabi.h>
 #include <execinfo.h>

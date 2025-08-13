@@ -5,10 +5,10 @@
 #include <nlohmann/json.hpp>
 #include <nlohmann/json_fwd.hpp>
 #include <string>
-void checkJson(nlohmann::json j){
-	if(j.empty()){
-		std::cerr<<"empty json,break";
-	}
+void checkJson(nlohmann::json j) {
+  if (j.empty()) {
+    std::cerr << "empty json,break";
+  }
 }
 SDL_Texture *TextureManager::LoadTexture(const std::string &file,
                                          SDL_Renderer *renderer) {
@@ -32,7 +32,10 @@ void TextureManager::initTexture(SDL_Renderer *renderer) {
   in >> config;
   checkJson(config);
   for (auto &p : config["Part"]) {
-    mapElement_.insert({p.get<std::string>(),LoadTexture(config["Texture"][p.get<std::string>()].get<std::string>(),renderer)});
+    mapElement_.insert(
+        {p.get<std::string>(),
+         LoadTexture(config["Texture"][p.get<std::string>()].get<std::string>(),
+                     renderer)});
   }
   in.close();
   std::ifstream fin("assets/Role.json");
@@ -46,7 +49,9 @@ void TextureManager::initTexture(SDL_Renderer *renderer) {
     checkJson(p);
     auto key = p.get<std::string>();
     roleElement_.insert(
-        {key, LoadTexture(config["Texture"][p.get<std::string>()].get<std::string>(), renderer)});
+        {key,
+         LoadTexture(config["Texture"][p.get<std::string>()].get<std::string>(),
+                     renderer)});
   }
   fin.close();
 }

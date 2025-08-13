@@ -1,0 +1,10 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/cmake_install.cmake",
+		"/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib/cmake_install.cmake",
+		"/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/src/cmake_install.cmake",
+		"/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/test/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
