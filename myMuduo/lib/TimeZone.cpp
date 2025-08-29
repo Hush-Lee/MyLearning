@@ -20,7 +20,7 @@
 #include <stdint.h>
 #include <stdio.h>
 
-
+using std::string;
 struct TimeZone::Data
 {
   struct Transition
@@ -296,7 +296,7 @@ DateTime BreakTime(int64_t t)
     seconds += kSecondsPerDay;
     --days;
   }
-  detail::fillHMS(seconds, &dt);
+  fillHMS(seconds, &dt);
   Date date(days + Date::kJulianDayOf1970_01_01);
   Date::YearMonthDay ymd = date.yearMonthDay();
   dt.year = ymd.year;
@@ -431,7 +431,7 @@ TimeZone TimeZone::UTC()
 TimeZone TimeZone::loadZoneFile(const char* zonefile)
 {
   std::unique_ptr<Data> data(new Data);
-  if (!detail::readTimeZoneFile(zonefile, data.get()))
+  if (!readTimeZoneFile(zonefile, data.get()))
   {
     data.reset();
   }
@@ -459,7 +459,7 @@ struct DateTime TimeZone::toLocalTime(int64_t seconds, int* utcOffset) const
 
   if (local)
   {
-    localTime = detail::BreakTime(seconds + local->utcOffset);
+    localTime =BreakTime(seconds + local->utcOffset);
     if (utcOffset)
     {
       *utcOffset = local->utcOffset;
@@ -484,7 +484,7 @@ int64_t TimeZone::fromLocalTime(const struct DateTime& localtime, bool postTrans
 
 DateTime TimeZone::toUtcTime(int64_t secondsSinceEpoch)
 {
-  return detail::BreakTime(secondsSinceEpoch);
+  return BreakTime(secondsSinceEpoch);
 }
 
 int64_t TimeZone::fromUtcTime(const DateTime& dt)

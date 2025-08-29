@@ -20,7 +20,7 @@ public:
 		assert(readableBytes()==0);
 		assert(prependableBytes()==kCheapPrepend);
 		}
-	static const int kCheapPrepend=8;
+	static const size_t kCheapPrepend=8;
 	static const size_t kInitialiSize=1024;
 
 	void swap(Buffer &rhs){
@@ -39,6 +39,11 @@ public:
 	void retrieveAll(){
 		writeIndex_=kCheapPrepend;
 		readIndex_=kCheapPrepend;
+	}
+	void retrieveUntil(const char* end){
+		assert(peek()<=end);
+		assert(end<=beginWrite());
+		retrieve(end-peek());
 	}
 
 	std::string retrieveAsString(size_t len){

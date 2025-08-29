@@ -42,7 +42,7 @@ public:
 
 	void setContext(const std::any& context){context_=context;}
 	const std::any getContext()const{return context_;}
-	const std::any* getMutableContext(){
+	std::any* getMutableContext(){
 		return &context_;
 	}
 
@@ -68,6 +68,7 @@ public:
 
 private:
 	enum StateE{kDisconnected,kConnecting,kConnected,kDisconnecting};
+	//状态转移变量
 	void handleRead(Timestamp reciveTime);
 	void handleWrite();
 	void handleClose();
@@ -95,11 +96,11 @@ private:
 	WriteCompleteCallback writeCompleteCallback_;
 	HighWaterMarkCallback highWaterMarkCallback_;
 	CloseCallback closeCallback_;
-	size_t hightWaterMark_;
+	size_t highWaterMark_;
 	Buffer inputBuffer_;
 	Buffer outputBuffer_;
 
 	std::any context_;
 
-	using TcpConnectionPtr=std::shared_ptr<TcpConnection>;
+	using TcpConnectionPtr=std::shared_ptr<TcpConnection>;//shared_ptr管理连接
 	};

@@ -152,3 +152,6 @@ int Thread::join(){
 	return pthread_join(pthreadId_,nullptr);
 }
 
+bool Thread::started()const{
+	return started_;
+}

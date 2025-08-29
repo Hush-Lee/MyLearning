@@ -3,7 +3,7 @@
 #include <functional>
 class TcpConnection;
 class Buffer;
-class TimeStamp;
+class Timestamp;
 
 using std::placeholders::_1;
 using std::placeholders::_2;
@@ -18,4 +18,10 @@ using WriteCompleteCallback=std::function<void(const TcpConnectionPtr&)>;
 using HighWaterMarkCallback=std::function<void(const TcpConnectionPtr&,size_t)>;
 using DefalutConnectionCallback=std::function<void(const TcpConnectionPtr&)>;
 
-using MessageCallback=std::function<void(const TcpConnectionPtr&,Buffer*,TimeStamp)>;
+using MessageCallback=std::function<void(const TcpConnectionPtr&,Buffer*,Timestamp)>;
+namespace muduo{
+void defaultConnectionCallback(const TcpConnectionPtr& conn);
+void defaultMessageCallback(const TcpConnectionPtr& conn,
+                            Buffer* buffer,
+                            Timestamp receiveTime);
+}

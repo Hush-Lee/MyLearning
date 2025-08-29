@@ -37,10 +37,8 @@ struct Date::YearMonthDay getYearMonthDay(int julianDayNumber)
   ymd.year = b * 100 + d - 4800 + (m / 10);
   return ymd;
 }
-const int Date::kJulianDayOf1970_01_01 = detail::getJulianDayNumber(1970, 1, 1);
+const int Date::kJulianDayOf1970_01_01 =getJulianDayNumber(1970, 1, 1);
 
-using namespace muduo;
-using namespace muduo::detail;
 
 Date::Date(int y, int m, int d)
   : julianDayNumber_(getJulianDayNumber(y, m, d))
@@ -55,7 +53,7 @@ Date::Date(const struct tm& t)
 {
 }
 
-string Date::toIsoString() const
+std::string Date::toIsoString() const
 {
   char buf[32];
   YearMonthDay ymd(yearMonthDay());

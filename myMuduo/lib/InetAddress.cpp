@@ -1,7 +1,7 @@
 #include "InetAddress.hpp"
 #include "Classes.hpp"
 #include "Endian.hpp"
-#include "SocketOps.hpp"
+#include <SocketOps.hpp>
 #include "Logging.hpp"
 #include <netdb.h>
 #include <cassert>
@@ -12,7 +12,7 @@
 #include <string>
 #include <string_view>
 #include <sys/socket.h>
-
+#include <SocketOps.hpp>
 
 #pragma GCC diagnostic ignored "-Wold-style-cast"//这段代码告诉编译器后面出现c风格转换不再报错
 static const in_addr_t kInaddrAny= INADDR_ANY;
@@ -53,7 +53,7 @@ InetAddress::InetAddress(std::string_view ip,uint16_t portArg,bool ipv6){
 	}
 }
 
-std::string InetAddress::toPortIp()const{
+std::string InetAddress::toIpPort()const{
 	char buf[64];
 	sockets::toIpPort(buf, sizeof(buf),getSockAddr());
 	return buf;

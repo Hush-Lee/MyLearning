@@ -3,6 +3,7 @@
 #include <netinet/in.h>	
 #include <sys/socket.h>
 #include <string_view>
+#include<SocketOps.hpp>
 
 const struct sockaddr* sockaddr_cast(const struct sockaddr_in6* addr);
 
@@ -16,8 +17,8 @@ public:
 	sa_family_t family()const{return addr_.sin_family;}
 	uint16_t port()const;
 	std::string toIp()const;
-	std::string toPortIp()const;
-	const struct sockaddr* getSockAddr()const{return sockaddr_cast(&addr6_);}
+	std::string toIpPort()const;
+	const struct sockaddr* getSockAddr()const{return sockets::sockaddr_cast(&addr6_);}
 	void setSockAddrInet6(const struct sockaddr_in6&addr){addr6_=addr;}
 
 	uint32_t ipv4NetEndian()const;

@@ -68,7 +68,7 @@ private:
 	int        index_; // used by Poller.
 	bool       logHup_;
 
-	std::unique_ptr<void> tie_;
+	std::weak_ptr<void> tie_;
 	bool tied_;
 	bool eventHandling_;
 	bool addedToLoop_;

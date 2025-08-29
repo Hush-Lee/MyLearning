@@ -1,0 +1,2 @@
+/usr/bin/ar qc libHTTP_LIB.a CMakeFiles/HTTP_LIB.dir/http/HttpContext.cpp.o CMakeFiles/HTTP_LIB.dir/http/HttpResponse.cpp.o CMakeFiles/HTTP_LIB.dir/http/HttpServer.cpp.o
+/usr/bin/ranlib libHTTP_LIB.a

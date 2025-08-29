@@ -1,12 +1,12 @@
 #pragma once
-#include "Poller.hpp"
+#include <Poller.hpp>
 #include <vector>
 
 struct epoll_event;
-class EpollPoller:Poller{
+class EPollPoller:public Poller{
 public:
-	EpollPoller(EventLoop* loop);
-	~EpollPoller()override;
+	EPollPoller(EventLoop* loop);
+	~EPollPoller()override;
 	Timestamp poll(int timeoutMs,ChannelList*activeChannels)override;
 	void updateChannel(Channel* channel)override;
 	void removeChannel(Channel* channel)override;

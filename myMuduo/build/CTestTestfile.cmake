@@ -7,3 +7,4 @@
 subdirs("lib")
 subdirs("src")
 subdirs("test")
+subdirs("app")

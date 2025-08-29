@@ -156,10 +156,38 @@ lib/CMakeFiles/MUDUO_LIB.dir/CurrentThread.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/MUDUO_LIB.dir/CurrentThread.cpp.s"
 	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/CurrentThread.cpp -o CMakeFiles/MUDUO_LIB.dir/CurrentThread.cpp.s
 
+lib/CMakeFiles/MUDUO_LIB.dir/Date.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/flags.make
+lib/CMakeFiles/MUDUO_LIB.dir/Date.cpp.o: /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/Date.cpp
+lib/CMakeFiles/MUDUO_LIB.dir/Date.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/Date.cpp.o"
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT lib/CMakeFiles/MUDUO_LIB.dir/Date.cpp.o -MF CMakeFiles/MUDUO_LIB.dir/Date.cpp.o.d -o CMakeFiles/MUDUO_LIB.dir/Date.cpp.o -c /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/Date.cpp
+
+lib/CMakeFiles/MUDUO_LIB.dir/Date.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/MUDUO_LIB.dir/Date.cpp.i"
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/Date.cpp > CMakeFiles/MUDUO_LIB.dir/Date.cpp.i
+
+lib/CMakeFiles/MUDUO_LIB.dir/Date.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/MUDUO_LIB.dir/Date.cpp.s"
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/Date.cpp -o CMakeFiles/MUDUO_LIB.dir/Date.cpp.s
+
+lib/CMakeFiles/MUDUO_LIB.dir/DefaultPoller.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/flags.make
+lib/CMakeFiles/MUDUO_LIB.dir/DefaultPoller.cpp.o: /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/DefaultPoller.cpp
+lib/CMakeFiles/MUDUO_LIB.dir/DefaultPoller.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/DefaultPoller.cpp.o"
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT lib/CMakeFiles/MUDUO_LIB.dir/DefaultPoller.cpp.o -MF CMakeFiles/MUDUO_LIB.dir/DefaultPoller.cpp.o.d -o CMakeFiles/MUDUO_LIB.dir/DefaultPoller.cpp.o -c /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/DefaultPoller.cpp
+
+lib/CMakeFiles/MUDUO_LIB.dir/DefaultPoller.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/MUDUO_LIB.dir/DefaultPoller.cpp.i"
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/DefaultPoller.cpp > CMakeFiles/MUDUO_LIB.dir/DefaultPoller.cpp.i
+
+lib/CMakeFiles/MUDUO_LIB.dir/DefaultPoller.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/MUDUO_LIB.dir/DefaultPoller.cpp.s"
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/DefaultPoller.cpp -o CMakeFiles/MUDUO_LIB.dir/DefaultPoller.cpp.s
+
 lib/CMakeFiles/MUDUO_LIB.dir/EpollPoller.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/flags.make
 lib/CMakeFiles/MUDUO_LIB.dir/EpollPoller.cpp.o: /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/EpollPoller.cpp
 lib/CMakeFiles/MUDUO_LIB.dir/EpollPoller.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/EpollPoller.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/EpollPoller.cpp.o"
 	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT lib/CMakeFiles/MUDUO_LIB.dir/EpollPoller.cpp.o -MF CMakeFiles/MUDUO_LIB.dir/EpollPoller.cpp.o.d -o CMakeFiles/MUDUO_LIB.dir/EpollPoller.cpp.o -c /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/EpollPoller.cpp
 
 lib/CMakeFiles/MUDUO_LIB.dir/EpollPoller.cpp.i: cmake_force
@@ -173,7 +201,7 @@ lib/CMakeFiles/MUDUO_LIB.dir/EpollPoller.cpp.s: cmake_force
 lib/CMakeFiles/MUDUO_LIB.dir/EventLoop.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/flags.make
 lib/CMakeFiles/MUDUO_LIB.dir/EventLoop.cpp.o: /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/EventLoop.cpp
 lib/CMakeFiles/MUDUO_LIB.dir/EventLoop.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/EventLoop.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/EventLoop.cpp.o"
 	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT lib/CMakeFiles/MUDUO_LIB.dir/EventLoop.cpp.o -MF CMakeFiles/MUDUO_LIB.dir/EventLoop.cpp.o.d -o CMakeFiles/MUDUO_LIB.dir/EventLoop.cpp.o -c /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/EventLoop.cpp
 
 lib/CMakeFiles/MUDUO_LIB.dir/EventLoop.cpp.i: cmake_force
@@ -187,7 +215,7 @@ lib/CMakeFiles/MUDUO_LIB.dir/EventLoop.cpp.s: cmake_force
 lib/CMakeFiles/MUDUO_LIB.dir/EventLoopThread.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/flags.make
 lib/CMakeFiles/MUDUO_LIB.dir/EventLoopThread.cpp.o: /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/EventLoopThread.cpp
 lib/CMakeFiles/MUDUO_LIB.dir/EventLoopThread.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/EventLoopThread.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/EventLoopThread.cpp.o"
 	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT lib/CMakeFiles/MUDUO_LIB.dir/EventLoopThread.cpp.o -MF CMakeFiles/MUDUO_LIB.dir/EventLoopThread.cpp.o.d -o CMakeFiles/MUDUO_LIB.dir/EventLoopThread.cpp.o -c /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/EventLoopThread.cpp
 
 lib/CMakeFiles/MUDUO_LIB.dir/EventLoopThread.cpp.i: cmake_force
@@ -201,7 +229,7 @@ lib/CMakeFiles/MUDUO_LIB.dir/EventLoopThread.cpp.s: cmake_force
 lib/CMakeFiles/MUDUO_LIB.dir/EventLoopThreadPool.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/flags.make
 lib/CMakeFiles/MUDUO_LIB.dir/EventLoopThreadPool.cpp.o: /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/EventLoopThreadPool.cpp
 lib/CMakeFiles/MUDUO_LIB.dir/EventLoopThreadPool.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/EventLoopThreadPool.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/EventLoopThreadPool.cpp.o"
 	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT lib/CMakeFiles/MUDUO_LIB.dir/EventLoopThreadPool.cpp.o -MF CMakeFiles/MUDUO_LIB.dir/EventLoopThreadPool.cpp.o.d -o CMakeFiles/MUDUO_LIB.dir/EventLoopThreadPool.cpp.o -c /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/EventLoopThreadPool.cpp
 
 lib/CMakeFiles/MUDUO_LIB.dir/EventLoopThreadPool.cpp.i: cmake_force
@@ -215,7 +243,7 @@ lib/CMakeFiles/MUDUO_LIB.dir/EventLoopThreadPool.cpp.s: cmake_force
 lib/CMakeFiles/MUDUO_LIB.dir/Exception.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/flags.make
 lib/CMakeFiles/MUDUO_LIB.dir/Exception.cpp.o: /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/Exception.cpp
 lib/CMakeFiles/MUDUO_LIB.dir/Exception.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/Exception.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/Exception.cpp.o"
 	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT lib/CMakeFiles/MUDUO_LIB.dir/Exception.cpp.o -MF CMakeFiles/MUDUO_LIB.dir/Exception.cpp.o.d -o CMakeFiles/MUDUO_LIB.dir/Exception.cpp.o -c /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/Exception.cpp
 
 lib/CMakeFiles/MUDUO_LIB.dir/Exception.cpp.i: cmake_force
@@ -229,7 +257,7 @@ lib/CMakeFiles/MUDUO_LIB.dir/Exception.cpp.s: cmake_force
 lib/CMakeFiles/MUDUO_LIB.dir/InetAddress.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/flags.make
 lib/CMakeFiles/MUDUO_LIB.dir/InetAddress.cpp.o: /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/InetAddress.cpp
 lib/CMakeFiles/MUDUO_LIB.dir/InetAddress.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/InetAddress.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/InetAddress.cpp.o"
 	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT lib/CMakeFiles/MUDUO_LIB.dir/InetAddress.cpp.o -MF CMakeFiles/MUDUO_LIB.dir/InetAddress.cpp.o.d -o CMakeFiles/MUDUO_LIB.dir/InetAddress.cpp.o -c /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/InetAddress.cpp
 
 lib/CMakeFiles/MUDUO_LIB.dir/InetAddress.cpp.i: cmake_force
@@ -243,7 +271,7 @@ lib/CMakeFiles/MUDUO_LIB.dir/InetAddress.cpp.s: cmake_force
 lib/CMakeFiles/MUDUO_LIB.dir/LogStream.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/flags.make
 lib/CMakeFiles/MUDUO_LIB.dir/LogStream.cpp.o: /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/LogStream.cpp
 lib/CMakeFiles/MUDUO_LIB.dir/LogStream.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/LogStream.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/LogStream.cpp.o"
 	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT lib/CMakeFiles/MUDUO_LIB.dir/LogStream.cpp.o -MF CMakeFiles/MUDUO_LIB.dir/LogStream.cpp.o.d -o CMakeFiles/MUDUO_LIB.dir/LogStream.cpp.o -c /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/LogStream.cpp
 
 lib/CMakeFiles/MUDUO_LIB.dir/LogStream.cpp.i: cmake_force
@@ -257,7 +285,7 @@ lib/CMakeFiles/MUDUO_LIB.dir/LogStream.cpp.s: cmake_force
 lib/CMakeFiles/MUDUO_LIB.dir/Logging.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/flags.make
 lib/CMakeFiles/MUDUO_LIB.dir/Logging.cpp.o: /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/Logging.cpp
 lib/CMakeFiles/MUDUO_LIB.dir/Logging.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/Logging.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/Logging.cpp.o"
 	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT lib/CMakeFiles/MUDUO_LIB.dir/Logging.cpp.o -MF CMakeFiles/MUDUO_LIB.dir/Logging.cpp.o.d -o CMakeFiles/MUDUO_LIB.dir/Logging.cpp.o -c /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/Logging.cpp
 
 lib/CMakeFiles/MUDUO_LIB.dir/Logging.cpp.i: cmake_force
@@ -271,7 +299,7 @@ lib/CMakeFiles/MUDUO_LIB.dir/Logging.cpp.s: cmake_force
 lib/CMakeFiles/MUDUO_LIB.dir/Poller.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/flags.make
 lib/CMakeFiles/MUDUO_LIB.dir/Poller.cpp.o: /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/Poller.cpp
 lib/CMakeFiles/MUDUO_LIB.dir/Poller.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/Poller.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/Poller.cpp.o"
 	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT lib/CMakeFiles/MUDUO_LIB.dir/Poller.cpp.o -MF CMakeFiles/MUDUO_LIB.dir/Poller.cpp.o.d -o CMakeFiles/MUDUO_LIB.dir/Poller.cpp.o -c /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/Poller.cpp
 
 lib/CMakeFiles/MUDUO_LIB.dir/Poller.cpp.i: cmake_force
@@ -285,7 +313,7 @@ lib/CMakeFiles/MUDUO_LIB.dir/Poller.cpp.s: cmake_force
 lib/CMakeFiles/MUDUO_LIB.dir/Socket.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/flags.make
 lib/CMakeFiles/MUDUO_LIB.dir/Socket.cpp.o: /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/Socket.cpp
 lib/CMakeFiles/MUDUO_LIB.dir/Socket.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/Socket.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/Socket.cpp.o"
 	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT lib/CMakeFiles/MUDUO_LIB.dir/Socket.cpp.o -MF CMakeFiles/MUDUO_LIB.dir/Socket.cpp.o.d -o CMakeFiles/MUDUO_LIB.dir/Socket.cpp.o -c /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/Socket.cpp
 
 lib/CMakeFiles/MUDUO_LIB.dir/Socket.cpp.i: cmake_force
@@ -299,7 +327,7 @@ lib/CMakeFiles/MUDUO_LIB.dir/Socket.cpp.s: cmake_force
 lib/CMakeFiles/MUDUO_LIB.dir/SocketOps.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/flags.make
 lib/CMakeFiles/MUDUO_LIB.dir/SocketOps.cpp.o: /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/SocketOps.cpp
 lib/CMakeFiles/MUDUO_LIB.dir/SocketOps.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/SocketOps.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_19) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/SocketOps.cpp.o"
 	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT lib/CMakeFiles/MUDUO_LIB.dir/SocketOps.cpp.o -MF CMakeFiles/MUDUO_LIB.dir/SocketOps.cpp.o.d -o CMakeFiles/MUDUO_LIB.dir/SocketOps.cpp.o -c /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/SocketOps.cpp
 
 lib/CMakeFiles/MUDUO_LIB.dir/SocketOps.cpp.i: cmake_force
@@ -310,10 +338,24 @@ lib/CMakeFiles/MUDUO_LIB.dir/SocketOps.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/MUDUO_LIB.dir/SocketOps.cpp.s"
 	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/SocketOps.cpp -o CMakeFiles/MUDUO_LIB.dir/SocketOps.cpp.s
 
+lib/CMakeFiles/MUDUO_LIB.dir/TcpClient.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/flags.make
+lib/CMakeFiles/MUDUO_LIB.dir/TcpClient.cpp.o: /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/TcpClient.cpp
+lib/CMakeFiles/MUDUO_LIB.dir/TcpClient.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_20) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/TcpClient.cpp.o"
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT lib/CMakeFiles/MUDUO_LIB.dir/TcpClient.cpp.o -MF CMakeFiles/MUDUO_LIB.dir/TcpClient.cpp.o.d -o CMakeFiles/MUDUO_LIB.dir/TcpClient.cpp.o -c /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/TcpClient.cpp
+
+lib/CMakeFiles/MUDUO_LIB.dir/TcpClient.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/MUDUO_LIB.dir/TcpClient.cpp.i"
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/TcpClient.cpp > CMakeFiles/MUDUO_LIB.dir/TcpClient.cpp.i
+
+lib/CMakeFiles/MUDUO_LIB.dir/TcpClient.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/MUDUO_LIB.dir/TcpClient.cpp.s"
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/TcpClient.cpp -o CMakeFiles/MUDUO_LIB.dir/TcpClient.cpp.s
+
 lib/CMakeFiles/MUDUO_LIB.dir/TcpConnection.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/flags.make
 lib/CMakeFiles/MUDUO_LIB.dir/TcpConnection.cpp.o: /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/TcpConnection.cpp
 lib/CMakeFiles/MUDUO_LIB.dir/TcpConnection.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/TcpConnection.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_21) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/TcpConnection.cpp.o"
 	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT lib/CMakeFiles/MUDUO_LIB.dir/TcpConnection.cpp.o -MF CMakeFiles/MUDUO_LIB.dir/TcpConnection.cpp.o.d -o CMakeFiles/MUDUO_LIB.dir/TcpConnection.cpp.o -c /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/TcpConnection.cpp
 
 lib/CMakeFiles/MUDUO_LIB.dir/TcpConnection.cpp.i: cmake_force
@@ -324,10 +366,24 @@ lib/CMakeFiles/MUDUO_LIB.dir/TcpConnection.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/MUDUO_LIB.dir/TcpConnection.cpp.s"
 	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/TcpConnection.cpp -o CMakeFiles/MUDUO_LIB.dir/TcpConnection.cpp.s
 
+lib/CMakeFiles/MUDUO_LIB.dir/TcpServer.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/flags.make
+lib/CMakeFiles/MUDUO_LIB.dir/TcpServer.cpp.o: /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/TcpServer.cpp
+lib/CMakeFiles/MUDUO_LIB.dir/TcpServer.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_22) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/TcpServer.cpp.o"
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT lib/CMakeFiles/MUDUO_LIB.dir/TcpServer.cpp.o -MF CMakeFiles/MUDUO_LIB.dir/TcpServer.cpp.o.d -o CMakeFiles/MUDUO_LIB.dir/TcpServer.cpp.o -c /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/TcpServer.cpp
+
+lib/CMakeFiles/MUDUO_LIB.dir/TcpServer.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/MUDUO_LIB.dir/TcpServer.cpp.i"
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/TcpServer.cpp > CMakeFiles/MUDUO_LIB.dir/TcpServer.cpp.i
+
+lib/CMakeFiles/MUDUO_LIB.dir/TcpServer.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/MUDUO_LIB.dir/TcpServer.cpp.s"
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/TcpServer.cpp -o CMakeFiles/MUDUO_LIB.dir/TcpServer.cpp.s
+
 lib/CMakeFiles/MUDUO_LIB.dir/Thread.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/flags.make
 lib/CMakeFiles/MUDUO_LIB.dir/Thread.cpp.o: /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/Thread.cpp
 lib/CMakeFiles/MUDUO_LIB.dir/Thread.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_19) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/Thread.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_23) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/Thread.cpp.o"
 	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT lib/CMakeFiles/MUDUO_LIB.dir/Thread.cpp.o -MF CMakeFiles/MUDUO_LIB.dir/Thread.cpp.o.d -o CMakeFiles/MUDUO_LIB.dir/Thread.cpp.o -c /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/Thread.cpp
 
 lib/CMakeFiles/MUDUO_LIB.dir/Thread.cpp.i: cmake_force
@@ -338,10 +394,24 @@ lib/CMakeFiles/MUDUO_LIB.dir/Thread.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/MUDUO_LIB.dir/Thread.cpp.s"
 	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/Thread.cpp -o CMakeFiles/MUDUO_LIB.dir/Thread.cpp.s
 
+lib/CMakeFiles/MUDUO_LIB.dir/TimeZone.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/flags.make
+lib/CMakeFiles/MUDUO_LIB.dir/TimeZone.cpp.o: /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/TimeZone.cpp
+lib/CMakeFiles/MUDUO_LIB.dir/TimeZone.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_24) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/TimeZone.cpp.o"
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT lib/CMakeFiles/MUDUO_LIB.dir/TimeZone.cpp.o -MF CMakeFiles/MUDUO_LIB.dir/TimeZone.cpp.o.d -o CMakeFiles/MUDUO_LIB.dir/TimeZone.cpp.o -c /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/TimeZone.cpp
+
+lib/CMakeFiles/MUDUO_LIB.dir/TimeZone.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/MUDUO_LIB.dir/TimeZone.cpp.i"
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/TimeZone.cpp > CMakeFiles/MUDUO_LIB.dir/TimeZone.cpp.i
+
+lib/CMakeFiles/MUDUO_LIB.dir/TimeZone.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/MUDUO_LIB.dir/TimeZone.cpp.s"
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/TimeZone.cpp -o CMakeFiles/MUDUO_LIB.dir/TimeZone.cpp.s
+
 lib/CMakeFiles/MUDUO_LIB.dir/Timer.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/flags.make
 lib/CMakeFiles/MUDUO_LIB.dir/Timer.cpp.o: /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/Timer.cpp
 lib/CMakeFiles/MUDUO_LIB.dir/Timer.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_20) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/Timer.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_25) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/Timer.cpp.o"
 	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT lib/CMakeFiles/MUDUO_LIB.dir/Timer.cpp.o -MF CMakeFiles/MUDUO_LIB.dir/Timer.cpp.o.d -o CMakeFiles/MUDUO_LIB.dir/Timer.cpp.o -c /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/Timer.cpp
 
 lib/CMakeFiles/MUDUO_LIB.dir/Timer.cpp.i: cmake_force
@@ -355,7 +425,7 @@ lib/CMakeFiles/MUDUO_LIB.dir/Timer.cpp.s: cmake_force
 lib/CMakeFiles/MUDUO_LIB.dir/TimerQueue.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/flags.make
 lib/CMakeFiles/MUDUO_LIB.dir/TimerQueue.cpp.o: /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/TimerQueue.cpp
 lib/CMakeFiles/MUDUO_LIB.dir/TimerQueue.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_21) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/TimerQueue.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_26) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/TimerQueue.cpp.o"
 	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT lib/CMakeFiles/MUDUO_LIB.dir/TimerQueue.cpp.o -MF CMakeFiles/MUDUO_LIB.dir/TimerQueue.cpp.o.d -o CMakeFiles/MUDUO_LIB.dir/TimerQueue.cpp.o -c /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/TimerQueue.cpp
 
 lib/CMakeFiles/MUDUO_LIB.dir/TimerQueue.cpp.i: cmake_force
@@ -369,7 +439,7 @@ lib/CMakeFiles/MUDUO_LIB.dir/TimerQueue.cpp.s: cmake_force
 lib/CMakeFiles/MUDUO_LIB.dir/Timestamp.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/flags.make
 lib/CMakeFiles/MUDUO_LIB.dir/Timestamp.cpp.o: /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/Timestamp.cpp
 lib/CMakeFiles/MUDUO_LIB.dir/Timestamp.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_22) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/Timestamp.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_27) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/Timestamp.cpp.o"
 	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT lib/CMakeFiles/MUDUO_LIB.dir/Timestamp.cpp.o -MF CMakeFiles/MUDUO_LIB.dir/Timestamp.cpp.o.d -o CMakeFiles/MUDUO_LIB.dir/Timestamp.cpp.o -c /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/Timestamp.cpp
 
 lib/CMakeFiles/MUDUO_LIB.dir/Timestamp.cpp.i: cmake_force
@@ -380,6 +450,48 @@ lib/CMakeFiles/MUDUO_LIB.dir/Timestamp.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/MUDUO_LIB.dir/Timestamp.cpp.s"
 	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/Timestamp.cpp -o CMakeFiles/MUDUO_LIB.dir/Timestamp.cpp.s
 
+lib/CMakeFiles/MUDUO_LIB.dir/http/HttpContext.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/flags.make
+lib/CMakeFiles/MUDUO_LIB.dir/http/HttpContext.cpp.o: /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/http/HttpContext.cpp
+lib/CMakeFiles/MUDUO_LIB.dir/http/HttpContext.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_28) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/http/HttpContext.cpp.o"
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT lib/CMakeFiles/MUDUO_LIB.dir/http/HttpContext.cpp.o -MF CMakeFiles/MUDUO_LIB.dir/http/HttpContext.cpp.o.d -o CMakeFiles/MUDUO_LIB.dir/http/HttpContext.cpp.o -c /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/http/HttpContext.cpp
+
+lib/CMakeFiles/MUDUO_LIB.dir/http/HttpContext.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/MUDUO_LIB.dir/http/HttpContext.cpp.i"
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/http/HttpContext.cpp > CMakeFiles/MUDUO_LIB.dir/http/HttpContext.cpp.i
+
+lib/CMakeFiles/MUDUO_LIB.dir/http/HttpContext.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/MUDUO_LIB.dir/http/HttpContext.cpp.s"
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/http/HttpContext.cpp -o CMakeFiles/MUDUO_LIB.dir/http/HttpContext.cpp.s
+
+lib/CMakeFiles/MUDUO_LIB.dir/http/HttpResponse.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/flags.make
+lib/CMakeFiles/MUDUO_LIB.dir/http/HttpResponse.cpp.o: /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/http/HttpResponse.cpp
+lib/CMakeFiles/MUDUO_LIB.dir/http/HttpResponse.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_29) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/http/HttpResponse.cpp.o"
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT lib/CMakeFiles/MUDUO_LIB.dir/http/HttpResponse.cpp.o -MF CMakeFiles/MUDUO_LIB.dir/http/HttpResponse.cpp.o.d -o CMakeFiles/MUDUO_LIB.dir/http/HttpResponse.cpp.o -c /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/http/HttpResponse.cpp
+
+lib/CMakeFiles/MUDUO_LIB.dir/http/HttpResponse.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/MUDUO_LIB.dir/http/HttpResponse.cpp.i"
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/http/HttpResponse.cpp > CMakeFiles/MUDUO_LIB.dir/http/HttpResponse.cpp.i
+
+lib/CMakeFiles/MUDUO_LIB.dir/http/HttpResponse.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/MUDUO_LIB.dir/http/HttpResponse.cpp.s"
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/http/HttpResponse.cpp -o CMakeFiles/MUDUO_LIB.dir/http/HttpResponse.cpp.s
+
+lib/CMakeFiles/MUDUO_LIB.dir/http/HttpServer.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/flags.make
+lib/CMakeFiles/MUDUO_LIB.dir/http/HttpServer.cpp.o: /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/http/HttpServer.cpp
+lib/CMakeFiles/MUDUO_LIB.dir/http/HttpServer.cpp.o: lib/CMakeFiles/MUDUO_LIB.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_30) "Building CXX object lib/CMakeFiles/MUDUO_LIB.dir/http/HttpServer.cpp.o"
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT lib/CMakeFiles/MUDUO_LIB.dir/http/HttpServer.cpp.o -MF CMakeFiles/MUDUO_LIB.dir/http/HttpServer.cpp.o.d -o CMakeFiles/MUDUO_LIB.dir/http/HttpServer.cpp.o -c /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/http/HttpServer.cpp
+
+lib/CMakeFiles/MUDUO_LIB.dir/http/HttpServer.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/MUDUO_LIB.dir/http/HttpServer.cpp.i"
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/http/HttpServer.cpp > CMakeFiles/MUDUO_LIB.dir/http/HttpServer.cpp.i
+
+lib/CMakeFiles/MUDUO_LIB.dir/http/HttpServer.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/MUDUO_LIB.dir/http/HttpServer.cpp.s"
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/http/HttpServer.cpp -o CMakeFiles/MUDUO_LIB.dir/http/HttpServer.cpp.s
+
 # Object files for target MUDUO_LIB
 MUDUO_LIB_OBJECTS = \
 "CMakeFiles/MUDUO_LIB.dir/Acceptor.cpp.o" \
@@ -388,6 +500,8 @@ MUDUO_LIB_OBJECTS = \
 "CMakeFiles/MUDUO_LIB.dir/Connector.cpp.o" \
 "CMakeFiles/MUDUO_LIB.dir/CountDownLatch.cpp.o" \
 "CMakeFiles/MUDUO_LIB.dir/CurrentThread.cpp.o" \
+"CMakeFiles/MUDUO_LIB.dir/Date.cpp.o" \
+"CMakeFiles/MUDUO_LIB.dir/DefaultPoller.cpp.o" \
 "CMakeFiles/MUDUO_LIB.dir/EpollPoller.cpp.o" \
 "CMakeFiles/MUDUO_LIB.dir/EventLoop.cpp.o" \
 "CMakeFiles/MUDUO_LIB.dir/EventLoopThread.cpp.o" \
@@ -399,11 +513,17 @@ MUDUO_LIB_OBJECTS = \
 "CMakeFiles/MUDUO_LIB.dir/Poller.cpp.o" \
 "CMakeFiles/MUDUO_LIB.dir/Socket.cpp.o" \
 "CMakeFiles/MUDUO_LIB.dir/SocketOps.cpp.o" \
+"CMakeFiles/MUDUO_LIB.dir/TcpClient.cpp.o" \
 "CMakeFiles/MUDUO_LIB.dir/TcpConnection.cpp.o" \
+"CMakeFiles/MUDUO_LIB.dir/TcpServer.cpp.o" \
 "CMakeFiles/MUDUO_LIB.dir/Thread.cpp.o" \
+"CMakeFiles/MUDUO_LIB.dir/TimeZone.cpp.o" \
 "CMakeFiles/MUDUO_LIB.dir/Timer.cpp.o" \
 "CMakeFiles/MUDUO_LIB.dir/TimerQueue.cpp.o" \
-"CMakeFiles/MUDUO_LIB.dir/Timestamp.cpp.o"
+"CMakeFiles/MUDUO_LIB.dir/Timestamp.cpp.o" \
+"CMakeFiles/MUDUO_LIB.dir/http/HttpContext.cpp.o" \
+"CMakeFiles/MUDUO_LIB.dir/http/HttpResponse.cpp.o" \
+"CMakeFiles/MUDUO_LIB.dir/http/HttpServer.cpp.o"
 
 # External object files for target MUDUO_LIB
 MUDUO_LIB_EXTERNAL_OBJECTS =
@@ -414,6 +534,8 @@ lib/libMUDUO_LIB.a: lib/CMakeFiles/MUDUO_LIB.dir/Channel.cpp.o
 lib/libMUDUO_LIB.a: lib/CMakeFiles/MUDUO_LIB.dir/Connector.cpp.o
 lib/libMUDUO_LIB.a: lib/CMakeFiles/MUDUO_LIB.dir/CountDownLatch.cpp.o
 lib/libMUDUO_LIB.a: lib/CMakeFiles/MUDUO_LIB.dir/CurrentThread.cpp.o
+lib/libMUDUO_LIB.a: lib/CMakeFiles/MUDUO_LIB.dir/Date.cpp.o
+lib/libMUDUO_LIB.a: lib/CMakeFiles/MUDUO_LIB.dir/DefaultPoller.cpp.o
 lib/libMUDUO_LIB.a: lib/CMakeFiles/MUDUO_LIB.dir/EpollPoller.cpp.o
 lib/libMUDUO_LIB.a: lib/CMakeFiles/MUDUO_LIB.dir/EventLoop.cpp.o
 lib/libMUDUO_LIB.a: lib/CMakeFiles/MUDUO_LIB.dir/EventLoopThread.cpp.o
@@ -425,14 +547,20 @@ lib/libMUDUO_LIB.a: lib/CMakeFiles/MUDUO_LIB.dir/Logging.cpp.o
 lib/libMUDUO_LIB.a: lib/CMakeFiles/MUDUO_LIB.dir/Poller.cpp.o
 lib/libMUDUO_LIB.a: lib/CMakeFiles/MUDUO_LIB.dir/Socket.cpp.o
 lib/libMUDUO_LIB.a: lib/CMakeFiles/MUDUO_LIB.dir/SocketOps.cpp.o
+lib/libMUDUO_LIB.a: lib/CMakeFiles/MUDUO_LIB.dir/TcpClient.cpp.o
 lib/libMUDUO_LIB.a: lib/CMakeFiles/MUDUO_LIB.dir/TcpConnection.cpp.o
+lib/libMUDUO_LIB.a: lib/CMakeFiles/MUDUO_LIB.dir/TcpServer.cpp.o
 lib/libMUDUO_LIB.a: lib/CMakeFiles/MUDUO_LIB.dir/Thread.cpp.o
+lib/libMUDUO_LIB.a: lib/CMakeFiles/MUDUO_LIB.dir/TimeZone.cpp.o
 lib/libMUDUO_LIB.a: lib/CMakeFiles/MUDUO_LIB.dir/Timer.cpp.o
 lib/libMUDUO_LIB.a: lib/CMakeFiles/MUDUO_LIB.dir/TimerQueue.cpp.o
 lib/libMUDUO_LIB.a: lib/CMakeFiles/MUDUO_LIB.dir/Timestamp.cpp.o
+lib/libMUDUO_LIB.a: lib/CMakeFiles/MUDUO_LIB.dir/http/HttpContext.cpp.o
+lib/libMUDUO_LIB.a: lib/CMakeFiles/MUDUO_LIB.dir/http/HttpResponse.cpp.o
+lib/libMUDUO_LIB.a: lib/CMakeFiles/MUDUO_LIB.dir/http/HttpServer.cpp.o
 lib/libMUDUO_LIB.a: lib/CMakeFiles/MUDUO_LIB.dir/build.make
 lib/libMUDUO_LIB.a: lib/CMakeFiles/MUDUO_LIB.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_23) "Linking CXX static library libMUDUO_LIB.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_31) "Linking CXX static library libMUDUO_LIB.a"
 	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && $(CMAKE_COMMAND) -P CMakeFiles/MUDUO_LIB.dir/cmake_clean_target.cmake
 	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/MUDUO_LIB.dir/link.txt --verbose=$(VERBOSE)
 

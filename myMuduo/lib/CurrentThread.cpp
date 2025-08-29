@@ -8,10 +8,11 @@
 #include <cxxabi.h>
 #include <execinfo.h>
 #include <stdlib.h>
-__thread int t_cachedTid = 0;
-__thread char t_tidString[32];
-__thread int t_tidStringLength = 6;
-__thread const char* t_threadName = "unknown";
+namespace CurrentThread{
+thread_local int t_cachedTid = 0;
+thread_local char t_tidString[32];
+thread_local int t_tidStringLength = 6;
+thread_local const char* t_threadName = "unknown";
 static_assert(std::is_same<int, pid_t>::value, "pid_t should be int");
 
 std::string stackTrace(bool demangle)
@@ -67,4 +68,4 @@ std::string stackTrace(bool demangle)
   }
   return stack;
 }
-
+}

@@ -140,6 +140,20 @@ MUDUO_LIB/fast:
 	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/MUDUO_LIB.dir/build.make lib/CMakeFiles/MUDUO_LIB.dir/build
 .PHONY : MUDUO_LIB/fast
 
+# Convenience name for target.
+lib/CMakeFiles/HTTP_LIB.dir/rule:
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 lib/CMakeFiles/HTTP_LIB.dir/rule
+.PHONY : lib/CMakeFiles/HTTP_LIB.dir/rule
+
+# Convenience name for target.
+HTTP_LIB: lib/CMakeFiles/HTTP_LIB.dir/rule
+.PHONY : HTTP_LIB
+
+# fast build rule for target.
+HTTP_LIB/fast:
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/HTTP_LIB.dir/build.make lib/CMakeFiles/HTTP_LIB.dir/build
+.PHONY : HTTP_LIB/fast
+
 Acceptor.o: Acceptor.cpp.o
 .PHONY : Acceptor.o
 
@@ -283,6 +297,54 @@ CurrentThread.s: CurrentThread.cpp.s
 CurrentThread.cpp.s:
 	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/MUDUO_LIB.dir/build.make lib/CMakeFiles/MUDUO_LIB.dir/CurrentThread.cpp.s
 .PHONY : CurrentThread.cpp.s
+
+Date.o: Date.cpp.o
+.PHONY : Date.o
+
+# target to build an object file
+Date.cpp.o:
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/MUDUO_LIB.dir/build.make lib/CMakeFiles/MUDUO_LIB.dir/Date.cpp.o
+.PHONY : Date.cpp.o
+
+Date.i: Date.cpp.i
+.PHONY : Date.i
+
+# target to preprocess a source file
+Date.cpp.i:
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/MUDUO_LIB.dir/build.make lib/CMakeFiles/MUDUO_LIB.dir/Date.cpp.i
+.PHONY : Date.cpp.i
+
+Date.s: Date.cpp.s
+.PHONY : Date.s
+
+# target to generate assembly for a file
+Date.cpp.s:
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/MUDUO_LIB.dir/build.make lib/CMakeFiles/MUDUO_LIB.dir/Date.cpp.s
+.PHONY : Date.cpp.s
+
+DefaultPoller.o: DefaultPoller.cpp.o
+.PHONY : DefaultPoller.o
+
+# target to build an object file
+DefaultPoller.cpp.o:
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/MUDUO_LIB.dir/build.make lib/CMakeFiles/MUDUO_LIB.dir/DefaultPoller.cpp.o
+.PHONY : DefaultPoller.cpp.o
+
+DefaultPoller.i: DefaultPoller.cpp.i
+.PHONY : DefaultPoller.i
+
+# target to preprocess a source file
+DefaultPoller.cpp.i:
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/MUDUO_LIB.dir/build.make lib/CMakeFiles/MUDUO_LIB.dir/DefaultPoller.cpp.i
+.PHONY : DefaultPoller.cpp.i
+
+DefaultPoller.s: DefaultPoller.cpp.s
+.PHONY : DefaultPoller.s
+
+# target to generate assembly for a file
+DefaultPoller.cpp.s:
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/MUDUO_LIB.dir/build.make lib/CMakeFiles/MUDUO_LIB.dir/DefaultPoller.cpp.s
+.PHONY : DefaultPoller.cpp.s
 
 EpollPoller.o: EpollPoller.cpp.o
 .PHONY : EpollPoller.o
@@ -548,6 +610,30 @@ SocketOps.cpp.s:
 	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/MUDUO_LIB.dir/build.make lib/CMakeFiles/MUDUO_LIB.dir/SocketOps.cpp.s
 .PHONY : SocketOps.cpp.s
 
+TcpClient.o: TcpClient.cpp.o
+.PHONY : TcpClient.o
+
+# target to build an object file
+TcpClient.cpp.o:
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/MUDUO_LIB.dir/build.make lib/CMakeFiles/MUDUO_LIB.dir/TcpClient.cpp.o
+.PHONY : TcpClient.cpp.o
+
+TcpClient.i: TcpClient.cpp.i
+.PHONY : TcpClient.i
+
+# target to preprocess a source file
+TcpClient.cpp.i:
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/MUDUO_LIB.dir/build.make lib/CMakeFiles/MUDUO_LIB.dir/TcpClient.cpp.i
+.PHONY : TcpClient.cpp.i
+
+TcpClient.s: TcpClient.cpp.s
+.PHONY : TcpClient.s
+
+# target to generate assembly for a file
+TcpClient.cpp.s:
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/MUDUO_LIB.dir/build.make lib/CMakeFiles/MUDUO_LIB.dir/TcpClient.cpp.s
+.PHONY : TcpClient.cpp.s
+
 TcpConnection.o: TcpConnection.cpp.o
 .PHONY : TcpConnection.o
 
@@ -572,6 +658,30 @@ TcpConnection.cpp.s:
 	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/MUDUO_LIB.dir/build.make lib/CMakeFiles/MUDUO_LIB.dir/TcpConnection.cpp.s
 .PHONY : TcpConnection.cpp.s
 
+TcpServer.o: TcpServer.cpp.o
+.PHONY : TcpServer.o
+
+# target to build an object file
+TcpServer.cpp.o:
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/MUDUO_LIB.dir/build.make lib/CMakeFiles/MUDUO_LIB.dir/TcpServer.cpp.o
+.PHONY : TcpServer.cpp.o
+
+TcpServer.i: TcpServer.cpp.i
+.PHONY : TcpServer.i
+
+# target to preprocess a source file
+TcpServer.cpp.i:
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/MUDUO_LIB.dir/build.make lib/CMakeFiles/MUDUO_LIB.dir/TcpServer.cpp.i
+.PHONY : TcpServer.cpp.i
+
+TcpServer.s: TcpServer.cpp.s
+.PHONY : TcpServer.s
+
+# target to generate assembly for a file
+TcpServer.cpp.s:
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/MUDUO_LIB.dir/build.make lib/CMakeFiles/MUDUO_LIB.dir/TcpServer.cpp.s
+.PHONY : TcpServer.cpp.s
+
 Thread.o: Thread.cpp.o
 .PHONY : Thread.o
 
@@ -595,6 +705,30 @@ Thread.s: Thread.cpp.s
 Thread.cpp.s:
 	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/MUDUO_LIB.dir/build.make lib/CMakeFiles/MUDUO_LIB.dir/Thread.cpp.s
 .PHONY : Thread.cpp.s
+
+TimeZone.o: TimeZone.cpp.o
+.PHONY : TimeZone.o
+
+# target to build an object file
+TimeZone.cpp.o:
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/MUDUO_LIB.dir/build.make lib/CMakeFiles/MUDUO_LIB.dir/TimeZone.cpp.o
+.PHONY : TimeZone.cpp.o
+
+TimeZone.i: TimeZone.cpp.i
+.PHONY : TimeZone.i
+
+# target to preprocess a source file
+TimeZone.cpp.i:
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/MUDUO_LIB.dir/build.make lib/CMakeFiles/MUDUO_LIB.dir/TimeZone.cpp.i
+.PHONY : TimeZone.cpp.i
+
+TimeZone.s: TimeZone.cpp.s
+.PHONY : TimeZone.s
+
+# target to generate assembly for a file
+TimeZone.cpp.s:
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/MUDUO_LIB.dir/build.make lib/CMakeFiles/MUDUO_LIB.dir/TimeZone.cpp.s
+.PHONY : TimeZone.cpp.s
 
 Timer.o: Timer.cpp.o
 .PHONY : Timer.o
@@ -668,6 +802,87 @@ Timestamp.cpp.s:
 	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/MUDUO_LIB.dir/build.make lib/CMakeFiles/MUDUO_LIB.dir/Timestamp.cpp.s
 .PHONY : Timestamp.cpp.s
 
+http/HttpContext.o: http/HttpContext.cpp.o
+.PHONY : http/HttpContext.o
+
+# target to build an object file
+http/HttpContext.cpp.o:
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/MUDUO_LIB.dir/build.make lib/CMakeFiles/MUDUO_LIB.dir/http/HttpContext.cpp.o
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/HTTP_LIB.dir/build.make lib/CMakeFiles/HTTP_LIB.dir/http/HttpContext.cpp.o
+.PHONY : http/HttpContext.cpp.o
+
+http/HttpContext.i: http/HttpContext.cpp.i
+.PHONY : http/HttpContext.i
+
+# target to preprocess a source file
+http/HttpContext.cpp.i:
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/MUDUO_LIB.dir/build.make lib/CMakeFiles/MUDUO_LIB.dir/http/HttpContext.cpp.i
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/HTTP_LIB.dir/build.make lib/CMakeFiles/HTTP_LIB.dir/http/HttpContext.cpp.i
+.PHONY : http/HttpContext.cpp.i
+
+http/HttpContext.s: http/HttpContext.cpp.s
+.PHONY : http/HttpContext.s
+
+# target to generate assembly for a file
+http/HttpContext.cpp.s:
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/MUDUO_LIB.dir/build.make lib/CMakeFiles/MUDUO_LIB.dir/http/HttpContext.cpp.s
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/HTTP_LIB.dir/build.make lib/CMakeFiles/HTTP_LIB.dir/http/HttpContext.cpp.s
+.PHONY : http/HttpContext.cpp.s
+
+http/HttpResponse.o: http/HttpResponse.cpp.o
+.PHONY : http/HttpResponse.o
+
+# target to build an object file
+http/HttpResponse.cpp.o:
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/MUDUO_LIB.dir/build.make lib/CMakeFiles/MUDUO_LIB.dir/http/HttpResponse.cpp.o
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/HTTP_LIB.dir/build.make lib/CMakeFiles/HTTP_LIB.dir/http/HttpResponse.cpp.o
+.PHONY : http/HttpResponse.cpp.o
+
+http/HttpResponse.i: http/HttpResponse.cpp.i
+.PHONY : http/HttpResponse.i
+
+# target to preprocess a source file
+http/HttpResponse.cpp.i:
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/MUDUO_LIB.dir/build.make lib/CMakeFiles/MUDUO_LIB.dir/http/HttpResponse.cpp.i
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/HTTP_LIB.dir/build.make lib/CMakeFiles/HTTP_LIB.dir/http/HttpResponse.cpp.i
+.PHONY : http/HttpResponse.cpp.i
+
+http/HttpResponse.s: http/HttpResponse.cpp.s
+.PHONY : http/HttpResponse.s
+
+# target to generate assembly for a file
+http/HttpResponse.cpp.s:
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/MUDUO_LIB.dir/build.make lib/CMakeFiles/MUDUO_LIB.dir/http/HttpResponse.cpp.s
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/HTTP_LIB.dir/build.make lib/CMakeFiles/HTTP_LIB.dir/http/HttpResponse.cpp.s
+.PHONY : http/HttpResponse.cpp.s
+
+http/HttpServer.o: http/HttpServer.cpp.o
+.PHONY : http/HttpServer.o
+
+# target to build an object file
+http/HttpServer.cpp.o:
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/MUDUO_LIB.dir/build.make lib/CMakeFiles/MUDUO_LIB.dir/http/HttpServer.cpp.o
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/HTTP_LIB.dir/build.make lib/CMakeFiles/HTTP_LIB.dir/http/HttpServer.cpp.o
+.PHONY : http/HttpServer.cpp.o
+
+http/HttpServer.i: http/HttpServer.cpp.i
+.PHONY : http/HttpServer.i
+
+# target to preprocess a source file
+http/HttpServer.cpp.i:
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/MUDUO_LIB.dir/build.make lib/CMakeFiles/MUDUO_LIB.dir/http/HttpServer.cpp.i
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/HTTP_LIB.dir/build.make lib/CMakeFiles/HTTP_LIB.dir/http/HttpServer.cpp.i
+.PHONY : http/HttpServer.cpp.i
+
+http/HttpServer.s: http/HttpServer.cpp.s
+.PHONY : http/HttpServer.s
+
+# target to generate assembly for a file
+http/HttpServer.cpp.s:
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/MUDUO_LIB.dir/build.make lib/CMakeFiles/MUDUO_LIB.dir/http/HttpServer.cpp.s
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f lib/CMakeFiles/HTTP_LIB.dir/build.make lib/CMakeFiles/HTTP_LIB.dir/http/HttpServer.cpp.s
+.PHONY : http/HttpServer.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -677,6 +892,7 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... test"
+	@echo "... HTTP_LIB"
 	@echo "... MUDUO_LIB"
 	@echo "... Acceptor.o"
 	@echo "... Acceptor.i"
@@ -696,6 +912,12 @@ help:
 	@echo "... CurrentThread.o"
 	@echo "... CurrentThread.i"
 	@echo "... CurrentThread.s"
+	@echo "... Date.o"
+	@echo "... Date.i"
+	@echo "... Date.s"
+	@echo "... DefaultPoller.o"
+	@echo "... DefaultPoller.i"
+	@echo "... DefaultPoller.s"
 	@echo "... EpollPoller.o"
 	@echo "... EpollPoller.i"
 	@echo "... EpollPoller.s"
@@ -729,12 +951,21 @@ help:
 	@echo "... SocketOps.o"
 	@echo "... SocketOps.i"
 	@echo "... SocketOps.s"
+	@echo "... TcpClient.o"
+	@echo "... TcpClient.i"
+	@echo "... TcpClient.s"
 	@echo "... TcpConnection.o"
 	@echo "... TcpConnection.i"
 	@echo "... TcpConnection.s"
+	@echo "... TcpServer.o"
+	@echo "... TcpServer.i"
+	@echo "... TcpServer.s"
 	@echo "... Thread.o"
 	@echo "... Thread.i"
 	@echo "... Thread.s"
+	@echo "... TimeZone.o"
+	@echo "... TimeZone.i"
+	@echo "... TimeZone.s"
 	@echo "... Timer.o"
 	@echo "... Timer.i"
 	@echo "... Timer.s"
@@ -744,6 +975,15 @@ help:
 	@echo "... Timestamp.o"
 	@echo "... Timestamp.i"
 	@echo "... Timestamp.s"
+	@echo "... http/HttpContext.o"
+	@echo "... http/HttpContext.i"
+	@echo "... http/HttpContext.s"
+	@echo "... http/HttpResponse.o"
+	@echo "... http/HttpResponse.i"
+	@echo "... http/HttpResponse.s"
+	@echo "... http/HttpServer.o"
+	@echo "... http/HttpServer.i"
+	@echo "... http/HttpServer.s"
 .PHONY : help
 
 

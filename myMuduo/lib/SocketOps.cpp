@@ -15,8 +15,8 @@
 #include <sys/types.h>
 #include <sys/uio.h>
 #include <netinet/in.h>
+namespace{
 using SA=struct sockaddr;
-
 #if VALGRIND|| defined (NO_ACCEPT4)//保证原子性,防止accept和fcntl之间exec
 void setNonBlockAndCloseOnExec(int sockfd){
 	int flags=::fcntl(sockfd,F_GETFL,0);
@@ -31,7 +31,7 @@ void setNonBlockAndCloseOnExec(int sockfd){
 //确保sockfd不会被子进程继承,当exec时直接关闭
 
 #endif
-
+}
 const struct sockaddr* sockets::sockaddr_cast(const struct sockaddr_in6* addr)
 {
   return static_cast<const struct sockaddr*>(implicit_cast<const void*>(addr));
@@ -250,3 +250,4 @@ bool sockets::isSlefConnect(int sockfd){
 		return false;
 	}
 }
+

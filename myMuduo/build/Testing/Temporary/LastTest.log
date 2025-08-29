@@ -1,0 +1,74 @@
+Start testing: Aug 28 19:43 CST
+----------------------------------------------------------
+1/1 Testing: http_test
+1/1 Test: http_test
+Command: "/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/test/cpp_test"
+Directory: /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/test
+"http_test" start time: Aug 28 19:43 CST
+Output:
+----------------------------------------------------------
+Running main() from /usr/src/debug/gtest/googletest-1.17.0/googletest/src/gtest_main.cc
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from HttpParse
+[ RUN      ] HttpParse.SimpleGet
+/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/test/test_http_parse.cpp:12: Failure
+Value of: ctx.gotAll()
+  Actual: false
+Expected: true
+
+/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/test/test_http_parse.cpp:15: Failure
+Expected equality of these values:
+  req.methodString()
+    Which is: "UNKNOWN"
+  method
+    Which is: "GET"
+
+/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/test/test_http_parse.cpp:17: Failure
+Expected equality of these values:
+  req.path()
+    Which is: ""
+  path
+    Which is: "/hello"
+
+/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/test/test_http_parse.cpp:19: Failure
+Expected equality of these values:
+  req.query()
+    Which is: ""
+  quert
+    Which is: "x=1"
+
+/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/test/test_http_parse.cpp:21: Failure
+Expected equality of these values:
+  req.getHeaders("Host")
+    Which is: ""
+  header
+    Which is: "a"
+
+[  FAILED  ] HttpParse.SimpleGet (0 ms)
+[ RUN      ] HttpParse.PostWithBody
+/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/test/test_http_parse.cpp:30: Failure
+Value of: ctx.gotAll()
+  Actual: false
+Expected: true
+
+[  FAILED  ] HttpParse.PostWithBody (0 ms)
+[----------] 2 tests from HttpParse (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 2 tests, listed below:
+[  FAILED  ] HttpParse.SimpleGet
+[  FAILED  ] HttpParse.PostWithBody
+
+ 2 FAILED TESTS
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Failed.
+"http_test" end time: Aug 28 19:43 CST
+"http_test" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Aug 28 19:43 CST

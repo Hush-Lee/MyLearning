@@ -206,6 +206,7 @@ lib/CMakeFiles/MUDUO_LIB.dir/TcpConnection.cpp.o: \
  /usr/include/asm/socket.h /usr/include/asm-generic/socket.h \
  /usr/include/asm/sockios.h /usr/include/asm-generic/sockios.h \
  /usr/include/bits/types/struct_osockaddr.h /usr/include/bits/in.h \
+ /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/include/SocketOps.hpp \
  /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/include/Buffer.hpp \
  /usr/include/c++/15.1.1/algorithm \
  /usr/include/c++/15.1.1/bits/stl_algo.h \
@@ -233,4 +234,5 @@ lib/CMakeFiles/MUDUO_LIB.dir/TcpConnection.cpp.o: \
  /usr/include/c++/15.1.1/bits/parse_numbers.h \
  /usr/include/c++/15.1.1/bits/unique_lock.h \
  /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/include/Socket.hpp \
- /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/include/SocketOps.hpp
+ /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/include/WeakCallback.hpp \
+ /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/include/TimerId.hpp

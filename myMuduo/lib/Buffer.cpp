@@ -5,6 +5,12 @@
 #include <iterator>
 #include <sys/types.h>
 #include <sys/uio.h>
+const char Buffer::kCRLF[] = "\r\n";
+
+//const size_t Buffer::kCheapPrepend;
+//const size_t Buffer::kInitialSize;
+
+
 ssize_t Buffer::readFd(int fd,int* savedErr){
 	char extrabuf[65535];
 	struct iovec vec[2];

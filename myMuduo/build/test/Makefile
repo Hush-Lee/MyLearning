@@ -126,6 +126,44 @@ depend:
 	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
 .PHONY : depend
 
+# Convenience name for target.
+test/CMakeFiles/cpp_test.dir/rule:
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test/CMakeFiles/cpp_test.dir/rule
+.PHONY : test/CMakeFiles/cpp_test.dir/rule
+
+# Convenience name for target.
+cpp_test: test/CMakeFiles/cpp_test.dir/rule
+.PHONY : cpp_test
+
+# fast build rule for target.
+cpp_test/fast:
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f test/CMakeFiles/cpp_test.dir/build.make test/CMakeFiles/cpp_test.dir/build
+.PHONY : cpp_test/fast
+
+test_http_parse.o: test_http_parse.cpp.o
+.PHONY : test_http_parse.o
+
+# target to build an object file
+test_http_parse.cpp.o:
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f test/CMakeFiles/cpp_test.dir/build.make test/CMakeFiles/cpp_test.dir/test_http_parse.cpp.o
+.PHONY : test_http_parse.cpp.o
+
+test_http_parse.i: test_http_parse.cpp.i
+.PHONY : test_http_parse.i
+
+# target to preprocess a source file
+test_http_parse.cpp.i:
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f test/CMakeFiles/cpp_test.dir/build.make test/CMakeFiles/cpp_test.dir/test_http_parse.cpp.i
+.PHONY : test_http_parse.cpp.i
+
+test_http_parse.s: test_http_parse.cpp.s
+.PHONY : test_http_parse.s
+
+# target to generate assembly for a file
+test_http_parse.cpp.s:
+	cd /home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build && $(MAKE) $(MAKESILENT) -f test/CMakeFiles/cpp_test.dir/build.make test/CMakeFiles/cpp_test.dir/test_http_parse.cpp.s
+.PHONY : test_http_parse.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -135,6 +173,10 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... test"
+	@echo "... cpp_test"
+	@echo "... test_http_parse.o"
+	@echo "... test_http_parse.i"
+	@echo "... test_http_parse.s"
 .PHONY : help
 
 

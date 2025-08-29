@@ -140,6 +140,19 @@ MUDUO_LIB/fast:
 .PHONY : MUDUO_LIB/fast
 
 #=============================================================================
+# Target rules for targets named HTTP_LIB
+
+# Build rule for target.
+HTTP_LIB: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 HTTP_LIB
+.PHONY : HTTP_LIB
+
+# fast build rule for target.
+HTTP_LIB/fast:
+	$(MAKE) $(MAKESILENT) -f lib/CMakeFiles/HTTP_LIB.dir/build.make lib/CMakeFiles/HTTP_LIB.dir/build
+.PHONY : HTTP_LIB/fast
+
+#=============================================================================
 # Target rules for targets named myMuduo
 
 # Build rule for target.
@@ -152,6 +165,32 @@ myMuduo/fast:
 	$(MAKE) $(MAKESILENT) -f src/CMakeFiles/myMuduo.dir/build.make src/CMakeFiles/myMuduo.dir/build
 .PHONY : myMuduo/fast
 
+#=============================================================================
+# Target rules for targets named cpp_test
+
+# Build rule for target.
+cpp_test: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 cpp_test
+.PHONY : cpp_test
+
+# fast build rule for target.
+cpp_test/fast:
+	$(MAKE) $(MAKESILENT) -f test/CMakeFiles/cpp_test.dir/build.make test/CMakeFiles/cpp_test.dir/build
+.PHONY : cpp_test/fast
+
+#=============================================================================
+# Target rules for targets named http_server
+
+# Build rule for target.
+http_server: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 http_server
+.PHONY : http_server
+
+# fast build rule for target.
+http_server/fast:
+	$(MAKE) $(MAKESILENT) -f app/CMakeFiles/http_server.dir/build.make app/CMakeFiles/http_server.dir/build
+.PHONY : http_server/fast
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -161,7 +200,10 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... test"
+	@echo "... HTTP_LIB"
 	@echo "... MUDUO_LIB"
+	@echo "... cpp_test"
+	@echo "... http_server"
 	@echo "... myMuduo"
 .PHONY : help
 

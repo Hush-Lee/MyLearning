@@ -8,6 +8,7 @@ set(CMAKE_DEPENDS_GENERATOR "Unix Makefiles")
 set(CMAKE_MAKEFILE_DEPENDS
   "CMakeCache.txt"
   "/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/CMakeLists.txt"
+  "/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/app/CMakeLists.txt"
   "CMakeFiles/4.0.3-dirty/CMakeCXXCompiler.cmake"
   "CMakeFiles/4.0.3-dirty/CMakeSystem.cmake"
   "/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/lib/CMakeLists.txt"
@@ -51,10 +52,14 @@ set(CMAKE_MAKEFILE_PRODUCTS
   "lib/CMakeFiles/CMakeDirectoryInformation.cmake"
   "src/CMakeFiles/CMakeDirectoryInformation.cmake"
   "test/CMakeFiles/CMakeDirectoryInformation.cmake"
+  "app/CMakeFiles/CMakeDirectoryInformation.cmake"
   )
 
 # Dependency information for all targets:
 set(CMAKE_DEPEND_INFO_FILES
   "lib/CMakeFiles/MUDUO_LIB.dir/DependInfo.cmake"
+  "lib/CMakeFiles/HTTP_LIB.dir/DependInfo.cmake"
   "src/CMakeFiles/myMuduo.dir/DependInfo.cmake"
+  "test/CMakeFiles/cpp_test.dir/DependInfo.cmake"
+  "app/CMakeFiles/http_server.dir/DependInfo.cmake"
   )

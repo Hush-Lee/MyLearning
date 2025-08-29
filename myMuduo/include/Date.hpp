@@ -7,7 +7,9 @@
 #define MUDUO_BASE_DATE_H
 
 #include "Classes.hpp"
-
+#include <utility>
+#include <cstdlib>
+#include <string>
 struct tm;
 
 
@@ -17,7 +19,7 @@ struct tm;
 /// This class is immutable.
 /// It's recommended to pass it by value, since it's passed in register on x64.
 ///
-class Date : public muduo
+class Date 
           // public boost::less_than_comparable<Date>,
           // public boost::equality_comparable<Date>
 {
@@ -70,7 +72,7 @@ class Date : public muduo
   ///
   /// Converts to yyyy-mm-dd format.
   ///
-  string toIsoString() const;
+  std::string toIsoString() const;
 
   struct YearMonthDay yearMonthDay() const;
 

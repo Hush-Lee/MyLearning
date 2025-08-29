@@ -1,4 +1,4 @@
-#include "EpollPoller.hpp"
+#include "EPollPoller.hpp"
 #include "Classes.hpp"
 #include "Poller.hpp"
 #include "Logging.hpp"
@@ -28,23 +28,23 @@ const int kDeleted=2;
 }
 //类似static变量,编译器自动添加using语句
 
-EpollPoller::EpollPoller(EventLoop*loop):
+EPollPoller::EPollPoller(EventLoop*loop):
 	Poller(loop),
 	epollfd_(::epoll_create(EPOLL_CLOEXEC)),
 	events_(kInitEventListSize){
 	
 		if(epollfd_<0){
-			LOG_SYSFATAL<<"EpollPoller::EpollPoller";
+			LOG_SYSFATAL<<"EPollPoller::EPollPoller";
 		}
 
 }
 
-EpollPoller::~EpollPoller(){
+EPollPoller::~EPollPoller(){
 	::close(epollfd_);
 }
 
 
-Timestamp EpollPoller::poll(int timeoutMs,ChannelList*activeChannels){
+Timestamp EPollPoller::poll(int timeoutMs,ChannelList*activeChannels){
 	LOG_TRACE<<"fd total count "<<channels_.size();
 	int numEvents =::epoll_wait(epollfd_, &*events_.begin(),static_cast<int>(events_.size()),timeoutMs);
 	int savedErrno=errno;
@@ -60,14 +60,14 @@ Timestamp EpollPoller::poll(int timeoutMs,ChannelList*activeChannels){
 	}else{
 		if(errno!=EINTR){
 			errno=savedErrno;
-			LOG_SYSERR<<"EpollPoller::poll()";
+			LOG_SYSERR<<"EPollPoller::poll()";
 		}
 	}
 	return now;
 
 }
 
-void EpollPoller::fillActiveChannels(int numEvents,ChannelList*activeChannels)const{
+void EPollPoller::fillActiveChannels(int numEvents,ChannelList*activeChannels)const{
 	assert(implicit_cast<size_t>(numEvents)<=events_.size());
 	for(int i=0;i<numEvents;++i){
 		Channel* channel =static_cast<Channel*>(events_[i].data.ptr);
@@ -84,7 +84,7 @@ void EpollPoller::fillActiveChannels(int numEvents,ChannelList*activeChannels)co
 	
 }
 
-void EpollPoller::updateChannel(Channel*channel){
+void EPollPoller::updateChannel(Channel*channel){
 	Poller::assertInLoopThread();
 	const int index=channel->index();
 	LOG_TRACE<<"fd= "<<channel->fd()<<" events = "<<channel->events()<<" index "<<index;
@@ -114,7 +114,7 @@ void EpollPoller::updateChannel(Channel*channel){
 	}
 }
 
-void EpollPoller::removeChannel(Channel* channel){
+void EPollPoller::removeChannel(Channel* channel){
 	Poller::assertInLoopThread();
 	int fd=channel->fd();
 	LOG_TRACE<<"fd= "<<fd;
@@ -133,7 +133,7 @@ void EpollPoller::removeChannel(Channel* channel){
 }
 
 
-void EpollPoller::update(int operation,Channel* channel){
+void EPollPoller::update(int operation,Channel* channel){
 	struct epoll_event event;
 	memZero(&event, sizeof(event));
 	event.events=channel->events();
@@ -149,7 +149,7 @@ void EpollPoller::update(int operation,Channel* channel){
 	}
 }
 
-const char* EpollPoller::operationToString(int op){
+const char* EPollPoller::operationToString(int op){
 	switch (op) {
 		case EPOLL_CTL_ADD:
 			return "ADD";
