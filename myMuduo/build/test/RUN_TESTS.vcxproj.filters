@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\Hermes\MyLearning\myMuduo\build\CMakeFiles\ef5173c470ce3be2b40f0df4ed3a415e\RUN_TESTS_force.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{2DEC0285-BB1C-3E18-BEB1-36BFEE8EE987}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

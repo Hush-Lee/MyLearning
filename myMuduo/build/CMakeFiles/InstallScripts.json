@@ -1,11 +1,11 @@
 {
 	"InstallScripts" : 
 	[
-		"/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/cmake_install.cmake",
-		"/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/lib/cmake_install.cmake",
-		"/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/src/cmake_install.cmake",
-		"/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/test/cmake_install.cmake",
-		"/home/hush-lee/Documents/Workspace/MyLearning/myMuduo/build/app/cmake_install.cmake"
+		"C:/Users/Hermes/MyLearning/myMuduo/build/cmake_install.cmake",
+		"C:/Users/Hermes/MyLearning/myMuduo/build/lib/cmake_install.cmake",
+		"C:/Users/Hermes/MyLearning/myMuduo/build/src/cmake_install.cmake",
+		"C:/Users/Hermes/MyLearning/myMuduo/build/test/cmake_install.cmake",
+		"C:/Users/Hermes/MyLearning/myMuduo/build/app/cmake_install.cmake"
 	],
 	"Parallel" : false
 }

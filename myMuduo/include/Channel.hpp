@@ -2,6 +2,7 @@
 #include <Classes.hpp>
 #include <functional>
 #include <memory>
+#include <string>
 class Timestamp;
 class EventLoop;
 class Channel:noncopyable{

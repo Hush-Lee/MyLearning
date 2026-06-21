@@ -2,8 +2,12 @@
 #include <algorithm>
 #include <cassert>
 #include <cstddef>
-#include <stdlib.h>
+#include <cstdlib>
+#if defined(_WIN32)
+using ssize_t = long long;
+#else
 #include <sys/types.h>
+#endif
 #include <utility>
 #include <vector>
 #include <string>
@@ -78,16 +82,17 @@ public:
 		return crlf==beginWrite()?nullptr:crlf;
 	}
 
-	const char* findCRLF(char * start)const{
+	const char* findCRLF(const char * start)const{
 		assert(start>=peek());
 		assert(start<=beginWrite());
-		const char*crlf=std::search(peek(),beginWrite(),kCRLF,kCRLF+2);
+		const char*crlf=std::search(start,beginWrite(),kCRLF,kCRLF+2);
 		return crlf==beginWrite()?nullptr:crlf;
 	}
 
 	void append(const char* data,size_t len){
 		ensureWritableBytes(len);
 		std::copy(data,data+len,beginWrite());
+		hasWriten(len);
 	}
 	void append(const std::string&str){
 		append(str.c_str(),str.size());
@@ -103,10 +108,10 @@ public:
 		assert(len<=writableBytes());
 	}
 	char * begin(){
-		return buffer_.begin().base();
+		return buffer_.data();
 	}
 	const char* begin()const{
-		return buffer_.begin().base();
+		return buffer_.data();
 	}
 
 private:
