@@ -12,6 +12,7 @@ class TimeZone;
 class Logger{
 public:
 	enum LogLevel{
+		// [读码思考] 四件套里 TRACE/DEBUG 会打函数名，INFO 不打。级别与字段集合绑死，而不是“级别阈值 + 独立开关”，对线上排障的灵活性有何影响？本工程没有 AsyncLogging，同步写日志在高 QPS 下瓶颈会在哪？
 		TRACE,
 		DEBUG,
 		INFO,
@@ -28,6 +29,7 @@ public:
 		SourceFile(const char (&arr)[N])
 		      : data_(arr),
 			size_(N-1){
+		      // [读码思考] 用引用数组长度 N 在编译期拿文件名长度，再手动截 basename。相比运行时 strlen+strrchr，省在哪？只截 '/' 不截 '\\'，Windows 路径会怎样？
 		      const char* slash = strrchr(data_, '/'); // builtin function
 		      if (slash){
 			data_ = slash + 1;
@@ -82,6 +84,7 @@ public:
 	};
 
 	Impl impl_;
+	// [读码思考] 真正落盘发生在 ~Logger()：流式写入只是填缓冲，析构才 finish()+g_output。这种 RAII 提交在“宏展开成临时对象”时如何保证整条日志完整输出？中途 return/异常会截断吗？
 
 };
 
@@ -108,6 +111,7 @@ inline Logger::LogLevel Logger::logLevel()
 //   else
 //     logWarnStream << "Bad news";
 //
+// [读码思考] 上面的 if/else 吞噬陷阱说明 LOG_* 宏“自带 if”。为何不把级别判断放进函数、宏只包一层 do{...}while(0) 或立即调用的 lambda？现在这种写法在性能与安全之间取舍了什么？
 #define LOG_TRACE if (Logger::logLevel() <=Logger::TRACE) \
   Logger(__FILE__, __LINE__,Logger::TRACE, __func__).stream()
 #define LOG_DEBUG if (Logger::logLevel() <=Logger::DEBUG) \

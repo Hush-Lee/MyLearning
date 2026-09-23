@@ -1,0 +1,70 @@
+8.3 ”EventLoop: :runInLoop() 函数                                                                                          295
+
+么也必须唤醒。换名话说，只有在 IO 线程的事件回调中调用 queueInLoop() 才无须
+
+wakeup()。看了下面 doPendingFunctors() 的调用时间点，想必读者就能明白为什么。
+
+P. 287 的事件循环 EventLoop::1oop() 中需要增加一行代码，执行 pending-
+
+Functors_ 中的任务回调。
+
+77
+78
+79
+
+81
+
+SS六
+
+reactor/s03/EvyentLoop.cC
+while (!quit_)
+{
+
+activeCchannels_.clear() ;
+
+pollReturnTime_ = poller_->poll(kPolLTimeMs，&activeChannels_) ;
+
+for (ChannelList::iterator it = activeChannels_.begin();
+
+it != activeChannels_.end(); ++it)
+{
+
+(*it)->handleEvent();
+
+】
+doPendingFunctors() ;
+
+reactor/s03/EventLoop.cC
+
+EventLoop: :doPendingFunctors() 不是简单地在临界区内依次调用 Functor ，而
+
+是把回调列表 swap() 到局部变量 functors 中，这样一方面减小了临界区的长度 ( 意
+味着不会阻塞其他线程调用 queueInLoop() )，另一方面也避免了死锁 ( 因为 Functor
+可能再调用 queueInLoop() )。
+
+reactor/s03/EventLoop.cC
+178 void EventLoop: :doPendingFunctors()
+179 《
+180   std: :Vector<Functor> functors;
+181   callingPendingFunctors_ = truei
+182
+183   攻
+184   MutexLockGuard lock(mutex_) ;
+185       functors.swap(pendingFunctors_) ;
+186   】
+187
+188   for (Size_t ij = 0; ij< functors.size(); ++i)
+189   {
+190      functors[i]();
+191   】}
+192   callingPendingFunctors_ = false;
+193
+reactor/s03/EventLoop-CC
+
+由于 doPendingFunctors() 调用的 Functor 可能再调用 queueInLoop(cb) ，这时
+
+queueInLoop() 就必须 wakeup() ，和否则这些新加的 cb 就不能被及时调用了。muduo
+这里没有反复执行 doPendingFunctors() 直到 pendingFunctors_ 为空，这是有意的，
+否则 IO 线程有可能陷人死循环，无法处理 IO 事件。
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

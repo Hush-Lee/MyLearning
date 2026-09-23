@@ -1,0 +1,44 @@
+6.5 ”性能评测                                                                                                                              151
+
+从两条线的对比可以看出:
+
+1. libevent2 在初始化 event watcher 方面比muduo 快 20% (左边的两个图 )。
+2. 在事件处理方面(右边的两个图 )
+
+a. 在 100 个活动连接的情况下 ，
+当总连接数 ( 并发数 ) 小于 1000 或大于 30000 时，二者性能差不多;
+当总连接数大于 1000 或小于 30 000 时，libevent2 明显领先。
+b. 在 1000 个活动连接的情况下，
+当并发数小于 10 000 时，libevent2 和 muduo 得分接近;
+当并发数大于 10000 时，muduo 明显占优。
+
+这里有两个问题值得探讨:
+
+1. 为什么 muduo 花在初始化上的时间比较多?
+2. 为什么在一些情况下它比 libevent2 慢很多?
+
+我仔细分析了其中的原因，并参考了 liberv 的作者 Marc Lehmann 的观点导，结
+论是: 在第一轮初始化时，libevent2 和 muduo 都是用 epol1_ctL(fd，EPOLL_CTL_
+ADD，.,.) 来添加文件描述符的 event watcher。不同之处在于，在后面 24 轮中，
+muduo 使用了 epol1_ctl(fd，EPOLL_CTL_MOD，. . .) 来更新已有的 event watcher;
+然而 libevent2 继续调用 epol1_ct1(fd，EPOLL_CTL_ADD，. . .) 来重复添加包，并忽
+略返回的错误码 EEXIST ( File exists )。在这种重复添加的情况 下，EPOLL_CTL_ADD
+将会快速地返回错误，而 EPOLL_CTL_MOD 会做更多的工作，花的时间也更长。于是
+libevent2 捡了个便宜。
+
+为了验证这个结论，我改动了 muduo，让它每次都用 EPOLL_CTL_ADD 方式初始
+化和更新 event watcher，并忽略返回的错误。
+
+第二轮测试结果见图 6-6 的细虚线，可见改动之后的 muduo 的初始化性能比
+libevent2 更好，事件处理的耗时也有所降低 〈我推测是 kernel 内部的原因 )。
+
+这个改动只是为了验证想法，我并没有把它放到 muduo 最终的代码中去，这或
+许可以留作日后优化的余地。 (具体的改动是 muduo/net/polleEPollPollercc 第 138 行和
+173 行，读者可自行验证。)
+
+同样的测试在双核笔记本电脑上运行了一次，结果如图 6-7 所示。 (我的笔记本
+电脑的 CPU 主频是 2.4 GHz，高于台式机的 1.86 GHz，所以用时较少。)
+
+21 http:/tistsschmorp deypipermaiVlibew2010q2/001041html
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

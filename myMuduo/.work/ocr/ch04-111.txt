@@ -1,0 +1,48 @@
+4和.4 线程的创建与销毁的守则                                                                                            33
+
+线程的销毁有几种方式了:
+
+自然死亡。从线程主函数返回，线程正常退出。
+
+非正常死亡。从线程主函数抛出异常或线程触发 segfault 信和号等非法操作 18。
+自杀。在线程中调用 pthread_exit() 来立刻退出线程。
+
+他杀。其他线程调用 pthread_cancel() 来强制终止某个线程。
+
+pthread_kil1() 是往线程发信号，留到 $4.10 再讨论。
+
+线程正常退出的方式只有一种，即自然死亡。任何从外部强行终止线程的做法和
+想法都是错的号20。佐证有: Java 的Thread class 把 stop() 、suspend() 、destroy()
+等郴数都废弃 (deprecated ) 了，Boost.Threads 根本就不提供 thread: :cancel() 成
+员函数飞。因为强行终止线程的话 (无论是自杀还是他杀 )，它没有机会清理资源。
+也没有机会释放已经持有的锁，其他线程如果再想对同一个 mutex 加锁，那么就会
+立刻死锁。因此我认为不用去研究 cancellation point 这种“鸡肋”概念 (见下一页 )。
+
+如果确实需要强行终止一个耗时很长的计算任务，而又不想在计算期间周期性
+地检查某个全局退出标志，那么可以考虑把那一部分代码 fork() 为新的进程，这样
+杀〈kil1(2) ) 一个进程比杀本进程内的线程要安全得多。当然，fork() 的新进程与
+本进程的通信方式也要慎重选取，最好用文件摘述符 (pipe(2)/socketpair(2)/TCP
+socket ) 来收发数据，而不要用共享内存和路进程的互斥器等 IPC，因为这样仍然有
+死锁的可能。
+
+muduo: :Thread 不是传统意义上的RAII class，因为它析构的时候没有销毁持有
+的 Pthreads 线程句柄 〈pthread_t )，也就是说 Thread 的析构不会等待线程结束。一
+般而言，我们会让 Thread 对象的生命期长于线程，然后通过 Thread: :join() 来等待
+线程结束并释放线程资源。如果 Thread 对象的生命期短于线程，那么就没有机会释
+放 pthread_t 了。muduo: :Thread 没有提供 detach() 成员函数，因为我不认为这是必
+要的。
+
+最后，我认为如果能做到前面提到的“程序中线程的创建最好能在初始化阶段全
+部完成"，则线程是不必销毁的，伴随进程一直运行，彻底避开了线程安全退出可能
+面临的各种困难，包括 Thread 对象生命期管理、资源释放等等。
+
+17 http:/blogcsdnnet/program_thinkarticle/details/3991107
+
+18 通常伴随进程死亡。如果程序中的某个线程意外终止，我不认为让进程继续带伤运行下去有何必要。
+19 http:www<cppblogcorytymons/archive/2008/12719/69810.html
+
+20 httpypwwwcppblogcomylymons/archive/2008/12725/70227html
+
+21 http/wwwboostorg/docylibs1 34 0/doc/htmlthread/faq.html
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

@@ -31,6 +31,7 @@
 
 const char digits[] = "9876543210123456789";
 const char* zero = digits + 9;
+// [读码思考] digits 把 0~9 排成“以 zero 为中心、可负下标取用”的表。相对 "0123456789"[lsd] 或 switch，这样写省了什么分支？可读性差值不值？
 static_assert(sizeof(digits) == 20, "wrong number of digits");
 
 const char digitsHex[] = "0123456789ABCDEF";
@@ -54,6 +55,7 @@ size_t convert(char buf[], T value)
   {
     *p++ = '-';
   }
+  // [读码思考] 对有符号数，i%10 与随后补 '-' 的写法，在 value==INT_MIN 时是否安全？为何必须 do-while 先写后判（0 也要打出一位）？对无符号类型 value<0 恒假，靠什么抑制警告？
   *p = '\0';
   std::reverse(buf, p);
 
@@ -230,6 +232,7 @@ void LogStream::formatInteger(T v)
 {
   if (buffer_.avail() >= kMaxNumberSize)
   {
+    // [读码思考] 用 const_cast 向 current() 指向的内存原地写入，再 add(len)。为何不暴露可写 char* 接口以免 const_cast？avail 不足时整数被静默跳过，调用方如何得知日志缺了一段？
     size_t len = convert<T>(const_cast<char*>(buffer_.current()), v);
     buffer_.add(len);
   }
@@ -298,6 +301,7 @@ LogStream& LogStream::operator<<(const void* p)
 }
 
 // FIXME: replace this with Grisu3 by Florian Loitsch.
+// [读码思考] 浮点仍用 snprintf("%.12g")，FIXME 点名 Grisu3。为何整数自研、浮点却留着 libc？%.12g 对金额/坐标/高精度计时器值分别会丢什么信息？
 LogStream& LogStream::operator<<(double v)
 {
   if (buffer_.avail() >= kMaxNumberSize)

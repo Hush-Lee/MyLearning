@@ -1,0 +1,47 @@
+6.2 ”安装                                 127
+
+$ ./hello-client.py localhost
+Hello schen
+My time is Sun May 13 12:56:44 2012
+
+但是连接同一局域网的另外一台服务器时，收到的数据是不完整的。错在哪里?
+
+$ ./hello-client.py atom
+Hello schen
+
+出现这种情况的原因是高级语言 (Java、Python 等 ) 的 Sockets 库并没有对
+Sockets API 提供更高层的封装，直接用它编写网络程序很容易掉到陷阱里，因此我
+们需要一个好的网络库来降低开发难度。网络库的价值还在于能方便地处理并发连接
+(86.6 )。
+
+6.2 ”安装
+
+源文件tar 包的下载地址: httpy/code.googlecom/p/muduo/downtoadsylist ，此处以 muduo-
+0.8.2-betatargz 为例。
+
+muduo 使用了 Linux 较新的系统调用 ( 主要是 timerfd 和eventfd ), 要求 Linux
+的内核版本大于 2.6.28。我自己用 Debian 6.0 Squeeze / Ubuntu 10.04 LTS 作为主要
+开发环境 ( 内核版本 2.6.32 )，以 g++ 4.4 为主要编译器版本，在 32-bit 和 64-bit x86
+系统都编译测试通过。muduo 在 Fedora 13 和 CentOS 6 上也能正常编译运行，还有
+热心网友为 Arch Linux 编写了 AUR 文件 4。
+
+如果要在较旧的 Linux 2.6 内核 5 上使用 muduo，可以参考 backportdif 来修改代
+码。不过这些系统上没有充分测试，仅仅是编译和冒烟测试通过。另外 muduo 也可
+以运行在嵌入式系统中，我在 Samsung S3C2440 开发板 ( ARM9 ) 和 Raspberry Pi
+(ARMI11 ) 上成功运行了muduo 的多个示例。代码只需略作改动, 请参考 armlinux.diff。
+
+muduo 采用 CMake 5 为build system，安装方法如下 :
+
+$ sudo apt-get instal1l cmake
+
+muduo 依末于 Boost7，也很容易安装:
+$ sudo apt-get install libboost-dev Libboost-test-dev
+
+4 httpy/aurarchtinuxorg/packages.php?ID=49251
+
+5 例如 Debian 5.0 Lenny、Ubuntu 8.04、CentOS 5 等旧的发行版。
+
+5 最好不低于2.8 版，CentOS 6 自带的 2.6 版也能用，但是无法自动识别 Protobuf 库。
+7 核心库只依赖 TR1，示例代码用到了其他 Boost 库。
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

@@ -1,0 +1,67 @@
+6.6 详解 muduo 多线程模型
+
+173
+
+有突发计算的应用 (乔
+
+ 6-14。
+
+用线程池把一个连接上的计算任务分配给多个线程去做)，见
+
+Conn 1 established
+
+Conn 2 established
+
+Base IO Thread         | IOoThread 1                 IO Thread 2                 Threads in pool
+ee                人
+                    T                    开               TT
+ poll                poll                poll             wait | |    wait
+1   1
+1   1
+中              站                                                   1   1
+司 accept ”assign 、[                              1
+CD poll                     poll                                              1 |
+rr              _                                                   1   |
+accept assign                              下                           1 1
+国 poll                   Conn 2 readable  L poll
+一一
+Conn 1 readable_                   相 read
+呈                    区
+民 decode
+四          putin pool
+poll
+国生
+目 write
+呈                    1
+图 6-14
+
+这种方案看起来复杂，其实写起来很简单，只要把方案 8 的代码加一行 server-_
+
+.SetThreadNum(CnumThreads); 就行，这里就不汉
+
+攻例了。
+
+一个程序到底是使用一个 event loop 还是使用多个 event loops 呢? ZeroMQ 的
+手册给出的建议是守，按照每千兆比特每秒的吞吐量配一个 event loop 的比例来设
+置 event loop 的数目，即 muduo: :TcpServer: :setThreadNum() 的参数。依据这条经
+验规则,在编写运行于千兆以太网上的网络程序时，用一个 event loop 就足以应付网
+
+络 ID。如果程序本身没有多少计算量，而主要瓶颈在网络和
+则来办，只用一个 eventloop。另一方面，如果程序的 IO民
+
+荫宽 ，那么可以按这条规
+
+宽较小，计算量较大，而
+
+且对延迟不敏感，那么可以把计算放到 thread pool 中，也可以只用一个 event loop。
+
+值得指出的是，以上假定了 TCP 连接是同质的，没有优先级之分，我们看重的
+是服务程序的总吞吐量。但是如果 TCP 连接有优先级之分，那么单个 event loop 可
+能不适合，正确的做法是把高优先级的连接用单独的 event loop 来处理。
+
+在 muduo 中，属于同一个 event loop 的连接之间没有事件优先级的差别。我
+这么设计的原因是为了防止优先级反转。比方说一个服务程序有 10 个心跳连接，有
+
+3引 httpyfwwwzeromqorg/areafaqftoc3
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

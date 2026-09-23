@@ -55,8 +55,10 @@ TcpClient::~TcpClient()
     assert(loop_ == conn->getLoop());
     // FIXME: not 100% safe, if we are in different thread
     CloseCallback cb = std::bind(&rm::removeConnection, loop_,std::placeholders::_1);
+    // [读码思考] 析构里为何要把 closeCallback 改绑到 rm::removeConnection？若不改绑，回调里残留的 this（TcpClient）指针在 TcpClient 已析构后会怎样？
     loop_->runInLoop(
         std::bind(&TcpConnection::setCloseCallback, conn, cb));
+    // [读码思考] 为何只有 unique（唯一引用）时才 forceClose？若用户还持有 connection() 返回的 shared_ptr，此刻强关会不会打断用户正在使用的连接？
     if (unique)
     {
       conn->forceClose();
@@ -121,6 +123,7 @@ void TcpClient::newConnection(int sockfd)
   conn->setWriteCompleteCallback(writeCompleteCallback_);
   conn->setCloseCallback(
       std::bind(&TcpClient::removeConnection, this, _1)); // FIXME: unsafe
+  // [读码思考] setCloseCallback 绑定了裸 this，注释标了 unsafe——若 TcpClient 先于 TcpConnection 析构，谁来保证这个回调不再被调用？（对照析构里的重绑逻辑）
   {
 	  std::lock_guard<std::mutex>lock(mutex_);
     connection_ = conn;
@@ -136,10 +139,12 @@ void TcpClient::removeConnection(const TcpConnectionPtr& conn)
   {
 	  std::lock_guard<std::mutex>lock(mutex_);
     assert(connection_ == conn);
+    // [读码思考] 这里 connection_.reset() 之后 conn 还安全吗？若这是最后一份引用，connectDestroyed 为何还要 queueInLoop 延后执行而不是立刻做？
     connection_.reset();
   }
 
   loop_->queueInLoop(std::bind(&TcpConnection::connectDestroyed, conn));
+  // [读码思考] retry_ && connect_ 才 connector_->restart()——用户调用 stop() 或 disconnect() 后，这个分支被跳过的意义是什么？restart 会立刻重连还是重新走 Connector 的退避？
   if (retry_ && connect_)
   {
     LOG_INFO << "TcpClient::connect[" << name_ << "] - Reconnecting to "

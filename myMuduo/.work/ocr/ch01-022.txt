@@ -1,0 +1,49 @@
+mn和及广
+
+4                                                                  第1章 ”线程安全的对象生命期管理
+
+1.1.1 线程安全的定义
+
+依据 [JCP]，一个线程安全的 class 应当满足以下三个条件:
+
+。 多个线程同时访问时，其表现出正确的行为。
+。无论操作系统如何调度这些线程，无论这些线程的执行顺序如何交织
+
+(interleaving )。
+
+。 调用端代码无须额外的同步或其他协调动作。
+
+依据这个定义，C++ 标准库里的大多数 class 都不是线程安全的，包括 std: :
+string、std: :vector 、std: :map 等,因为这些 class 通常需要在外部加锁才能供多个
+线程同时访问。
+
+1.1.2 ”MutexLock 与 MutexLockGuard
+
+为了便于后文讨论，先约定两个工具类。我相信每个写 C++ 多线程程序的人都
+实现过或使用过类侯功能的类，代码见 $2.4。
+
+MutexLock 封装临界区 (critical section )，这是一个简单的资源类，用了AI 手
+法 [CCS, 条款13] 封装互斥器的创建与销毁。临界区在 Windows 上是 struct CRITI-
+CAL_SECTION，是可重和的; 在 Linux 下是 pthread_mutex_t，默认是不可重人的:。
+MutexLock 一般是别的 class 的数据成员。
+
+MutexLockGuard 封装临界区的进入和退出，即加锁和和解锁。MutexLockGuard 一
+般是个栈上对象，它的作用域刚好等于临界区域。
+
+这两个 class 都不允许拷贝构造和赋值，它们的使用原则见 821。
+
+1.1.3 ”一个线程安全的 Counter 示例
+
+编写单个的线程安全的 class 不算太难，只需用同步原语保护其内部状态。例如
+下面这个简单的计数器类 Counter:
+
+// A thread-safe counter
+class Counter : boost::noncopyable
+{
+// copy-ctor and assignment should be private by default for a class.
+public:
+Counter() : value_(0) {】}
+
+2 可重人与不可重人的讨论见 $2.1.1。
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

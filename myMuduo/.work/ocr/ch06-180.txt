@@ -1,0 +1,64 @@
+162                                                                                第6章 ”muduo 网络库简介
+
+UNP CSDA 方案归人0 ~ 5。方案 5也是目前用得很多的单线程 Reactor 方案，
+muduo 对此提供了很好的支持。方案 6 和方案 7 其实不是实用的方案，只是作为过
+渡品。方案 8 和方案 9 是本文重点介绍的方案，其实这两个方案已经在 $S3.3 “多线
+程服务器的常用编程模型”中提到过，只不过当时没有用具体的代码示例来说明。
+
+在对比各方案之前,我们先看看基本的 micro benchmark 数据 ( 前两项由 Thread_
+bench.cc 测得,第三项由 BlockingQueue benchcc 测得， 硬件为 E5320，内核 Linux 2.6.32 ):
+
+e。 fork()+exit(): 534.7bs。
+。 pthread_create()+pthread_join(): 42.5hns，其中创建线程用了 26.1ns。
+。 Push/pPop a blocking queue : 11.5hs。
+
+。 Sudoku resolve: 100us ( 根据题目难度不同，浮动范围 20~200hs )。
+
+方案0 这其实不是并发服务器，而是 iterative 服务器，因为它一次只能服务一
+个客户。代码见 [UNP] 中的 Figure 1.9，[UNP] 以此为对比其他方案的基准点。这个
+方案不适合长连接，倒是很适合 daytime 这种 write-only 短连接服务。以下 Python
+代码展示用方案 0 实现 echo server 的大致做法(本章的 Python 代码均没有考虑错
+误处理 ):
+
+recipeS/pythor/echo-iterative.py
+import Socket
+
+3
+
+4
+
+5 def handle(client_socket，client_address) :
+6
+
+7
+
+8
+
+while True:
+
+data = client_socket.recv(4096)
+
+if data:
+9            sent = client_socket.send(data)    # Sendal1?
+10        else:
+11          print “disconnect"，client_address
+12            client_socket.close()
+13            break
+14
+15 jif__namne__ == ”_main__"”:
+16    listen_address = 〔("0.0.0.0"，2007)
+地     Server_socket = socket.socket(socket.AF_INET，socket.SOCK_STREAM)
+18             server_socket.bind(listen_address)
+19            server_socket .listen(5)
+20
+21     while True:
+22        (client_socket，client_address) = server_socket.accept()
+23        print “got connection from"，client_address
+24       handle(client_socket，client_address)
+
+recipeSypython/echo-iterative.py
+
+C6~C13 是 echo 服务的“业务逻辑循环”，从 C21~C24 可以看出它一次只能服务
+一个客户连接。后面列举的方案都是在保持这个循环的功能不变的情况下，设法能高
+
+Linux 多线程服务端编程: 使用 muduo C++ 网络库

@@ -26,6 +26,7 @@ std::string stackTrace(bool demangle)
   {
     size_t len = 256;
     char* demangled = demangle ? static_cast<char*>(::malloc(len)) : nullptr;
+    // [读码思考] 为什么从第 1 帧开始收集（跳过 stackTrace 自己）？若在 A→B→Logger 构造处抓栈，最终字符串里是否还包含“真正抛错/调用”的那一帧？对定位够用吗？
     for (int i = 1; i < nptrs; ++i)  // skipping the 0-th, which is this function
     {
       if (demangle)
@@ -46,6 +47,7 @@ std::string stackTrace(bool demangle)
         {
           *plus = '\0';
           int status = 0;
+          // [读码思考] __cxa_demangle 可能 realloc 扩容 demangled，成功后 demangled=ret。循环结束只 free(demangled) 一次——若中途某帧 demangle 成功扩容、后一帧失败，指针链是否始终唯一可 free？为何不能每帧独立 malloc/free？
           char* ret = abi::__cxa_demangle(left_par+1, demangled, &len, &status);
           *plus = '+';
           if (status == 0)

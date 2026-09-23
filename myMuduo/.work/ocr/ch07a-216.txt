@@ -1,0 +1,49 @@
+198                                                                                       第7章。” muduo 编程示例
+
+examples/asio/chat/codech
+12 class LengthHeaderCodec : boost::noncopyable             |
+13 攻
+14 “public:
+15   typedef boost: :function<void (const muduo: :net: :TcpConnectionPtr&，
+16                              const muduo: :String& message，
+17                              muduo: :Timestamp)> StringMessageCallback;
+18
+19   explicit LengthHeaderCodec(const StringMessageCcallback& cb)
+20     : messageCallback_(cb)
+21    人{
+22  】
+onMessage() 和 send() 同前。
+66 private:
+67    StringMessageCallback messageCallback_;
+68   const static Size_t kHeaderLen = Sizeof(int32_t) ;
+69 】;
+examples/asio/chat/codech
+
+这段代码把以 Bufferx 为参数的 MessageCallback 转换成了以 const string& 为
+参数的 StringMessagecallback，让用户代码不必关心分包操作，有具体的调用时序
+图见 p. 231 图 7-29。如果编程语言相同，客户端和服务端可以《应该 ) 共享同一个
+codec，这样既节省工作量，又避免因对协议理解不一致而导致的错误。
+
+7.3.4 服务端的实现
+
+聊天服务器的服务端代码小于 100 行，不到 asio 的一半。
+
+请先阅读 p. 200 C65~C69 的数据成员的定义。除了经常见到的 EventLoop 和
+TcpServer，ChatServer 还定义了 codec_ 和 connections_ 作为成员，后者存放目前
+已建立的客户连接。在收到消息之后，服务器会遍历整个容器，把消息广播给其中的
+每一个 TCP 连接 (onSstringMessage() )。
+
+首先，在构造机数里注册回调:
+
+examples/asio/chat/servercC
+16 class ChatServer : boost::noncopyable
+17 攻
+18 public:
+19   ChatServer(EventLoopx 1oop，
+20             const InetAddress& listenAddr)
+21   : loop_(loop)，
+22    server_(loop，1istenAddr，“ChatServer ”)，
+23    codec_(boost: :bind(&CchatServer: :onStringMessage，this，_1，_2，_3))
+24   {
+
+Linux 多线程服务端编程: 使用 muduo C++ 网络库

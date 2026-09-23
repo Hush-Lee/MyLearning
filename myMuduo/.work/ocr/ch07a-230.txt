@@ -1,0 +1,39 @@
+212                                                                                       第7章” muduo 编程示例
+
+writeIndex 返回原位以备新一轮使用 ( 见图 7-9 )，这和图 7-5 是一样的。
+
+8 readable =0            writable = 1024
+一全                                             人                                             、\
+0
+readIndex(8)                                     size(1032)
+WriteIndex(8)
+图 7-9
+
+以上过程可以看作是发送方发送了两条消息，长度分别为 50 字节和 350 字节，
+接收方分两次收到数据，每次 200 字节，然后进行分包，再分两次回调客户代码。
+
+自动增长
+
+muduo Buffer 不是固定长度的，它可以自动增长，这是使用 vector 的直接好
+处。假设当前的状态如图 7-10 所示。( 这和前面的图 7-8 是一样的。)
+
+58           readable = 350                writable = 624
+乒                 本机                                      :有                                                        和
+0               |                                                                              |
+readIndex(58)          writeIndex(408)                          size(1032)
+图 7-10
+
+客户代码一次性写入 1000 字节，而当前可写的字节数只有 624，那么 buffer 会
+自动增长以容纳全部数据，得到的结果如图 7-11 所示。注意 readIndex 返回到了前
+面，以保持 Prependable 等于 kCheapPrependable。由于 vector 重新分配了内存，原
+来指向其元素的指针会失效，这就是为什么 readIndex 和 writeIndex 是整数下标而
+不是指针。 ( 注意: 在目前的实现中 prependable 会保持 58 字节，留待将来修正。)
+
+8                                          readable = 1350                              writable = 0
+站                                                             个                                                            昌
+0 +                             4
+readIndex(8)                                                                              WriteIndex(1358)
+Size(1358)
+图 7-11
+
+Linux 多线程服务端编程: 使用 muduo C++ 网络库

@@ -1,0 +1,91 @@
+6.4 ”使用教程                                                                                                                              141
+
+1. 拒绝连接。 ”什么都不做，程序空等。
+
+Do whNh 上靖
+
+[
+己
+
+examples/twisted/finger/finger01.cc
+#include <muduo/Vnet/EventLoop .h>
+
+using namespace muduo;
+Using namespace muduo: :net;
+
+int main()
+
+{
+EventLoop 1oop;
+loop.1oop();
+
+}
+
+examples/twisted/finger/finger01.cc
+
+2. 接受新连接。 ”在 1079 端口侦听新连接，接受连接之后什么都不做，程序空
+
+等。muduo 会自动丢弃收到的数据。
+
+DADmmmW有靖
+
+品吕上与
+
+examples/twisted/finger/finger02.Cc
+#include <muduo/Vnet/EventLoop .h>
+
+#include <muduo/Vnet/VTcpServer .h>
+
+using namespace muduo;
+using namespace muduo: :net;
+
+int main()
+{
+EventLoop 1oop;
+TcpServer server(&loop，InetAddress(1079)，"Finger ”);
+Server .start();
+1oop.1oop() ;
+】
+
+examples/twisted/finger/finger02.cc
+
+3. 主动断开连接。 ”接受新连接之后主动断开。以下省略头文件和 namespace。
+
+了
+
+8
+
+由
+10
+11
+12
+13
+14
+二
+16
+好
+18
+19
+
+examples/twisted/finger/finger03.CC
+void onConnection(const TcpConnectionPtr& conn)
+攻
+
+if (conn->connected())
+
+{
+
+conn->shutdown() ;
+
+归
+
+】
+
+int main()
+
+{
+EventLoop 1loop;
+TcpServer server(&loop，InetAddress(1079)，"Finger ”) ;
+Server .setConnectionCallback(onConnection) ;
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

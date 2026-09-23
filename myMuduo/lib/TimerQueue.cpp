@@ -18,6 +18,7 @@
 #include <unistd.h>
 #include <utility>
 #include <vector>
+// [读码思考] 为什么用 timerfd 把「最早到期时间」注册进 epoll，而不是像 EventLoop::wakeup 那样用 eventfd 纯做通知？两者在定时器场景下的职责有何本质差别？
 int creatTiemrFd(){
 	int timerfd=::timerfd_create(CLOCK_MONOTONIC,TFD_NONBLOCK|TFD_CLOEXEC);
 	if(timerfd<0){
@@ -78,6 +79,7 @@ TimerQueue::~TimerQueue(){
 }
 
 
+// [读码思考] addTimer 为何先 new Timer 再 runInLoop 插入，而不是整个流程都丢进 loop？跨线程调用时，TimerId 里的裸指针在插入完成前是否已经暴露给调用方？
 TimerId TimerQueue::addTimer(TimerCallback cb,Timestamp when,double interval){
 	Timer* timer=new Timer(std::move(cb),when,interval);
 	loop_->runInLoop(std::bind(&TimerQueue::addTimerInLoop,this,timer));
@@ -108,6 +110,7 @@ void TimerQueue::cancelInLoop(TimerId timerid){
 		delete it->first;
 		activeTimers_.erase(it);
 	}else if(callingExpiredTimer_){
+		// [读码思考] 为何找不到 activeTimers_ 且正在回调时，要把 cancel 记入 cancelingTimers_ 而不是直接忽略？这是在处理「回调里 cancel 自己/邻居」的哪种竞态？
 		cancelingTimers_.insert(timer);
 	}
 	assert(timers_.size()==activeTimers_.size());
@@ -117,7 +120,8 @@ void TimerQueue::handleRead(){
 	loop_->assertInLoopThread();
 	Timestamp now(Timestamp::now());
 	readTimerfd(timerfd_,now);
-	std::vector<Entry>expired=getExpired(now);
+	std::vector<Entry> expired=getExpired(now);
+	// [读码思考] handleRead 为何先 getExpired 批量取出再统一 run，而不是边遍历边处理？若回调里又 addTimer/cancel 了别的定时器，这个两阶段结构如何隔离干扰？
 	callingExpiredTimer_=true;
 	cancelingTimers_.clear();
 	for(const auto & it :  expired){
@@ -131,6 +135,7 @@ void TimerQueue::handleRead(){
 std::vector<TimerQueue::Entry> TimerQueue::getExpired(Timestamp now){
 	assert(timers_.size()==activeTimers_.size());
 	std::vector<Entry> expired;
+	// [读码思考] 用 lower_bound(哨兵) 切出所有已到期项：哨兵为何取 (now, UINTPTR_MAX)？若同刻有多个相同 expiration 的 Timer，这个比较规则如何保证它们全部被划入 expired？
 	Entry sentry(now,reinterpret_cast<Timer*>(UINTPTR_MAX));
 	auto end = timers_.lower_bound(sentry);
 	assert(end==timers_.end()||now<end->first);
@@ -150,6 +155,7 @@ void TimerQueue::reset(const std::vector<TimerQueue::Entry>&expired,Timestamp no
 	Timestamp nextExpire;
 	for(const auto & it: expired){
 		ActiveTimer timer(it.second,it.second->sequence());
+		// [读码思考] reset 对 repeat 定时器 restart 后重新 insert，对一次性或已在 cancelingTimers_ 里的则 delete——为何不把 restart 逻辑放在 handleRead 的 run() 之后单独做？统一收在 reset 有什么好处？
 		if(it.second->repeat()&&cancelingTimers_.find(timer)==cancelingTimers_.end()){
 			it.second->restart(now);
 			insert(it.second);
@@ -174,6 +180,7 @@ bool TimerQueue::insert(Timer* timer){
 	bool earliestChanged=false;
 	auto it=timers_.begin();
 	Timestamp when=timer->expiration();
+	// [读码思考] insert 返回 earliestChanged 的意义是什么？只有新定时器比「当前队首」更早时才 resetTimerfd，若每次都重设 timerfd 会浪费什么？
 	if(it==timers_.end()||when<it->first){
 		earliestChanged=true;
 	}

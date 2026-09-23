@@ -1,0 +1,107 @@
+39
+
+41
+42
+43
+
+45
+
+47
+
+49
+
+3
+52
+53
+
+55
+56
+57
+58
+59
+60
+61
+62
+63
+
+65
+
+67
+
+69
+
+70
+71
+
+16                                                              第1章 “线程安全的对象生命期管理
+
+1.8 ”应用到 Observer 上
+
+既然通过 weak_ptr 能探查对象的生死,那么 Observer 模式的竞态条件就很容易
+解决，只要让 0bservable 保存 weak_ptr<Observer> 即可:
+
+recipes/thread/tesMyObseryer_safe.cc
+class 0Observable  // not 106% thread safel!
+
+攻
+
+public:
+void register_(weak_ptr<Observer> x); // 参数类型可用 const weak_ptr<Observer>&
+// void unregister(weak_ptr<Observer> x); // 不需要它
+void notifyobservers() ;
+
+private:
+
+mutable MutexLock mutex_;
+
+std: :vector<weak_ptr<0bserver> > observers_;
+
+typedef std: :vector<weak_ptr<Observer> >::iterator Iterator;
+
+上
+
+void Observable: :notifyobservers()
+
+{
+
+MutexLockGuard lock(Cmutex_) ;
+
+Iterator it = observers_.begin(); // Iterator 的定义见第 49 行
+while (it != observers_.end())
+
+人
+
+shared_ptr<Observer> obj(it->lock()); // 尝试提升，这一步是线程安全的
+if (obj)
+
+二
+
+// .提升成功，现在引用计数值
+obj->update(); // 没有竞态
+本中光二
+
+】
+
+else
+
+{
+// 对象已经销毁，从容器中拿掉 weak_ptr
+it = observers_.erase(it);
+】
+】
+】
+
+至少为 2 〈想想为什么 人
+条件，因为 obj 在栈上，对象不可能在本作用域内销毁
+
+recipes/thread/test/Observer_safe.cC
+
+就这么简单。前文代码 (3) 处 〈P. 10 的 C17 ) 的竞态条件已经弥补了。思考: 如
+果把 C48 改为 vector<shared_ptr<0bserver> > observers_; ，会有什么后果?
+
+解决了吗
+
+把 observerx 替换为 weak_ptr<0bserver> 部分解决了 Observer 模式的线程安
+全，但还有以下几个疑点。这些问题留到本章 $1.14 中去探讨，每个都是能解决的。
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

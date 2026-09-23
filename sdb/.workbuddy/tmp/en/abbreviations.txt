@@ -1,0 +1,28 @@
+                                ABBREVIATIONS
+
+
+ABI       application binary interface   NTFPOC     non-trivial for the purposes
+ASLR      address space layout                           of calls
+              randomization              PGID       process group identifier
+AVX       Advanced Vector Extensions     PID        process identifier
+CFA       canonical frame address        PIE        position-independent
+CIE       common information entry                       executable
+DAP       Debug Adapter Protocol         PLT        procedure linkage table
+DIE       DWARF information entry        RAII       resource acquisition is
+                                                         initialization
+ELF       executable and linkable
+              format                     RAM        random access memory
+
+FDE       frame description entry        SIMD       single instruction
+                                                         multiple data
+FPR       floating-point register
+                                         SSE        Streaming SIMD Extensions
+GDB       GNU debugger
+                                         SYSV ABI   System V application binary
+GDB/MI    GDB machine interface                          interface
+GDB RSP   GDB remote serial protocol     TGID       thread group identifier
+GOT       global offset table            TID        thread identifier
+GPR       general-purpose register       TLS        thread-local storage
+LSB       Linux Standard Base            vDSO       virtual dynamic shared object
+LSM       Linux Security Module
+

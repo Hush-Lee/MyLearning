@@ -1,0 +1,52 @@
+2.8 借 shared_ptr 实现 copy-on-write                                                                     55
+
+第二种做法的要点是用 shared_ptr 管理 std: :set，在遍历的时候先增加引用计
+数，阻止并发修改。当然 Inventory: :add() 和 Inventory: :remove() 也要相应修改，
+采用本节前面 post() 和 traverse() 的方案。完整的代码见 recipesthread/tesWRequest-
+Inventory testcC。
+
+注意目前的方案仍然没有解决 Request 对象析构的 race condition，这点还是留
+作练习吧。一种可能的答案见 recipes/thread/test/Requestlnventory test2.C。
+
+用普通 mutex 蔡换读写锁的一个例子
+
+场景: 一个多线程的 C++ 程序，24h x 5.5d 运行。有几个工作线程 Thread-
+Worker{0, 1 2, 3}，处理客户发过来的交易请求; 另外有一个背景线程 ThreadBack-
+ground，不定期更新程序内部的参考数据。这些线程都跟一个 hash 表打交道，工作
+线程只读，背景线程读写，必然要用到一些同步机制，防止数据损坏。这里的示例代
+码用 std: :map 代替 hash 表，意思是一样的:
+
+Using namespace std;
+typedef map<string，vector<pair<string，int> > > Map;
+
+Map 的 key 是用户名，value 是一个 vector，里边存的是不同 stock 的最小交易
+间隔，vector 已经排好序，可以用二分查找。
+
+我们的系统要求工作线程的延迟尽可能小，可以容忍背景线程的延迟略大。一天
+之内，背景线程对数据更新的次数屈指可数，最多一小时一次，更新的数据来自于网
+络，所以对更新的及时性不敏感。Map 的数据量也不大，大约一干多条数据。
+
+最简单的同步办法是用读写锁: 工作线程加读锁，背景线程加写锁。但是读写锁
+的开销比普通 mutex 要大，而且是写锁优先，会阻塞后面的读锁。如果工作线程能
+用最普通的非重人 mutex 实现同步，就不必用读写锁，这能降低工作线程延迟。我
+们借助 shared_ptr 做到了这一点: (recipes/thread/tesVCustomercc)
+
+class CustomerData : boost: :noncopyable
+{
+
+public:
+
+CustomerData() : data_(Cnew Map)
+
+{ 】}
+
+int query(const string& customer，const string& stock) const;
+
+private :
+
+typedef std::pair<string，int> Entry;
+typedef std: :vector<Entry> EntryList;
+typedef std: :map<string，EntryList> Map;
+typedef boost: :shared_ptr<Map> MapPtr;
+
+Linux 多线程服务端编程: 使用 muduo C++ 网络库

@@ -1,0 +1,64 @@
+72 文件传输                                                                                                 191
+
+为什么 TcpConnection: :shutdown() 没有直接关闭 TCP 连接
+
+我曾经收到一位网友的来信: “在 simple 的 daytime 示例中，服务端主动关闭
+时调用的是如下函数序列，这不是只是关闭了连接上的写操作吗，怎么是关闭了整个
+连接?”
+
+void DaytimeServer: :onConnection(const muduo: :net::TcpConnectionPtr& conn)
+
+{
+
+if (conn->connected())
+
+攻
+conn->send(Timestamp::now().toFormattedString() +“\n");
+conn->shutdown(); // 调用 TcpConnection: :shutdown()
+
+}
+
+void TcpConnection: :shutdown()
+if (state_ == kConnected)
+{
+
+setState(kDisconnecting);
+// 调用 TcpConnection: :shutdownInLoop()
+loop_->runInLoop(boost: :bind(&TcpConnection: :shutdownInLoop，this));
+
+】}
+
+void TcpConnection: :shutdownInLoop()
+
+中
+
+1oop_->assertInLoopThread() ;
+
+if (!channel_->isWriting()) // 如果当前没有发送数据
+{
+
+// we are not writing
+socket_->shutdownwWrite(); // 调用 Socket::shutdownWrite()
+
+】
+】}
+
+void Socket: :shutdownwWrite()
+{
+
+Sockets: :ShutdownWrite(sockfd_) ;
+寺
+
+void sockets::shutdownWrite(int sockfd)
+
+int ret = ::Shutdown(Ssockfd，SHUT_WR) ;
+
+// 检查错误
+】
+
+笔者答复如下 :
+
+muduo TcpConnection 没有提供 close() ，而只提供 shutdown() ，这么做是为了
+收发数据的完整性。
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

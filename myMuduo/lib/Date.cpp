@@ -17,6 +17,7 @@ char require_32_bit_integer_at_least[sizeof(int) >= sizeof(int32_t) ? 1 : -1];
 int getJulianDayNumber(int year, int month, int day)
 {
   (void) require_32_bit_integer_at_least; // no warning please
+  // [读码思考] 这组整数公式如何一次处理闰年、大小月、世纪规则？若改成 mktime/timegm 或逐日累加，在“纯日期、无时区”这个需求下，代价和错误面分别多在哪？
   int a = (14 - month) / 12;
   int y = year + 4800 - a;
   int m = month + 12 * a - 3;
@@ -47,6 +48,7 @@ Date::Date(int y, int m, int d)
 
 Date::Date(const struct tm& t)
   : julianDayNumber_(getJulianDayNumber(
+        // [读码思考] struct tm 的 tm_year/tm_mon 为何要 +1900/+1 才是真实年月？这种“零点偏移”约定在跨库对接时最容易漏什么？闰秒字段 tm_sec==60 要不要处理？
         t.tm_year+1900,
         t.tm_mon+1,
         t.tm_mday))

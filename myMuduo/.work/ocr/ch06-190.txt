@@ -1,0 +1,61 @@
+了2                                                                                    第6章 ”muduo 网络库简介
+
+Base IO Thread                IO Thread 1                    IO Thread 2
+
+T                                               T                                               T
+
+有                                Di                                HL
+poll                           poll                           poll
+
+Conn 1 established
+
+本 accept ”assign  。
+Conn 2 established ”上四 poll                    poll
+
+accept ”assign                                             L
+
+Conn 2 readable        poll
+Conn 3 established           pol
+
+| decod
+poll                   poll                         四
+Conn 1 readable_ |-                        compute
+read                  encode
+发
+-- 0              Write
+于                       思 poll
+
+ 6-13
+
+方案 9 代码见: examples/sudoku/server_ muttiloop.cc。它与 server basiccc 的区别很小, 最
+关键的只有一行代码: server_.setThreadNum(numThreads);
+
+$ diff server_basic.cc server_multiloop.cc -up
+
+--- Server_basic.cc    2011-06-15 13:40:59.000000009 +0860
++++ Server_multiloop.cc 2011-06-15 13:39:53.000000000 +0800
+ee@ -21,19 +21,22 @e class SudokuServer
+
+-~ SudokuServer(EventLoopx loop，const InetAddress& listenAddr)
++ SudokuServer(EventLoopxr loop，const InetAddress& listenAddr，int numThreads)
+: loop_(Loop)，
+server_(loop，1listenAddr ，“SudokuServer ") ，
+StartTime_(Timestamp::now())
+
+{
+
+server_.setConnectionCallback(
+boost: :bind(&SudokuServer: :onConnection，this，_1));
+Server_.setMessageCallback(
+boost: :bind(&SudokuServer: :onMessage，this，_1，_2，_3));
+十        server_.setThreadNum(numThreads) ;
+
+】
+
+方案 10 ”这是 Nginx 的内置方案。如果连接之间无交互，这种方案也是很好的
+选择。工作进程之间相互独立，可以热升级。
+
+方案 11 ”把方案 8 和方案 9 混合，既使用多个 Reactor 来处理 IO，又使用线程
+池来处理计算。这种方案适合既有突发 IO 〈利用多线程处理多个连接上的 IO )，又
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

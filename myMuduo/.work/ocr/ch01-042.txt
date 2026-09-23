@@ -1,0 +1,53 @@
+24                                                      第1章 ”线程安全的对象生命期管理
+
+1.11.2 ”弱回调
+
+把 shared_ptr绑(boost::bind ) 到boost:function 里, 那么回调的时候 Stock-
+Factory 对象始终存在，是安全的。这同时也延长了对象的生命期 ，使之不短于绑得
+的 boost:function 对象。
+
+有时候我们需要“如果对象还活着，就调用它的成员函数，否则忽略之”的语意，
+就像 0bservable: :notifyobservers() 那样，我称之为“弱回调”。这也是可以实现
+的，利用 weak_ptr，我们可以把 weak_ptr 绑到 boost: :function 里，这样对象的生
+命期就不会被延长。然后在回调的时候先尝试提升为 shared_ptr，如果提升成功，说
+明接受回调的对象还健在，那么就执行回调; 如果提升失败，就不必劳神了。
+
+使用这一技术的完整 stockFactory 代码如下:
+
+class StockFactory : public boost: :enable_shared_from_this<StockFactory>，
+boost: :noncopyable
+
+{
+public:
+shared_ptr<Stock> get(const String& key)
+shared_ptr<Stock> pStock ;
+MutexLockGuard lock(mutex_) ;
+weak_ptr<Stock>& wkStock = stocks_[key];， // 注意 wkStock 是引用
+pStock = wkStock.lock();
+if (〔(!pStock)
+人
+pStock.reset(new Stock(key)，
+boost: :bind(&StockFactory: :weakDeleteCallback，
+boost: :weak_ptr<StockFactory>(shared_from_this())，
+-1));
+// 上面必须强制把 shared_from_this() 转型为 weak_ptr，才不会延长生命期，
+// 因为 boost::bind 持贝的是实参类型，不是形参类型
+WwWkStock = pStock;
+】
+return pStock ;
+】
+private:
+
+static void weakDeleteCallback(const boost: :weak_ptr<StockFactory>& wkFactory，
+Stock* Stock)
+人
+shared_ptr<StockFactory> factory(wkFactory.lock()); // 尝试提升
+if (factory) “// 如果 factory 还在，那就清理 stocks_
+
+人
+factory->removeStock(stock) ;
+】
+delete stock;i // sorry，I lied
+】
+
+Linux 多线程服务端编程: 使用 muduo C++ 网络库

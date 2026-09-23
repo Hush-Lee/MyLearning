@@ -1,0 +1,43 @@
+50                                                                                         第2章 ”线程同步精要
+
+上面这个 Singleton 没有任何花哨的技巧，它用 pthread_once_t来保证 lazy-ini-
+tialization 的线程安全。线程安全性由 Pthreads 库保证，如果系统的 Pthreads 库有
+bug，那就认命吧 ，多线程程序反正也不可能正确执行了。
+
+使用方法也很简单 :
+
+Foo& foo = Singleton<Foo>::instance();
+
+这个 Singleton 没有考虑对象的销毁。在长时间运行的服务器程序里，这不是一
+个问题，反正进程也不打算正常退出 (89.2.2 )。在短期运行的程序中,程序退出的时
+候自然就释放所有资源了 ( 前提是程序里不使用不能由操作系统自动关闭的资源，比
+如跨进程的 mutex )。在实际的 muduo: :Singleton class 中，通过 atexit(3) 提供了
+销毁功能各 ，聊胜于无轩了。
+
+另外,这个 Singleton 只能调用默认构造郴数，如果用户想要指定T 的构造方式，
+我们可以用模板特化 ( template specialization ) 技术来提供一个定制点，这需要引入
+另一层间接 (another level of indirection )。
+
+2.6 ”sleep(3) 不是同步原语
+
+我认为 sleep()/usleep()Vnanosleep() 只能出现在测试代码中，比如写单元测
+试的时候和; 或者用于有意延长临界区，加速复现死锁的情况，就像 $S2.1.2 示范的那
+样。sleep 不具备 memory barrier 语义，它不能保证内存的可见性，见 p. 84 的例子。
+
+生产代码中线程的等待可分为两种: 一种是等待资源可用 (要么等在 select/
+poll/epoll_wait 上,要么等在条件变量上 4 ); 一种是等着进入临界区 ( 等在 mutex
+上 ) 以便读写共享数据。后一种等待通常极短 ，否则程序性能和伸缩性就会有问题。
+
+在程序的正常执行中，如果需要等待一段已知的时间，应该往 event loop 里注
+册一个timer，然后在 timer 的回调函数里接着干活，因为线程是个珍贵的共享资源，
+不能轻易浪费 ( 阻塞也是浪费 )。如果等待某个事件发生，那么应该采用条件变量或
+IO 事件回调，不能用 sleep 来轮询。不要使用下面这种业余做法:
+
+42 Linux 上 sysconf(_SC_ATEXIT_MAX) ; 返回一个足够大的数，不必担心 ATEXIT_MAX(32) 的限制。
+
+4 涉及时间的单元测试不那么好写，短的如一两秒，可以用 sleep(); 长的如一小时、一天，则得想其他
+办法，比如把算法提取出来并把时间注人进去。
+
+4 等待 BlockingQueue/CountDownLatch 亦可归人此类。
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

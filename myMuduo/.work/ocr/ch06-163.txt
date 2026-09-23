@@ -1,0 +1,47 @@
+6.5 ”性能评测                                                                                                 145
+
+性能对比原则: 采用对方的性能测试方案，用 muduo 实现功能相同或类似的程
+序，然后放到相同的软硬件环境中对比。
+
+注意这里的测试只是简单地比较了平均值; 其实在严肃的性能对比中至少还应该
+考虑分布和百分位数 (Percentile ) 的值 5 8。限于篇幅，此处从略。
+
+6.5.1 muduo 与 Boost.Asio、1libevent2 的吞吐量对比
+
+我在编写 muduo 的时候并没有以高并发、高吞吐为主要目标。但出乎我的意料，
+Ping Pong 测试表明，muduo 的吞吐量比 Boost.Asio 高 15% 以上; 比 libevent2 高
+18% 以上,个别情况甚至达到 70%.
+
+测试对象
+boost 1.40 中的 asio 1.4.3
+asio 1.4.5 《http:/Wthink-async.cormAsio/Download )
+
+libevent 2.0.6-rc 〈 httpVWmonkeyorg/-provyoyitibevent-2.0.6-rctargz )
+e。 muduo 0.1.1
+
+测试代码
+
+easio 的测试代码取自 http/asio.cys.sourceforge.net/viewyc/asio/asio/src/tests/performance/，
+未做更改。
+
+。 我自己编写了 libevent2 的 ping pong 测试代码，路径是 recipes/pingpong/libevent/。
+由于这个测试代码没有使用多线程，所以只对比 muduo 和 libevent2 在单线程 ，
+下的性能。
+
+。muduo 的测试代码位于 examples/pingpong/，代码如 gist 2 所示。
+
+muduo 和 asio 的优化编译参数均为 -02 -finline-limit=1000。
+
+$ BUILD_TYPE=release ./build.sh # 编译 muduo 的优化版本
+测试环境
+
+硬件，DELL 490 工作站，双路 Intel 四核 Xeon E5320 CPU，共 8 核，主频
+1.86GHz，内存 16GiB。
+
+软件: 操作系统为 Ubuntu Linux Server 10.04.1 LITS x86_64，编译器是 g++ 4.4.3。
+
+15 httpV/zedshawcoryessays/programmer_statshtml
+16 http:/wwwperconaxcorfiles/presentationsWVELOCITY2012-Beyond-the-Numbers.pdf
+17 httpv//gistgithubcom/564985
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

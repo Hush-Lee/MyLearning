@@ -1,0 +1,68 @@
+316                                                                     第8章 ”muduo 网络库设计与实现
+
+8.8 TcpConnection 发送数据
+
+发送数据比接收数据更难，因为发送数据是主动的，接收读取数据是被动的。这
+也是本章先介绍 TcpServer 后介绍 Tcpclient 的原因。到目前为止，我们只用到了
+Channel 的 ReadCallback:
+
+。TimerQueue 用它来读 timerfd(2)。
+
+se。 EventLoop 用它来读 eventfd(2) 。
+
+。 TcpServer/Acceptor 用它来读 listening socket。
+e。 TcpConnection 用它来读普通 TCP socket。
+
+本节会动用其 writecallback， 由于 muduo 采用level trigger，因此我们只在需
+要时才关注 writable 事件，和否则就会造成 busy loop。s08/Channelh 的改动如下 :
+
+reactor/s08/ChanneLh
+51    void enableReading() { events_ |= kReadEvent; update(); }
+52 ! yoid enableWriting() { events_ |= kWriteEvent; update(); }
+53 ! void disableWriting() { events_ &= ~kWriteEvent; update(); }
+54    void disableAl1() { events_ = kNoneEvent; update(); }
+55 + bool isWriting() const { return events_ & kWriteEvent; }
+reactor/s08/ChanneLh
+
+TcpConnection 的接口中增加了 send() 和 shutdown() 两个函数，这两个函数都
+可以跨线程调用。为了简单起见，本章只提供一种 send() 重载。
+
+reactor/s08/TcpConnectionh
+51
+
+52
+53
+
+//void send(const voidx* message，size_t len);
+// Thread safe.
+
+void send(const std::string& message) ;
+
+// Thread safe .
+
+void shutdown();
+
+十十十十十
+
+55
+
+TcpConnection 的状态增加到了4个，和目前 muduo 的实现一致。
+
+enum StateE { kConnecting，kConnected，kDisconnecting，kDisconnected，]};
+
+其内部实现增加了两个 *InLoop 成员函数，对应前面的两个新接口函数，并使用
+Buffer 作为输出缓冲区。
+
+78    void handleCclose() ;
+
+79    void handleError() ;
+
+80 + void sendInLoop(const std::string& message) ;
+8L + yvoid shutdownInLoop();
+
+94    Buffer inputBuffer_;
+95 + Buffer outputBuffer_;
+
+reactor/s08/TcpConnectionh
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

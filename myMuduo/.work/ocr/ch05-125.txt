@@ -1,0 +1,40 @@
+第5章
+
+“日志 (logging )”有两个意思:
+
+。 诊断日志 (diagnosticlog) “即log4j、logback、slf4jj、glog 、g2log 、log4cxx、
+log4cpP 、log4cplus 、Pantheios 、ezlogger 等常用日志库提供的日志功能。
+
+。 交易日志 (transaction log) 即数据库的 write-ahead log !、文件系统的 jour-
+naling ” 等,用于记录状态变更,通过回放日志可以逐步恢复每一次修改之后的
+状态。
+
+本章的“日志”是前一个意思，即文本的、供人阅读的日志，通常用于故障诊断
+和追踪 (trace ) 3，也可用于性能分析。日志通常是分布式系统中事故调查时的唯一
+线索，用来追寻蛛丝马迹，查出元区 。
+
+在服务端编程中，日志是必不可少的，在生产环境中应该做到“Log Everything
+All The Time”4。对于关键进程，日志通常要记录
+
+1. 收到的每条内部消息的 id 〈还可以包括关键字段、长度、hash 等 );
+2. 收到的每条外部消息的全文 5;
+
+3. 发出的每条消息的全文 ，每条消息都有全局唯一的 id *;
+
+4. 关键内部状态的变更，等等。
+
+每条日志都有时间蕉，这样就能完整追踪分布式系统中一个事件的来龙去脉。也
+只有这样才能查清楚发生故障时究竟发生了什么，比如业务处理流程卡在了哪一步。
+
+1 httpVWen wikipedia.org/wiki/Write-ahead logging ”不同的数据库有不同的称呼，如 binary log、redo log 等。
+2 httpV/enwikipedia.org/wikiournaling file_system
+
+3 httpW/en wikipedia.org/wiki/Traceability
+
+4 httpy/highscalabilitycorytog-everything-all-time
+
+5 第 2、3 两条或许不适用于分布式存储系统的 bulk data，但适用于 meta data。
+
+5可用8$9.4 的办法生成。
+
+107

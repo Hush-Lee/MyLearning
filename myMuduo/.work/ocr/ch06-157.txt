@@ -1,0 +1,58 @@
+6.4 ”使用教程                                                                                                                             139
+
+在构造函数里注册回调函数。
+examples/simple/echo/echocc
+10 EchoServer::EchoServer(muduo: :net::EventLoopx Loop，
+11                      const muduo: :net::InetAddress& listenAddr)
+12   : loop_(loop)，
+13    Server_(l1oop，1listenAddr ，"EchoServer"”)
+14 攻
+15          Server_.SsetConnectionCallback(
+16        boost: :bind(&EchoServer::onCconnection，this，_1));
+17          Server_.SsetMessageCallback(
+18        boost: :bind(&EchoServer: :onMessage，this，_1，_2，_3));
+19 】}
+examples/simple/echo/echocc
+
+2. 实现 EchoSserver: :onConnection() 和 EchoServer: :onMessage()。
+
+examples/simple/echo/echo.cC
+26 void EchoServer: :onConnection(const muduo: :net: :TcpConnectionPtr& conn)
+27 {
+
+28   LOG_INF0 << “EchoServer - ”<< conn->peerAddress() .toIpPort() << ”-> ”
+29          << conn->localAddress() .toIpPort() << "is ”
+
+30         << (conn->connected() ? "UP”: "DOWN”);
+
+31 }
+
+32
+33 void EchoServer: :onMessage(const muduo: :net::TcpConnectionPtr& conn，
+
+34                                     muduo: :net: :Bufferx buf，
+35                              muduo: :Timestamp time)
+36 攻
+
+37     muduo: :string msg(buf->retrieveAl1AsString());
+38   LOG_INF0O << conn->name() << ”echo ”<< msg.Size() << ”bytes，”
+
+39          <<“data received at ”<< time.toString();
+40       conn->send(msg) ;
+41 】}
+
+examples/simple/echo/echocc
+
+C37 和 C40 是 echo 服务的“业务逻辑”: 把收到的数据原封不动地发回客户端。
+注意我们不用担心 C40 的 send(msg) 是否完整地发送了数据，因为 muduo 网络库会
+帮有我们管理发送缓冲区。
+
+这两个函数体现了“基于事件编程”的典型做法，即程序主体是被动等待事件发
+生，事件发生之后网络库会调用 ( 回调 ) 事先注册的事件处理函数 (event handler )。
+
+在 onConnection() 图数中，conn 参数是 TcpConnection 对象的 shared_ptr，
+TcpConnection: :connected() 返回一个 bool 值，表明目前连接是建立还是断开，
+TcpConnection 的 peerAddress() 和 localAddress() 成员函数分别返回对方和本地
+的地址(以 InetAddress 对象表示的了 和Port )。
+
+Linux 多线程服务端编程: 使用 muduo C++ 网络库

@@ -1,0 +1,50 @@
+8
+
+香
+与实
+
+尖 贡
+
+muduo 网络库设计
+
+本章从零开始逐步实现一个类似 muduo 的基于 Reactor 模式的 C++ 网络库，大
+体反映了 muduo 网络相关部分的开发过程。本章大致分为三段，为了与代码匹配，
+本章的小节从 0 开始编号。注意本章呈现的代码与现在 muduo 的代码略有出人。
+
+1. $8.0 至 $8.3 介绍 Reactor 模式的现代 C++ 实现，包括 EventLoop、Poller、
+
+Channel、TimerQueue 、EventLoopThread 等 class;
+
+2. $8.4至$8.9 介绍基于 Reactor 的单线程、非阻塞、并发 TCP server 网络编程，
+主要介绍 Acceptor 、Socket 、TcpServer 、TcpConnection 、Buffer 等 class;
+
+3. $8.10 至 $8.13 是提高篇，介绍 one loop Per thread 的实现 (用 EventLoop-
+ThreadPool 实现多线程 TcpServer )，Connector 和 TcpClient class，还有用
+
+epol1(4) 替换 pol1(2) 作为 Poller 的 IO multiplexing 机制等。
+本章的代码位于 recipesreacto/，会直接使用 muduo/base 中的日志、线程等基础库。
+
+8.0 ”什么都不做的 EventLoop
+
+首先定义 EventLoop class 的基本接口: 构造函数、析构函数、1loop() 成员枯数。
+注意 EventLoop 是不可拷贝的，因此它继承了 boost: :noncopyable。muduo 中的大
+多数 class 都是不可拷贝的，因此以后只会强调某个 class 是可拷贝的。
+
+reactor/s00/EventLooph
+
+16 class EventLoop : boost::noncopyable
+17 攻
+
+18 public:
+
+19
+
+20   EventLoop() ;
+
+21       ~EventLoop() ;
+
+22
+
+23   void loop();
+
+277

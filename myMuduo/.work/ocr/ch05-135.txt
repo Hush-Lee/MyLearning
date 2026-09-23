@@ -1,0 +1,46 @@
+5.3 ”多线程异步日志                                                                                                                     117
+
+当“条件”满足时，先将当前缓冲 ( currentBuffer_ ) 移人 buffers_ (上65 )，并立
+刻将空闲的 newBufferl 移为当前缓冲 ( C66 )。注意这整段代码位于临界区之内，因
+此不会有任何 race condition。接下来将 buffers_ 与 buffersToWrite 交换 ( C67 )，后
+面的代码可以在临界区之外安全地访问 buffersTowrite，将其中的日志数据写人文件
+(C73 )。临界区里最后干的一件事情是用 newBuffer2 替换 nextBuffer_(C68~C71 )，这
+样前端始终有一个预备 buffer 可供调配。nextBuffer_ 可以减少前端临界区分配内存
+的概率，缩短前端临界区长度。注意到后端临界区内也没有耗时的操作，运行时间为
+常数。
+
+C74 会将 buffersTowrite 内的buffer 重新填充 newBuffer1 和 newBuffer2，这样下一
+次执行的时候还有两个空闲buffer 可用于替换前端的当前缓冲和预备缓冲。最后，这
+四个缓冲在程序启动的时候会全部填充为 0，这样可以避免程序热身时 page fault 引
+发性能不稳定。
+
+运行图示
+
+以下再用图表展示前端和后端的具体交互情况。一开始先分配好四个缓冲区 A、
+B、C、D，前端和后端各持有其中两个。前端和后端各有一个缓冲区数组，初始时都
+是空的。
+
+第一种情况是前端写日志的频度不高，后端 3 秒超时后将“当前缓冲 current-
+Buffer -”写人文件，见图 5-1 ( 图中变量名为简写，下同 )。
+
+curr = 人A      curr=A(809%)      cur=C         cur =C
+next =了B              next=B              next =了B              next = B
+buffers = []     buffers = []     buffers = [A, ]     buffers = []
+一全                         人                         多                                  -和 frontend
+0                        2.9                        3                        3+
+new1l =C                       newl = null      newl = null       newl =人A
+new2 =了D                                       new2=D             new2 =了             new2 =了
+buffers = []                                   buffers = []         buffers = [A,]         buffers = []
+-ee                                                    人                         他                         人         和 backend
+0                                                    3                        3+                  Write done
+图 5-1
+
+在第 2.9 秒的时候，currentBuffer_ 使用了 80%,，在第 3 秒的时候后端线程醒过
+来, 先把 currentBuffer_送和 buffers_( C65 )，再把 newBuffer1 移用为 currentBuffer_
+(C66 )。随后第 3+ 秒，交换 buffers_和 buffersTowWrite ( C67 )，离开临界区 ，后端开
+始将buffer A 写人文件。写完 (write done ) 之后再把 newBuffer1 重新填上 ，等待下
+一次 cond_.waitForSeconds() 返回。
+
+后面在画图时将有所简化，不再画出 buffers_和 buffersToWrite 交换的步骤。
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

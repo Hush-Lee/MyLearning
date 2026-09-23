@@ -1,0 +1,58 @@
+8.1 Reactor 的关键结构                                                                                                            283
+
+Channel: :update() 会调用 EventLoop::updateCchannel()，后者会转而调用
+Poller: :updateChannel()。由于 Channelh 没有包含 EventLooph，因此 channel: :up-
+date() 必须定义在 ChanneLcc 中。
+
+Channel: :handleEvent() 是 Channel 的核心，它由 EventLoop: :loop() 调用, 它
+的功能是根据 revents_ 的值分别调用不同的用户回调。这个函数以后还会扩充。
+
+reactor/s01/ChanneLcc
+36 void Channel: :handleEvent()
+37 攻
+38   if (revents_ & POLLNVAL) {
+39     LOG_WARN << “Channel: :handle_event() POLLNVAL ";
+40  }
+41
+42   if〈revents_ & (POLLERR | POLLNVAL)) {
+43    if (errorCallback_) errorCallback_();
+44  }
+45   if (revents_ & (POLLIN | POLLPRI | POLLRDHUP7))
+46    if (readCallback_) readCallback_();
+47   】
+48   if 〈(revents_ & POLLOUT) {
+49    if (writeCcallback_) writeCcallback_();
+50   】
+51 】}
+reactor/s01/ChannelLcc
+
+8.1.2 ”Poller class
+
+Poller class 是 IO multiplexing 的封装。它现在是个具体类，而在 muduo 中是
+个抽象基类,因为 muduo 同时支持 pol1(2) 和 epol1(4) 两种 IO multiplexing 机制。
+Poller 是 EventLoop 的间接成员，只供其 owner EventLoop 在 IO 线程调用，因此无
+须加锁。其生命期与 EventLoop 相等。Poller 并不拥有 Channel1，Channel 在析构之
+前必须自己 unregister ( EventLoop: : removeChannel() )，避免空悬指针。
+
+reactor/s01/Pollerh
+17 struct pollfd;
+
+18
+
+19 namespace muduo
+
+20 攻
+
+21
+
+22 class Channel;
+
+24 /V//
+
+25 /// IO Multiplexing with pol1l(2) .
+
+26 /1//
+
+27 /// This class doesn't own the Channel objects .
+
+Linux 多线程服务端编程: 使用 muduo C++ 网络库

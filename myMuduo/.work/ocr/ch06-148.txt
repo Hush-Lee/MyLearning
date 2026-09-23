@@ -1,0 +1,101 @@
+130                                                        第6章”muduo 网络库简介
+
+网络核心库
+
+muduo 是基于 Reactor 模式的网络库，其核心是个事件循环 EventLoop ，用于响
+应计时器和 IO 事件。muduo 采用基于对象 (object-based ) 而非面向对象 (object-
+oriented ) 的设计风格，其事件回调接口多以 boost: :function + boost::bind 表达，
+用户在使用muduo 的时候不需要继承其中的 class。
+
+网络库核心位于 muduo/net 和 muduo/netpoller，一共不到 4300 行代码，以下灰底表
+
+示用户不可见的内部类。
+
+1-- Acceptorithiccjy
+
+|-- Buffer.{fh,cc}y
+
+1-- Callbacks.h
+
+1-- Channel.{fh,cc}
+
+|-- CMakeLists.txt
+
+|-- Connector.{fhyvccjl
+
+|-- Endian.h
+
+|-- EventLoop.{fh,cch
+
+1-- EventLoopThread.{h,cchy
+1-- EventLoopThreadPool.{h,cc}
+1-- InetAddress.{h,cc}
+
+|-- Polaerathiccj
+
+1-- Poler
+
+|   |-- DefaultPoller .cc
+
+|   1-- EPollPoller.fh,cc}
+| ， \-=- PollPoller.{fh,cc}
+|-- Socketathiceo
+
+1-- Sockets0ps .fth,ccl
+
+1-- TcpClient.{fh,cch}y
+
+|-- TcpConnection.{fh,cchy
+|-- TcpServer.{fh,cc}
+
+[一 放6S65
+
+1-- Timer.{fhycc}
+
+|-- TimerId.h
+
+\-- TinmerQueue fth5cocy
+
+网络附属库
+
+接受器，用于服务端接受连接
+缓冲区，非阻塞 I0 必备
+
+用于每个 Socket 连接的事件分发
+
+连接器，用于客户端发起连接
+
+网络字节序与本机字节序的转换
+事件分发器
+
+新建一个专门用于 EventLoop 的线程
+muduo 默认多线程 IO 模型
+
+IP 地址的简单封装，
+
+IO multiplexing 的基类接口
+
+I0 multiplexing 的实现
+
+根据环境变量 MUDUO_USE_POLL 选择后端
+基于 epol1(4) 的 IO multiplexing 后端
+基于 pol1(2) 的 I0 multiplexing 后端
+封装 Sockets 描述符，负责关闭连接
+封装底层的 Sockets API
+
+TCP 客户端
+
+muduo 里最大的一个类，有 366 多行
+TCP 服务端
+
+简单测试
+
+以下几个文件与定时器回调相关
+
+网络库有一些附属模块，它们不是核心内容，在使用的时候需要链接相应的库，
+例如 -Imuduo_http、-1lmuduo_inspect 等等。HttpServer 和 Inspector 暴露出一个
+http 界面，用于监控进程的状态，类似于Java JMX (8$9.5 )。
+
+附属模块位于 muduo/net/fhttp,inspect,protorpd} 等处。
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

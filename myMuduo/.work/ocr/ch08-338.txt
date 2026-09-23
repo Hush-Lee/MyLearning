@@ -1,0 +1,52 @@
+320                                        第8章”muduo 网络库设计与实现
+
+n1 = Sock.send(a)     # 第一次发送
+n2 = 0
+和 和
+
+n2 = sock.send(b) # 第二次发送，遇到 EAGAIN 会抛 socket.error 异常
+exCcept Socket.error as ex:
+
+print ex           # Socket.error: [Errno 11] Resource temporarily unavailable
+print nl
+print n2
+Sock.close()
+
+一个改进措施: TcpConnection 的输出缓冲区不必是连续的〈outputBuffer_ 改
+成 ptr_vector<Buffer> )，handlewrite() 可以用 writev(2) 来发送多块数据，这样
+或许能减小内存拷贝的次数，略微提高性能 ( 但这种性能提高不一定能被外界感知 )。
+
+在leveltrigger 模式中, 数据的发送比较麻烦，因为不能一直关注 writable 事件 ，
+不过数据的读取很简单。我认为理想的做法是对 readable 事件采用 level trigger，对
+writable 事件采用 edge trigger，但是目前 Linux 不支持这种设定。
+
+5s08/test9.cc 是 echo server (86.4.2 ), 代码从略。s08/test10cc 试验 TcpConnection: :
+send() 的功能，它和前面的 Python 示例相近，都是通过命令行指定两条消息的大
+小，然后连续发送两条消息。通过选择不同的消息长度，可以试验不同的 code path。
+
+reactor/s08/test10.CCc
+9 void onCconnection(const muduo: :TcpConnectionPtr& conn)
+10 【
+11    计 〈conn->connected())
+12    长
+13      printf("onConnection(): new connection [%s] from %sNn"，
+14            conn->name().c_str()，
+15            conn->peerAddress() .toHostPort().c_str());
+16      conn->send(message1) ;
+17      conn->send(message2) ;
+18      conn->shutdown() ;
+19    】
+20      else
+2 攻
+22      printf("onConnection(): connection [%s] is downN\n"，
+23                   conn->name() .c_str());
+24    】}
+25 }
+reactor/s08/test10.CC
+
+8.9 完善 TcpConnection
+
+至此 TcpConnection 的主体功能接近完备，可以应付大部分 muduo 示例的需求
+了。本节补充几个小功能，让它成为可以实用的单线程非阻塞 TCP 网络库。
+
+Linux 多线程服务端编程: 使用 muduo C++ 网络库

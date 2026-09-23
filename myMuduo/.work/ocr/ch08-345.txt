@@ -1,0 +1,82 @@
+8.11 Connector                                                                                                                          至2
+
+8.11  _ Connector
+
+主动发起连接比被动接受连接要复杂一些，一方面是错误处理麻烦，另一方面
+是要考虑重试。在非阻塞网络编程中，发起连接的基本方式是调用 connect(2)，当
+socket 变得可写时表明连接建立完毕。当然这其中要处理各种类型的错误，因此我们
+把它封装为 Connector class。接口如下:
+
+reactor/s11/Connectorh
+25 class Connector : boost: :noncopyable
+
+26 f
+
+27 “public:
+
+28   typedef boost: :function<void (int sockfd)> NewConnectionCallback;
+29
+
+30   Connector (EventLoopx loop，const InetAddress& serverAddr) ;
+
+31       ~Connector() ;
+
+32
+
+33   void setNewConnectionCallback(const NewConnectionCallback& cb)
+
+34   { newConnectionCallback_ = cb; }
+
+35
+
+36   void start(); V// can be called in any thread
+
+37   void restart(); // must be called in loop thread
+
+38   void stop(); /V/ can be called in any thread
+
+reactor/s11/Connectorh
+
+Connector 只负责建立 socket 连接，不负责创建 TcpConnection，它的 New-
+ConnectionCcallback 回调的参数是 socket 文件描述符。以下是一个简单的测试
+(S1ltest12.c )，它会反复尝试直至成功建立连接。
+
+reactor/s11/test12.CC
+6 muduo::EventLoopx g_l1oop;
+
+8 void connectCallback(int sockfd)
+
+9 攻
+
+10        printf("connected.\n") ;
+
+11       g_loop->quit();
+
+12 】}
+
+13
+
+14 int main(int argc，charx argv[])
+
+15 【{
+
+16    muduo: :EventLoop loop;
+
+17   g_loop = &loop;
+
+18   muduo: :InetAddress addr("127.0.0.1"，9981) ;
+
+19   muduo: :ConnectorPtr connector(Cnew muduo: :Connector(&loop，addr));
+20       connector->setNewConnectionCallback(connectCallback) ;
+
+21      connector->start();
+
+22
+
+23   1oop.1oop() ;
+
+24 】
+
+reactor/s11/test12.CC
+
+Linux 多线程服务端编程: 使用 muduo C++ 网络库

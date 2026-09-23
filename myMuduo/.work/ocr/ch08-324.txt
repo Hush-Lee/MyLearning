@@ -1,0 +1,71 @@
+306                                                                  第8章”muduo 网络库设计与实现
+
+reactor/s05/TcpConnectionh
+30 Class TcpConnection : boost: :noncopyable，
+31                                           public boost::enable_shared_from_this<TcpConnection>
+32 并
+33 public:
+
+本节的 TcpConnection 没有可供用户使用的函数，因此接口从略，以下是其数
+据成员。目前 TcpConnection 的状态只有两个，kCconnecting 和 kCconnected，后面几
+节会逐渐丰富其状态。TcpConnection 使用 channel 来获得 socket 上的 IO 事件，它
+会自己处理 writable 事件，而把 readable 事件通过 MessageCallback 传达给客户。
+TcpConnection 拥有 TCP socket，它的析构函数会 close(fd) ( 在 Socket 的析构函数
+中发生 )。
+
+61 private:
+enum StateE{ kConnecting，KkConnected，}j};
+
+void setState(StateE S) { state_ = S; }
+void handleRead();
+
+EventLoopx loop_;
+
+std::string name_;
+
+69   StateE state_; // FIXME: use atomic variable
+70   // we don't expose those classes to client，
+71   boost: :scoped_ptr<Socket> Socket_;
+
+72   boost: :Scoped_ptr<Channel> channel_;
+
+73   InetAddress localAddr_;
+
+74    InetAddress peerAddr_;
+
+75   ConnectionCallback connectionCallback_;
+
+76    MessageCallback messageCallback_;
+
+77 jj
+
+83838888
+
+reactor/s05/TcpConnectionh
+
+注意 TcpConnection 表示的是“一次 TCP 连接”，它是不可再生的，一旦连接断
+开, 这个 TcpConnection 对象就没啥用了。另外 TcpConnection 没有发起连接的功能，
+其构造柄数的参数是已经建立好连接的 socket fd (无论是 TcpServer 被动接受还是
+TcpClient 主动发起 )，因此其初始状态是 kConnecting。
+
+本节的 MessageCallback 定义很原始，没有使用 Buffer class，而只是把 (const
+charx buf，int len) 传给用户，这种接口用起来无疑是很不方便的。
+
+reactor/s05VTcpConnection.cc
+
+57 void TcpConnection: :handleRead()
+
+58 工
+
+59   char buf[65536] ;
+
+60   ssize_tn = ::read(channel_->fd()，buf，sizeof buf);
+61   messageCallback_(shared_from_this()，buf，n);
+
+62   // FIXME: close connection if n ==
+63
+
+}
+reactor/s05/TcpConnection.CC
+
+Linux 多线程服务端编程: 使用 muduo C++ 网络库

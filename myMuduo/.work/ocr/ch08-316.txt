@@ -1,0 +1,75 @@
+298                                                                       第8章 ”muduo 网络库设计与实现
+
+EventLoopThread 会启动自己的线程，并在其中运行 EventLoop: :loop()。其中
+关键的 startLoop() 函数定义如下，这个函数会返回新线程中 EventLoop 对象的地
+址，因此用条件变量来等待线程的创建与运行。
+
+reactor/s03/EventLoopThread.cc
+32 EventLoopx* EventLoopThread: :StartLoop()
+
+33 【攻
+
+34       assert(!ithread_.started());
+35       thread_.start() ;
+
+36
+
+37   {
+
+38     MutexLockGuard lock(mutex_) ;
+39 -    while (loop_ == NULL)
+
+40     昌
+
+41               cond_.wait();
+
+42     】}
+
+43   】
+
+5
+
+45   return loop_;
+
+46 }
+
+reactor/s03/EventLoopThread.cc
+
+线程主函数在 stack 上定义 EventLoop 对象，然后将其地址赋值给 1oop_ 成员变
+量，最后 notify() 条件变量，唤醒 startLoop()。
+
+reactor/s03/EventLoopThread.CC
+48 void EventLoopThread: :threadFunc()
+
+49 荆
+
+50   EventLoop 1loop;
+
+51
+
+52    攻
+
+53     MutexLockGuard lock(mutex_) ;
+54     1oop_ = &l1oop;
+
+55      cond_.notify();
+
+56  】
+
+57
+
+58       loop.1oop();
+
+59      //assert(exiting_);
+60 】}
+
+reactor/s03/EventLoopThread.CC
+
+由于 EventLoop 的生命期与线程主函数的作用域相同，因此在 threadFunc() 退
+出之后这个指针就失效了。好在服务程序一般不要求能安全地退出 (89.2.2 )，这应该
+不是什么大问题。
+
+Ss03/test6cc 测试了 EventLoopThread 的功能，也测试了路线程调用 EventLoop: :
+runInLoop() 和 EventLoop: :runAfter()，代码从略。
+
+Linux 多线程服务端编程: 使用 muduo C++ 网络库

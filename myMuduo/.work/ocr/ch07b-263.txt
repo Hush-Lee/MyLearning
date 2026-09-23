@@ -1,0 +1,59 @@
+78 定时器                                                                                                                                 245
+
+42 int main()
+
+43 攻
+
+44   muduo: :net: :EventLoop loop;
+45    Printer printer(&loop);
+
+46       loop.1oop() ;
+47 }
+
+examples/asio/tutorialtimer4AtimercCc
+
+最后我再强调一遍，在非阻塞服务端编程中，绝对不能用 sleep() 或类似的办法
+来让程序原地停留等待，这会让程序失去响应，因为主事件循环被挂起了，无法处理
+IO 事件。这就像在 Windows 编程中绝对不能在消息循环里执行耗时的代码是一个道
+理，这会让程序界面失去响应。Reactor 模式的网络编程确实有些类似传统的消息驱
+动的 Windows 编程。对于“定时”任务，把它变成一个特定的消息，到时候触发相
+应的消息处理函数就行了。
+
+Boost.Asio 的 timer 示例只用到了 EventLoop: :runAfter，我再举一个 Event-
+Loop: :runEvery 的例子。
+
+7.8.5 Java Netty 示例
+
+Netty 是一个非常好的 Java NIO 网络库，它附带的示例程序有 echo 和 discard
+两个简单网络协议。与 S71 不同，Netty 版的 echo 和 discard 服务端有流量统计功
+能，这需要用到固定间隔的定时器 ( EventLoop: :runEvery )。
+
+其 client 的代码类似前文的 chargen，为节省篇幅，请阅读源码 examples/netty/
+discard/clientcc。
+
+这里列出 discard server 的完整代码。代码整体结构上与 $6.4.2 的 EchoSserver
+差别不大，这算是简单网络服务器的典型模式了。
+
+DiscardServer 可以配置成多线程服务器，muduo TcpServer 有一个内置的 one
+loop Per thread 多线程 IO 模型，可以通过 setThreadNum() 来开启。
+
+muduo/examples/netty/discard/servercc
+19 int numThreads = 0;
+20
+
+21 class DiscardServer
+
+22 攻
+
+23 “public:
+
+24   DiscardServer(EvyentLoopx loop，const InetAddress& listenAddr)
+25    : loop_(loop)，
+
+26     server_(loop，1istenAddr， "DiscardServer ") ，
+
+27               oldCounter_(6) ，
+
+28           startTime_(Timestamp: :now())
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

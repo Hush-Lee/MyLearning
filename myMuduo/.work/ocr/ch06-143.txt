@@ -1,0 +1,43 @@
+6.1
+
+到“
+
+第6和章
+muduo 网络库简介
+
+由来
+
+2010 年 3 月我写了一篇《学之者生，用之者死一 ACE 历史与简评》! ，其中提
+我心目中理想的网络库”的样子:
+
+线程安全，原生支持多核多线程。
+
+不考虑可移植性，不跨平台，只支持 Linux，不支持 Windows。
+
+主要支持 x86-64，兼顾 IA32。( 实际上 muduo 也可以运行在 ARM 上。 )
+
+不支持 UDP，只支持 TCP。
+
+不支持 Pv6，只支持 IPv4。                                                       ，
+
+不考虑广域网应用，只考虑局域网。( 实际上 muduo 也可以用在广域网上。 )
+不考虑公网，只考虑内网。不为安全性做特别的增强。
+
+只支持一种使用模式: 非阻塞 IO + one eventloop per thread ，不支持阻塞 IO。
+
+API 简单易用，只暴露具体类和标准库里的类。API 不使用 non-trivial tem-
+Plates，也不使用虚本数。
+
+只满足常用需求的 90%，不面面俱到，必要的时候以 app 来适应lib。
+只做library，不做成 framework。
+争取全部代码在 5000 行以内 (不含测试 )。
+
+在不增加复薪度的前提下可以支持 FreeBSD/Darwin，方便将来用 Mac 作为
+开发用机，但不为它做性能优化。也就是说，IO multiplexing 使用 po11(2) 和
+epol1(4)。
+
+以上条件都满足时，可以考虑搭配 Google Protocol Buffers RPC。
+
+1 http;//blog csdnunet/Solstice/archive/2010/03/1075364096aspx
+
+125

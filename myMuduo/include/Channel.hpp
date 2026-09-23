@@ -24,6 +24,7 @@ public:
 	/// Tie this channel to the owner object managed by shared_ptr,
 	/// prevent the owner object being destroyed in handleEvent.
 	void tie(const std::shared_ptr<void>&);
+	// [读码思考] tie_ 为什么是 weak_ptr 而不是 shared_ptr？handleEvent 里 lock() 失败意味着什么？
 
 	int fd() const { return fd_; }
 	int events() const { return events_; }
@@ -31,6 +32,7 @@ public:
 	// int revents() const { return revents_; }
 	bool isNoneEvent() const { return events_ == kNoneEvent; }
 
+	// [读码思考] enableReading 为何改完 events_ 必须立刻 update()？update/remove 又为何绕道 EventLoop 而不直接调 Poller？
 	void enableReading() { events_ |= kReadEvent; update(); }
 	void disableReading() { events_ &= ~kReadEvent; update(); }
 	void enableWriting() { events_ |= kWriteEvent; update(); }
@@ -62,10 +64,13 @@ private:
 	static const int kReadEvent;
 	static const int kWriteEvent;
 
+	// [读码思考] Channel 只持裸 EventLoop* 和 fd，既不拥有 loop 也不 close(fd)；所有权落在谁手里？若析构时顺手 close(fd) 会怎样？
 	EventLoop* loop_;
 	const int  fd_;
+	// [读码思考] 为何拆成 events_（关心）/revents_（就绪）两个字段，而不是 poll 后直接覆盖 events_？
 	int        events_;
 	int        revents_; // it's the received event types of epoll or poll
+	// [读码思考] index_ 的 kNew/kAdded/kDeleted 三态解决了什么问题？去掉它 Poller 会怎样？
 	int        index_; // used by Poller.
 	bool       logHup_;
 

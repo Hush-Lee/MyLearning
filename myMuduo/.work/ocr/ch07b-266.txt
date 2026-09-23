@@ -1,0 +1,42 @@
+第7章 ”muduo 编程示例
+
+248
+7.9 测量两台机器的网络延迟和时间差
+
+本节介绍一个简单的网络程序 roundtrip，用于测量两台机器之间的网络延
+迟，即“往返时间 (round trip time，RITT )"”。其主要考察定长 TCP 消息的分包与
+
+TCP_NODELAY 的作用。本节的代码见 examplewyroundtrip/roundtrip.cc。
+测量 round trip time 的办法很简单
+。 host A 发一条消息给 host B，其中包含 host A 发送消息的本地时间。
+
+。host B 收到之后立刻把消息 echo 回hostA。
+。 host A 收到消息之后, 用当前时间减去消息中的时间就得到了 round trip time。
+
+NTP 协议的工作原理与之类似瑟，不过，除了测量 round trip time，NTP 还需
+要知道两台机器之间的时间差(clock offset )，这样才能校准时间。
+
+图 7-38 是 NTP 协议收发消息的协议，round trip time = (人 一歼) -- (克 一宛)，
+clock offset = 《2十五) - (2 十 区) 。NTP 的要求是往返路径上的单程延迟要尽量相
+
+2
+等，这样才能减少系统误差。偶然误差由单程延迟的不确定性决定。
+
+client             SeTVeT
+
+ 7-38
+在我设计的 roundtrip 示例程序中，协议有所简化，如图 7-39 所示。
+client         SeTVeT
+嫉
+72
+
+73
+
+图 7-39
+
+5 NTP 的原理是持续检测本机与时间服务器的时差，调整本机的时钟频率和时间 offset，让修正后的本机
+时间与服务器时间尽量接近。NTP 的核心是一个数字锁相环，这里的“相位”就是时间，频率是时钟快
+
+慢。NTP 对时除了要拨表盘指针，还要调钟摆长短以控制钟的快慢。
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

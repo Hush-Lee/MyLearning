@@ -1,0 +1,70 @@
+8.5 TcpServer 接受新连接                                                                                                        305
+
+每个 TcpConnection 对象有一个名字，这个名字是由其所属的 Tcpserver 在创建
+TcpConnection 对象时生成，名字是 connectionMap 的 key。
+
+在新连接到达时，Acceptor 会回调 newconnection()，后者会创建 Tcpconnection 对
+象 conn, 把它加入 connectionMap, 设置好 callback, 再调用 conn->connectEstablished() ，
+其中会回调用户提供的 connectioncallback。代码如下。
+
+feactor/s05/TcpServercC
+50 void TcpServer: :newConnection(int sockfd，const InetAddress& peerAddr)
+51 《
+
+52       loop_->assertInLoopThread() ;
+
+53   char buf[32];
+
+54   snprintf(buf，sizeof buf，”"#X%d"，nextConnId_) ;
+
+55   ++nextConnId_;
+
+56   std::string connName = name_ + buf;
+
+57
+
+58   LOG_INFO << “TcpServer: :newConnection [”<< name_
+59          <<“] - new connection [”<< connName
+
+60          <<“"] from ”<< peerAddr .toHostPort();
+
+61       InetAddress localAddr(sockets: :getLocalAddr(sockfd));
+62   // FIXME pol1l with zero timeout to double confirm the new connection
+
+63   TcpConnectionPtr conn(
+
+64     new TcpConnection(loop_，connName，sockfd，1localAddr ，peerAddr));
+65   connections_[connName] = conn;
+
+66       conn->setConnectionCallback(connectionCallback_);
+
+67       conn->setMessageCal1lback(messageCallback_) ;
+
+68      conn->connectEstablished() ;
+
+69 }
+
+feactor/s05/TcpServercC
+
+练习: 给 TcpSserver 的构造函数增加 string 参数，用于初始化 name_ 成员变量。
+
+注意 muduo 尽量计依末是单向的，TcpServer 会用到 Acceptor，但 Acceptor 并
+不知道 TcpServer 的存在。TcpServer 会创建 TcpConnection，但 TcpConnection 并
+不知道 TcpServer 的存在。另外 C64 可以考虑改用 make_shared() 以节约一次 new。
+
+8.5.2 ”TcpConnection class
+
+TcpConnection class 可谓是 muduo 最核心也是最复杂的 class，它的头文件和源
+文件一共有 450 多行，是 muduo 最大的 class。本章会用5 节的篇幅来逐渐完善它。
+
+TcpConnection 是 muduo 里唯一默认使用 shared_ptr 来管理的 class，也是唯
+一继承 enable_shared_from_this 的 class，这源于其模糊的生命期，原因见 $4.7。
+
+reactor/s0S/Callbacksh
+
+21 ClLass TcpConnection;
+22 typedef boost::shared_ptr<TcpConnection> TcpConnectionPtr;
+
+reactor/s05/Callbacksh
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

@@ -105,6 +105,7 @@ class File : noncopyable
 
   string readBytes(int n)
   {
+    // [读码思考] 用 VLA（char buf[n]）读文件，n 来自 TZif 的 charcnt。栈上变长数组的上限由谁保证？恶意/损坏的 zone 文件可能引发什么？
     char buf[n];
     ssize_t nr = ::fread(buf, 1, n, fp_);
     if (nr != n)
@@ -173,6 +174,7 @@ bool readDataBlock(File& f, struct TimeZone::Data* data, bool v1)
 
   if (leapcnt != 0)
     return false;
+  // [读码思考] 文件里一旦出现闰秒记录就整表解析失败——“一分钟恒 60 秒”的简化模型会在哪些业务上算错时间？为何作者宁可放弃加载也不近似处理？
   if (isutccnt != 0 && isutccnt != typecnt)
     return false;
   if (isstdcnt != 0 && isstdcnt != typecnt)
@@ -329,6 +331,7 @@ const TimeZone::Data::LocalTime* TimeZone::Data::findLocalTime(int64_t utcTime) 
   else
   {
     Transition sentry(utcTime, 0, 0);
+    // [读码思考] 构造一个“只用于比较”的 sentry，再 upper_bound 找区间。为何不写谓词直接比 utctime？upper_bound 返回的是后一条 transition，真正生效的 offset 为何要 --iter 再取 localtimeIdx？
     std::vector<Transition>::const_iterator transI =
         std::upper_bound(transitions.begin(), transitions.end(), sentry, CompareUtcTime());
     assert(transI != transitions.begin());
@@ -385,6 +388,7 @@ const TimeZone::Data::LocalTime* TimeZone::Data::findLocalTime(
   {
     // it's a skip
     // printf("SKIP: prev %ld local %ld start %ld\n", prior_second, localtime, transI->localtime);
+    // [读码思考] 夏令时会导致本地时间“跳过”或“重复”一小时：同一 wall-clock 可能对应 0/1/2 个 UTC 时刻。postTransition 把歧义决策推给调用方——调用方（如日志、定时器）真的具备足够信息做正确选择吗？
     if (postTransition)
     {
       return &localtimes[transI->localtimeIdx];

@@ -1,0 +1,61 @@
+6.6 详解 muduo 多线程模型                                                                          163
+
+效地同时服务多个客户端。C9 代码值得商检，或许应该用 sendal1() 函数，以确保
+完整地发回数据。
+
+方案1 这是传统的 Unix 并发网络编程方案，[UNP] 称之为 child-per-client 或
+fork()-per-client，另外也俗称 Process-per-connection。这种方案适合并发连接数不
+大的情况。至今仍有一些网络服务程序用这种方式实现, 比如 PostgreSQL 和 Perforce
+的服务端。这种方案适合“计算响应的工作量远大于 fork() 的开销”这种情况，比
+如数据库服务器。这种方案适合长连接，但不太适合短连接，因为 fork() 开销大于
+求解 Sudoku 的用时。
+
+Python 示例如下, 注意其中 C9~Cl16 正是前面的业务逻辑循环，self.request 代
+替了前面的 client_socket。ForkingTCPServer 会对每个客户连接新建一个子进程，
+在子进程中调用 EchoHandler.handle()，从而同时服务多个客户端。在这种编程方
+式中,业务逻辑已经初步从网络框架分离出来，但是仍然和IO 紧密结合。
+recipes/pythor/echo-fork.py
+
+#!/Vusr/bin/ypython
+
+from SocketServer import BaseRequestHandler ，TCPServer
+from SocketServer import ForkingTCPServer，ThreadingTCPServer
+
+class EchoHandler(BaseRequestHandler) :
+def handle(self) :
+print "got connection from"，self.client_address
+while True:
+data = Self.request.recv(4096)
+if data:
+Sent = Self.request.send(data)    # sendal13?
+else:
+print“disconnect"，self.client_address
+Self.request.close()
+break
+
+enn和mh 呈
+
+六上产姜姜于
+mmhwhbr口中
+
+if __name__ == "”__main__":
+
+19    listen_address = ("0.0.0.0"，2007)
+
+20     Server = ForkingTCPServer(listen_address，EchoHandler)
+21      Server .serve_forever()
+
+[
+加
+
+recipes/pythoryVecho-fork.py
+
+方案2 ”这是传统的 Java 网络编程方案 thread-Per-connection，在 Java 1.4引入
+NIO 之前,Java 网络服务多采用这种方案。它的初始化开销比方案 1 要小很多, 但与
+求解 Sudoku 的用时差不多，仍然不适合短连接服务。这种方案的伸缩性受到线程数
+的限制，一两百个还行，几千个的话对操作系统的 sheduler 恐怕是个不小的负担。
+
+Python 示例如下，只改动了一行代码。ThreadingTCPServer 会对每个客户连接
+新建一个线程，在该线程中调用 EchoHandler.handle()。
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

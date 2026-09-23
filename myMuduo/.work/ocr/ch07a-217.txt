@@ -1,0 +1,74 @@
+73 Boost.Asio 的聊天服务器                                                                                                    199
+
+25      server_.setConnectionCallback(
+
+26          boost: :bind(&ChatServer::onConnection，this，_1));
+
+27              Server_.SetMessageCallback(
+
+28       boost: :bind(&LengthHeaderCodec: :onMessage，&codec_，_1，_2，_3));
+29   】}
+
+30
+
+31   void start()
+
+32   攻
+
+33    Server_.start();
+
+34   】
+
+examples/asio/chat/yservercCc
+
+这里有几点值得注意，在以往的代码里是直接把本 class 的 onMessage() 注册
+给 server_; 这里我们把 LengthHeaderCodec: :onMessage() 注册给 server_，然后向
+codec_ 注册了 ChatServer: :onStringMessage() ,等于说让 codec_ 负责解析消息, 然
+后把完整的消息回调给 ChatServer。这正是我前面提到的“一个简单的间接层"，在
+不增加 muduo 库的复杂度的前提下 ，提供了足够的灵活性让我们在用户代码里完成
+需要的工作。
+
+另外，server_.start() 绝对不能在构造枉数里调用，这么做将来会有线程安全
+的问题，见 $1.2 的论述。
+
+以下是处理连接的建立和断开的代码，注意它把新建的连接加入到 connec-
+tions_ 容器中，把已断开的连接从容器中删除。这么做是为了避免内存和资源泄漏，
+
+TcpConnectionPtr 是 boost: :shared_ptr<TcpConnection>, 是muduo 里唯一一个默
+认采用 shared_ptr 来管理生命期的对象。$4.7 谈了这么做的原因。
+
+exampleSs/asio/chatyserverCC
+
+36 private:
+37   void onConnection(const TcpConnectionPtr& conn)
+
+38  【
+
+39     LOG_INF0O << conn->1localAddress() .toIpPort() << ”-> ”
+40           << conn->peerAddress() .toIpPort() << ”is ”
+41           << (conn->connected() ? “UP”: “DOWN”) ;
+
+42
+
+43    if (conn->connected())
+
+44     {
+
+45             connections_.insert(conn) ;
+
+46     】}
+
+47     else
+
+48     萎
+
+49             connections_.erase(conn) ;
+
+50     }
+
+51   】
+
+以下是服务端处理消息的代码，它遍历整个 connections_ 容器，把消息打包发
+送给各个客户连接。
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

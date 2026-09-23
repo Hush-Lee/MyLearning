@@ -1,0 +1,10 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/hermes/Documents/Workspace/MyLearning/SDLRe/bin/cmake_install.cmake",
+		"/home/hermes/Documents/Workspace/MyLearning/SDLRe/bin/lib/cmake_install.cmake",
+		"/home/hermes/Documents/Workspace/MyLearning/SDLRe/bin/src/cmake_install.cmake",
+		"/home/hermes/Documents/Workspace/MyLearning/SDLRe/bin/test/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

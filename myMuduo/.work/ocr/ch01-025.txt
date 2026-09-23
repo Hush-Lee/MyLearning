@@ -1,0 +1,52 @@
+1.3 ”销毁太难                                                                                                    1
+
+1.3 ”销毁太难
+
+对象析构，这在单线程里不构成问题，最多需要注意避免空悬指针和野指针 3。
+而在多线程程序中，存在了太多的竞态条件。对一般成员函数而言，做到线程安全的
+办法是让它们顺次执行，而不要并发执行〈关键是不要同时读写共享状态 )，也就是
+让每个成员函数的临界区不重伦。这是显而易见的，不过有一个隐含条件或许不是每
+个人都能立刻想到: 成员函数用来保护临界区的互斥器本身必须是有效的。而析构函
+数破坏了这一假设，它会把 mutex 成员变量销毁掉。悲剧啊!
+
+1.3.1 mutex 不是办法
+
+mutex 只能保证函数一个接一个地执行,考虑下面的代码，它试图用互斥锁来保
+护析构函数: 〈注意代码中的(1) 和 (2) 两处标记。 )
+
+Foo: :~Foof()                     void Foo: :update()
+
+{                            {
+MutexLockGuard lock(mutex_);      MutexLockGuard lock(mutex_); // (2)
+// free internal state (1)       // make Use of internal state
+
+}                            】
+
+此时，有 A、B 两个线程都能看到 Foo 对象 x，线程 A 即将销毁 x，而线程 B 正准备
+调用 x->update()。
+
+extern Foox xi // visible by all threads
+
+// thread A人                        // thread B
+delete xi;                       业人下 故
+x = NULL; // helpless                 Xx->update() ;
+
+】}
+
+尽管线程 A 在销筑对象之后把指针置为了 NULL，尽管线程 B 在调用 x 的成员函数之
+前检查了指针 x 的值，但还是无法避免一种 race condition :
+
+1. 线程 A 执行到了析构函数的 (1) 处，已经持有了互斥锁，即将继续往下执行。
+2. 线程B通过了 if (x) 检测，阻塞在 (2) 处。
+
+接下来会发生什么，只有天晓得。因为析构函数会把 mutex_ 销毁，那么 (2) 处
+有可能永远阻塞下去，有可能进入“临界区"，然后 core dumpP ，或者发生其他更糟
+糕的情况。
+
+这个例子至少说明 delete 对象之后把指针置为 NULL 根本没用，如果一个程序要
+靠这个来防止二次释放，说明代码逻辑出了问题。
+
+3 空悬指针 (dangling pointer ) 指向已经销毁的对象或已经回收的地址，野指针 ( wild pointer ) 指的是
+未经初始化的指针 (〈 httpVW/en .wikipediaorg/wiki/Dangting_pointer )。
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

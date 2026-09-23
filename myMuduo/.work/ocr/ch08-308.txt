@@ -1,0 +1,64 @@
+290                                                                          第8章“”muduo 网络库设计与实现
+
+8.2 ”TimerQueue 定时器
+
+有了前面的 Reactor 基础，我们可以给 EventLoop 加上定时器功能。传统的
+Reactor 通过控制 select(2) 和 pol1(2) 的等待时间来实现定时，而现在在 Linux 中
+有了timerfd，我们可以用和处理 IO 事件相同的方式来处理定时，代码的一致性更
+好。muduo 中的 backportdiff 展示了传统方案。
+
+8.2.1 TimerQueue class
+
+muduo 的定时器功能由三个 class 实现，TimerId、Timer、TimerQueue，用户只
+能看到第一个 class，另外两个都是内部实现细节。TimerId 和 Timer 的实现很简单，
+这里就不展示源码了。
+
+TimerQueue 的接口很简单，只有两个盟数 addTimer() 和 cancel()。本节我们
+只实现 addTimer()，cancel() 的实现见 p. 328。addTimer() 是供 EventLoop 使用的，
+EventLoop 会把它封装为更好用的 runAt() 、runAfter() 、runEvery() 等郴数。
+
+reactor/s02/TimerOueueh
+
+28 ///
+
+29 /V// A best efforts timer queue.
+
+30 /// No guarantee that the callback will be on time.
+31 V//
+
+32 class TimerQueue : boost: :noncopyable
+
+33 攻
+
+34 “public:
+
+35   TimerQueue(EventLoopx loop);
+
+36       ~TimerQueue() ;
+
+37
+
+38   /VA/
+
+39   /// Schedules the callback to be run at given time，
+40   /// repeats if @c interval > 0.0.
+
+41   /VA/
+
+42   /V/ Must be thread safe. Usually be called from other threads .
+43   TimerId addTimer(Cconst TimerCallback& cb，
+
+44                    Timestamp when，
+
+45                double interval) ;
+
+46
+
+47   // void cancel(TimerId timerId);
+
+值得一提的是 TimerQueue 的数据结构的选择，TimerQueue 需要高效地组织目前
+尚未到期的 Timer，能快速地根据当前时间找到已经到期的 Timer，也要能高效地添
+加和删除 Timer。最简单的 TimerQueue 以按到期时间排好序的线性表为数据结构，
+muduo 最早也是用这种结构。这种结构的常用操作都是线性查找，复杂度是 O(N)。
+
+Linux 多线程服务端编程: 使用 muduo C++ 网络库

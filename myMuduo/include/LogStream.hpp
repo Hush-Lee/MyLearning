@@ -14,11 +14,13 @@ public:
 	FixedBuffer():cur_(data_){
 		setCookie(cookieStart);
 	}
+	// [读码思考] 构造/析构各挂一个空函数 cookieStart/cookieEnd，业务上毫无动作。这对“函数指针 cookie”在调试器或 ASan 类工具里可能起什么作用？指向空函数与 nullptr 有何区别？
 	~FixedBuffer(){
 		setCookie(cookieEnd);
 	}
 
 	void append(const char* buf,size_t len){
+		// [读码思考] 条件是 avail()>len 而不是 >=：最后一个字节永远写不满，是为 \\0 预留还是 off-by-one？写不下时静默丢弃整段——日志场景里“悄悄少打”与“截断后打”哪种更危险？
 		if(static_cast<size_t>(avail())>len){
 			memcpy(cur_, buf, len);
 			cur_+=len;
@@ -59,6 +61,7 @@ private:
 class LogStream:noncopyable{
 	using self=LogStream;
 public:
+	// [读码思考] 为 bool/各宽度整数/浮点/字符串逐一重载 operator<<，而不是 snprintf 一把梭或单个模板。重载集合要覆盖到什么程度才够用？若用户 << 一个自定义类型而无重载，编译器会给出什么诊断？
 	using Buffer=FixedBuffer<kSmallBuffer>;
 	self& operator<<(bool v){
 	    buffer_.append(v ? "1" : "0", 1);
@@ -144,6 +147,7 @@ private:
 
 class Fmt:noncopyable{
 public:
+	// [读码思考] Fmt 用 snprintf 支持“自定义格式串”，整数却走自研 itoa——为何不统一到一条格式化路径？fmt 与 T 类型不匹配时，static_assert(is_arithmetic) 能挡住多少危险？
 	template<typename T>
 	Fmt(const char* fmt,T val);
 	const char* data()const{return buf_;}

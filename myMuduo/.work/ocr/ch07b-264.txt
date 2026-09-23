@@ -1,0 +1,82 @@
+246                                                                                   第7章“” muduo 编程示例
+
+29   {
+
+30              server_.SsetConnectionCallback(
+
+31              boost: :bind(&DiscardServer: :onConnection，this，_1));
+
+32            Server_.SsetMessageCallback(
+
+33       boost::bind(&DiscardServer: :onMessage，this，_1，_2，_3));
+
+34      server_.setThreadNum(numThreads) ;
+
+35        1oop->runEvery(3.0，boost: :bind(&DiscardServer::printThroughput，this));
+36   】}
+
+构造函数注册了一个间隔为 3 秒的定时器, 调用DiscardServer: :printThrough-
+put() 打印出吞吐量。
+
+消息回调只比 P. 178 的代码多两行，用于统计收到的数据长度和消息次数。
+
+52   void onMessage(const TcpConnectionPtr& conn，Bufferx buf，Timestamp)
+53   攻
+
+54        size_t len = buf->readableBytes();
+55          transferred_.add(len) ;
+
+56                receivedMessages_.incrementAndGet();
+57          buf->retrieveAl1();
+
+58     】
+
+在每一个统计周期，打印数据吞吐量。
+
+60    void printThroughput()
+
+61    {
+
+62     Timestamp endTime = Timestamp::now();
+
+63     int64_t newCounter = transferred_.get();
+
+64     int64_t bytes = newCounter - 0l1dCcounter_;
+
+65     int64_t msgs = receivedMessages_.getAndSet(0) ;
+
+66     double time = timeDifference(endTime，startTime_);
+
+67     printf("X%4.3f MiB/sS %4.3f Ki Msgs/s %6.2f bytes per msg\n"”，
+68         Static_cast<double>(bytes)/time/1024/1024，
+
+69         static_cast<double>(msgs)/time/1024，
+
+70                   static_cast<double>(bytes)/static_cast<double>(msgs));
+71
+
+72     oldCounter_ = newCounter;
+
+73     startTime_ = endTime;
+
+74
+
+以下是数据成员，注意用了整数的原子操作 AtomicInt64 来记录收到的字节数和
+消息数，这是为了多线程安全性。
+
+76   EventLoopx loop_;
+
+肝   TcpServer Server_;
+
+78
+
+79   AtomicInt64 transferred_;
+
+80   AtomicInt64 receivedMessages_;
+81    int64_t 01dCounter_;
+
+82    Timestamp startTime_;
+
+83 ];
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

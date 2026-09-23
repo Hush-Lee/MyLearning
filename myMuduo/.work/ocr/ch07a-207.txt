@@ -1,0 +1,69 @@
+72 文件传输                                                                                                                              189
+
+56 void onWriteComplete(const TcpConnectionPtr& conn)
+
+57 区
+
+58    FILE* fp = boost::any_cast<FILEx>(conn->getContext());
+59     char buf[kBufSize];
+
+60    size_t nread = ::fread(buf，1，sizeof buf，fp);
+61   if (nread > 0)
+
+62    攻
+
+63    conn->send(buf ，nread) ;
+
+64    】
+
+65    else
+
+66   攻
+
+67        : :fclose(Cfp);
+
+68 fp = NULL;
+
+69      conn->setContext(fp) ;
+
+70           conn->shutdown() ;
+
+71     LOG_INFO << "FileServer - done";
+72    】
+
+73 }
+
+examples/filetransfer/download2.cc
+
+注意每次建立连接的时候我们都去重新打开那个文件，使得程序中文件描述符的
+数量翻倍 ( 每个连接占一个 socket fd 和一个 fle fd )，这是考虑到文件有可能被其他
+程序修改。如果文件是 immutable 的，一种改进措施是: 整个程序可以共享同一个
+文件描述符，然后每个连接记住自己当前的偏移量，在 onWriteCcomplete() 回调函数
+里用 pread(2) 来读取数据。
+
+这个版本也存在一个问题，如果客户端故意只发起连接，不接收数据，那么要么
+把服务器进程的文件描述符耗尽，要么占用很多服务端内存 〈 因为每个连接有 64KiB
+的发送缓冲区 )。解决办法可参考后文 $77 “限制服务器的最大并发连接数”和 SS710
+“用 timing wheel 踢掉空闲连接”。必须说明的是，muduo 并不是设计来编写面向公
+网的网络服务程序，这种服务程序需要在安全性方面下很多工夫，我个人对此不在
+行，我更关心实现内网 (不一定是局域网 ) 的高效服务程序。
+
+版本三
+
+用 shared_ptr 的 custom deleter 来减轻资源管理负担，使得 FILEx 的生命期和
+TcpConnection 一样长，代码也更简单了。
+
+examples/filetransfer/download3.cc
+$ diff download2.cc down1load3.cc -U3
+
+const int kBufSize = 64*1024;
+
+const charx g_file = NULL;
+
++typedef boost: :shared_ptr<FILE> FilePtr;
+
+void onConnection(Cconst TcpConnectionPtr& conn)
+
+{
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

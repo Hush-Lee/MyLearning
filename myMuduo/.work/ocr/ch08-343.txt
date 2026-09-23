@@ -1,0 +1,85 @@
+8.10 ”多线程 TcpServer                                                                                                              325
+
+32 + V/// Set the number of threads for handling input .
+
+33 + V/A/
+
+34 + /// Always accepts new connection in 1oop's thread .
+
+35 + /// Must be called before @c start
+
+36 + /// @param numThreads
+
+37 + /// - 90means all I/O in loop's thread，no thread will created .
+38 + V/// this is the default value.
+
+39 + V/// - 1 means all I/O in another thread .
+
+40 + /// - Nmeans a thread pool with N threads，new connections
+41 + /// are assigned on a round-robin basis.
+
+42 + yvoid setThreadNum(int numThreads) ;
+
+TcpServer 只用增加一个成员函数和一个成员变量。
+
+65   private:
+
+66    /// Not thread safe，but in loop
+
+67    void newConnection(int sockfd，const InetAddress& peerAddr) ;
+68 + V/// Thread safe.
+
+69    void removeConnection(const TcpConnectionPtr& conn) ;
+
+70 + /// Not thread safe，but in loop
+
+71 + void removeConnectionInLoop(const TcpConnectionPtr& conn) ;
+72
+
+73    typedef std: :map<std::string，TcpConnectionPtr> ConnectionMap;
+
+74
+
+75    EventLoopx loop_; // the acceptor 1oop
+
+76    const std::string name_;
+
+77    boost: :scoped_ptr<Acceptor> acceptor_; // avoid revealing Acceptor
+
+78 + boost::Sscoped_ptr<EventLoopThreadPool> threadPool_;
+
+reactor/s10/TcpServerh
+
+多线程 TcpServer 的改动很简单, 新建连接只改了3行代码。原来是把 TcpServer
+自用的 loop_ 传给 TcpConnection , 现在是每次从 EventLoopThreadPool 取得 ioLoop。
+C81 的作用是让 TcpConnection 的 ConnectionCallback 由 ioLoop 线程调用。
+
+reactor/s10/TcpServercc
+59 “void TcpServer: :newConnection(int sockfd，const InetAddress& peerAddr)
+60 攻
+
+70          InetAddress localAddr(sockets: :getLocalAddr(sockfd)) ;
+
+71    // FIXME poll with zero timeout to double confirm the new connection
+72 + EventLoopx ioLoop = threadPool_->getNextLoop();
+
+73    TcpConnectionPtr conn(
+
+74 !    new TcpConnection(ioLoop，connName，sockfd，1localAddr ，peerAddr)) ;
+75    connections_[connName] = conn;
+
+76        conn->setConnectionCallback(connectionCallback_);
+
+77         conn->setMessageCallback(messageCallback_) ;
+
+78        conn->setWriteCompleteCallback(writeCompleteCallback_);
+
+79    conn->setCloseCallback(
+
+80      boost: :bind(&TcpServer: :removeConnection，this，_1)); // FIXME: unsafe
+81 ! ioLoop->runInLoop(boost::bind(&TcpConnection;: :connectEstablished，conn));
+82
+
+reactor/s10/TcpServercc
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

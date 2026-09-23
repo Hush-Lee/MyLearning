@@ -1,0 +1,72 @@
+180                                                                                         第7章 ”muduo 编程示例
+
+C34、CZ35 取当前时间并转换为网络字节序 (Big Enqian )，C36 发送 32-bit 整数，
+C37 主动断开连接。剩下的都是例行公事的代码 ，为节省篇幅，此处从略。
+
+用 netcat 扮演客户端，并用 hexdump 来打印二进制数据，运行结果如下 :
+
+$ nc 127.0.0.1 2037 | hexdump -C
+00000069 4d 48 do d5                                  |MHBO1
+
+time 客户端
+
+因为 time 服务端发送的是二进制数据，不便直接阅读，我们编写一个客户端
+来解析并打印收到的 4个字节数据。这个程序只需要关注“三个半事件”中的“消
+息/数据到达”事件，事件处理函数如下 :
+
+examples/simple/timeclient/timeclientcC
+53 void onMessage(const TcpConnectionPtr& conn，Bufferx buf，Timestamp receiveTime)
+
+54 攻
+
+55    if (buf->readableBytes() >= sizeof(int32_t))
+
+56    人
+
+57     const voidx data = buf->peek();
+
+58      int32_t be32 = *static_cast<const int32_tx*>(data) ;
+
+59      buf->retrieve(Ssizeof(int32_t));
+
+60      time_t time = Sockets::networkToHost32(be32) ;
+
+61      Timestamp ts(Ctime * Timestamp::kMicroSecondsPerSecond) ;
+
+62      LOG_INFO << “Server time = ”<< time <<  "，”<< ts.toFormattedString();
+63    】
+
+64   else
+
+65    攻
+
+66      LOG_INFO << conn->name() << ”no enough data ”<< buf->readableBytes()
+67              << ”at ”<< receiveTime.toFormattedString();
+
+68    】
+
+69 】
+
+examples/simpletimeclient/timeclient.cC
+
+注意其中考虑到了如果数据没有一次性收全，已经收到的数据会累积在 Buffer
+里 (在 else 分支里没有调用 Buffer: :retrievex 系列函数 )，以等待后续数据到达，
+程序也不会阻塞。这样即便服务器一个字节一个字节地发送数据，代码还是能正常工
+作，这也是非阻塞网络编程必须在用户态使用接收缓冲的主要原因。
+
+这是我们第一次用到 TcpClient class，完整的代码如下 :
+
+examples/simple/timeclient/timeclient.cC
+
+17 class TimeClient : boost: :noncopyable
+
+18 攻
+
+19 “public:
+
+20   TimeClient(EventLoopx loop，const InetAddress& ServerAddr)
+21      : loop_(Loop)，
+
+22        client_(loop，serverAddr ， "TimeClient”)
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

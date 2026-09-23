@@ -1,0 +1,58 @@
+138                                                                                第6章” muduo 网络库简介
+
+在非阻塞网络编程中，如何设计并使用缓冲区? 一方面我们希望减少系统调用，
+一次读的数据越多越划算，那么似乎应该准备一个大的缓冲区。另一方面,我们希望
+减少内存占用。如果有 10 000 个并发连接，每个连接一建立就分配各 50kB 的读写组
+冲区 (s) 的话，将占用 1GB 内存，而大多数时候这些缓冲区的使用率很低。muduo
+用 readv(2) 结合栈上空间巧妙地解决了这个问题。
+
+如果使用发送缓冲区，万一接收方处理缓慢，数据会不会一直堆积在发送方，造
+成内存暴涨? 如何做应用层的流量控制?
+
+如何设计并实现定时器? 并使之与网络 IO 共用一个线程，以避免锁。
+这些问题在 muduo 的代码中可以找到答案。
+
+6.4.2 echo 服务的实现
+
+muduo 的使用非常简单，不需要从指定的类派生，也不用覆写虚函数，只需要
+注册几个回调函数去处理前面提到的三个半事件就行了。
+
+下面以经典的 echo 回显服务为例:
+1. 定义 Echoserver class，不需要派生自任何基类。
+
+examples/simple/echo/echoh
+4 #include <muduo/Vnet/TcpServer .h>
+5
+6 V/ RFC 862
+7 class EchoServer
+8 攻
+9 public:
+10   EchoServer(muduo: :net: :EventLoopx loop，
+11                        const muduo: :net::InetAddress& listenAddr);
+
+12
+
+13   void start(); // calls server_.start();
+
+14
+
+15 private:
+
+16   void onConnection(const muduo: :net: :TcpConnectionPtr& conn) ;
+17
+
+18   void onMessage(const muduo: :net::TcpConnectionPtr& conn，
+
+19                    muduo: :net: :Bufferx buf，
+
+20                muduo: :Timestamp time);
+
+， 21
+
+22 ”muduo: :net::EventLoopx loop_;
+23     muduo: :net: :TcpServer Server_;
+24 ];
+
+examples/simple/echoy/echoh
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

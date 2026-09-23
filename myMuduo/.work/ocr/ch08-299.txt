@@ -1,0 +1,107 @@
+8 Reactor 的关键结构
+
+281
+
+象都只属于某一个 IO 线程。每个 channel 对象自始至终只负责一个文件描述符 (fd )
+的 IO 事件分发，但它并不拥有这个 fda，也不会在析构的时候关闭这个 纪。Cchannel
+会把不同的 IO 事件分发为不同的回调，例如 ReadCcallback、writeCallback 等，而
+且“回调”用 boost: :function 表示，用户无须继承 Channel，Channel 不是基类。
+muduo 用户一般不直接使用 channel，而会使用更上层的封装，如 TcpConnection。
+Channel 的生命期由其 owner class 负责管理，它一般是其他 class 的直接或间接成
+员。以下是 channel 的 Public interface:
+
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+-|
+36
+37
+38
+39
+40
+41
+42
+
+43 .
+
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+
+class EventLoop;
+
+VVA/
+
+/// A selectable I/0 channel .
+
+/A/
+
+//W/ This class doesn't own the file descriptor.
+/// The file descriptor could be a socket，
+
+/V// an eventfd，a timerfd，or a signalfd
+
+class Channel : boost::noncopyable
+
+public:
+
+typedef boost: :function<void()> EventCallback;
+Channel(EventLoopx loop，int fd) ;
+
+void handleEvent() ;
+
+void setReadCallback(const EventCallback& cb)
+{ readCallback_ = cb; }
+
+void setWriteCallback(const EventCallback& cb)
+{ writeCallback_ = cb; }
+
+void setErrorCallback(const EventCallback& cb)
+{ errorCallback_ = cb; }
+
+int fd() const { return fd_; }
+int events() const { return events_; }
+
+void set_revents(int revt) { revents_ = revt; }
+bool isNoneEvent() const ({ return events_ == kNoneEvent; }
+
+void enableReading() 人 events_ |= kReadEvent; update(); }
+
+// void enableWriting() { events_ |= kWriteEvent; update(); }
+// void disableWriting() { events_ &= ~kWriteEvent; update(); }
+// void disableAl1() { events_ = kNoneEvent;j update(); }
+
+// for Poller
+int index() { return index_; 】}
+void set_index(int idx) { index_ = idx; }
+
+EventLoopx* ownerLoop() { return loop_; }
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库
+
+reactor/s01/ChanneLh
+
+reactor/s01/Channelh

@@ -1,0 +1,53 @@
+2.1 互斥器 (mutex )                                                                                                                   33
+
+2.1.1 只使用非递归的 mutex
+
+谈谈我坚持使用非递归的互斥器的个人想法。
+
+mutex 分为递归 (recursive ) 和非递归 (non-recursive ) 两种，这是 POSIX 的
+叫法，另外的名字是可重人 (reentrant ) 与非可重信。这两种 mutex 作为线程间
+(inter-thread ) 的同步工具时没有区别，它们的唯一区别在于: 同一个线程可以重复
+对 recursive mutex 加锁，但是不能重复对 non-recursive mutex 加锁。
+
+首选非递归 mutex，绝对不是为了性能，而是为了体现设计意图。non-recursive
+和 recursive 的性能差别其实不大，因为少用一个计数器，前者略快一点点而已。在
+同一个线程里多次对 non-recursive mutex 加锁会立刻导致死锁，我认为这是它的优
+点，能帮助我们思考代码对锁的期求，并且及早 (在编码阶段 ) 发现问题。
+
+毫无疑问 recursive mutex 使用起来要方便一些，因为不用考虑一个线程会自
+己把自己给锁死了，我猜这也是 Java 和 Windows 默认提供 recursive mutex 的原
+因。 (Java 语言自带的 intrinsic lock 是可重人的，它的 util.concurrent 库里提供
+ReentrantLock，Windows 的 CRITICAL_SECTION 也是可重人的。似乎它们都不提供
+轻量级的 non-recursive mutex。 )
+
+正因为它方便，recursive mutex 可能会隐藏代码里的一些问题。典型情况是你
+以为拿到一个锁就能修改对象了，没想到外层代码已经拿到了锁，正在修改(或读
+取 ) 同一个对象呢。来看一个具体的例子 (recipesthread/testMNonRecursiveMutex test'cc ):
+
+MutexLock mutex;
+std: :vector<Foo> foos;
+
+void post(const Foo& f)
+
+攻
+MutexLockGuard lock(mutex) ;
+foos.push_back(Cf);
+
+<
+
+void traverse()
+
+{
+
+MutexLockGuard lock(mutex) ;
+for 〈(std: :vector<Foo>::const_iterator it = foos.begin();
+it != foos.end(); ++it)
+攻
+it->doit();
+}
+】
+
+post() 加锁，然后修改 foos 对象; traverse() 加锁，然后遍历 foos 向量。这些都
+是正确的。
+
+Linux 多线程服务端编程: 使用 muduo C++ 网络库

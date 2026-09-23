@@ -1,0 +1,76 @@
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+
+六 王
+
+DoDDoDmomhwN 盖
+
+166                                                                             第6章“”muduo 网络库简介
+
+没有实现定时功能，而且只适合侦听 ( listen ) 一个端口的网络服务程序。如果需要
+侦听多个端口，或者要同时扮演客户端，那么代码的结构需要推倒重来。
+
+这个代码骨架可用于实现多种 TCP 服务器。例如写一个聊天服务只需改动 3行
+代码，如下所示。业务逻辑是 C28~C30: 将本连接收到的数据转发给其他客户连接。
+
+$ diff echo-pol1.py chat-pol1.py -U4
+--- echo-pol1.py 2012-08-20 08:50:49.000000000 +0800
++++ Chat-poll.py 2012-08-20 08:50:49.000000000 +0800
+
+elif event & select.POLLIN:
+clientsocket = connections[fileno]
+data = Clientsocket.recv(4096)
+if data:
+clientsocket.send(data) # sendal1l() partial?
+for (fd，othersocket) in connections.iteritems():
+if othersocket != clientsocket:
+othersocket .send(data) # sendal1l() partial3?
+
++++1
+
+else:
+poll.unregister(fileno)
+clientsocket.close()
+del connections[fileno]
+
+但是这种把业务逻辑隐藏在一个大循环中的做法其实不利于将来功能的扩展，我
+们能不能设法把业务逻辑抽取出来，与网络基础代码分离呢?
+
+Doug Schmidt 指出，其实网络编程中有很多是事务性 ( routine ) 的工作，可以
+提取为公用的框架或库，而用户只需要填上关键的业务逻辑代码，并将回调注册到框
+架中，就可以实现完整的网络服务，这正是 Reactor 模式的主要思想。
+
+如果用传统 Windows GUI 消息循环来做一个类比,那么我们前面展示 IO mmulti-
+Plexing 的做法相当于把程序的全部逻辑都放到了窗口过程 (WndProc ) 的一个巨大的
+switch-case 语句中，这种做法无疑是不利于扩展的。(各种 GUI框架在此各显神通。)
+
+LRESULT CALLBACK WndProc(CHWND hwnd，UINT message，WPARAM wParam，LPARAM lParam)
+攻
+
+Switch (message)
+
+{
+case WM_DESTROY :
+
+PostQuitMessage(6) ;
+return 6;
+// many more cases
+
+return DefWindowProc (hwnd，message，wParam，1lParam) ;
+
+】}
+
+而 Reactor 的意义在于将消息 (IO 事件 ) 分发到用户提供的处理函数，并保持网
+络部分的通用代码不变，独立于用户的业务逻辑。
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

@@ -1,0 +1,41 @@
+26                                                          第1章 ”线程安全的对象生命期管理
+
+1.12 ”替代方案
+
+除了使用 shared_ptr/weak_ptr，要想在 C++ 里做到线程安全的对象回调与析
+构，可能的办法有以下一些。
+
+1. 用一个全局的 fasade 来代理 Foo 类型对象访问，所有的 Foo 对象回调和析构都
+通过这个 facade 来做,也就是把指针替换为 objId/handle,，每次要调用对象的
+成员枉数的时候先 check-out，用完之后再 checkr-in 46。这样理论上能避免 race
+condition，但是代价很大。因为要想把这个 fasade 做成线程安全的，那么必然
+要用互斥锁。这样一来，从两个线程访问两个不同的 Foo 对象也会用到同一个
+锁，让本来能够并行执行的函数变成了串行执行，没能发挥多核的优势。当然，
+可以像 Java 的 ConcurrentHashMap 那样用多个 buckets，每个bucket 分别加锁，
+以降低 contention。
+
+2. $1.4 提到的“只创建不销毁”手法，实属无奈之举。
+
+3. 自己编写引用计数的智能指针 Z。本质上是重新发明轮予，把 shared_ptr 实现
+一遍。正确实现线程安全的引用计数智能指针不是一件容易的事情，而高效的
+实现就更加困难。既然 shared_ptr 已经提供了完整的解决方案，那么似乎没有
+理由抗拒它。
+
+4. 将来在 C++ll 里有 unique_ptr，能避免引用计数的开销,或许能在某些场合替
+换 shared_ptr。
+
+有垃圾回收就好办。Google 的 Go 语言教程明确指出，没有垃圾回收的并发编
+程是困难的〔(Concurrency is hard without garbage collection ) 。但是由于指针算术
+的存在，在 CVC++ 里实现全自动垃圾回收更加困难。而那些天生具备垃圾回收的语
+言在并发编程方面具有明显的优势，Java 是目前支持并发编程最好的主流语言，它的
+util.concurrent 库和内存模型是 C++11 效仿的对象。
+
+1.13 ”心得与小结
+
+学习多线程程序设计远远不是看看教程了解 API 怎么用那么简单，这最多“主
+要是为了读懂别人的代码，如果自己要写这类代码，必须专门花时间严肃、认真、系
+
+16 这是 Jeff Grossman 在《A technique for safe deletion with object locking 》一文中提出的办法 [Gr00]。
+1 见 httpV/blogcsdnnet/solstice/article/details/5238671#comments 后面的评论。
+
+Linux 多线程服务端编程: 使用 muduo C++ 网络库

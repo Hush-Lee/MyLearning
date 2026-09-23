@@ -1,0 +1,66 @@
+8.5 TcpSserver 接受新连接
+
+303
+
+14
+15
+16
+17
+18
+19
+20
+型
+22
+23
+24
+25
+26
+27
+
+int main()
+
+printf("main(): pid = %dN\n"，getpid());
+
+muduo: :InetAddress listenAddr(9981) ;
+muduo: :EventLoop 1Loop;
+
+muduo: :Acceptor acceptor(&loop，1listenAddr) ;
+acceptor .SetNewConnectionCallback(newConnection) ;
+acceptor .1isten();
+
+loop.1oop() ;
+
+8.5 TcpServer 接受新连接
+
+练习1: 把 S04/test7cc 改写为 daytime 服务器。
+练习2: 把 S04/test7cc 扩充为同时侦听两个 Port，每个 Port 发送不同的字符串。
+
+reactor/s04/test7.CC
+
+本节会介绍 TcpServer 并初步实现 TcpConnection，本节只处理连接的建立，下
+一节处理连接的断开，再往后依次处理读取数据和发送数据。
+
+TcpSserver 新建连接的相关函数调用顺序见图 8-4 (有的函数名是简写，省略了
+pol1(2) 调用 )。其中 channel: :handleEvent() 的触发条件是 listening socket 可读，
+表明有新连接到达。TcpServer 会为新连接创建对应的 TcpConnection 对象。
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库
+
+EventLoop    Channel     Acceptor    TcpServer
+划        了        于        于
+loop() |      1      1      1
+1        1        1
+handleEvent()      |
+1        1
+handleRead()        |
+~        1
+-一一    |
+accept(2)
+-十一一:    |
+newConn()
+tcreatey
+f
+established()  一一
+UL       导       L         connCb()
+1        1                 ，
+图 8-4

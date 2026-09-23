@@ -22,6 +22,7 @@ Channel::Channel(EventLoop* loop, int fd__)
 {
 }
 
+// [读码思考] 析构里三个 assert 各自抓住哪类生命周期错误？为什么 addedToLoop_ 的 Channel 不该被销毁？
 Channel::~Channel()
 {
   assert(!eventHandling_);
@@ -32,6 +33,7 @@ Channel::~Channel()
   }
 }
 
+// [读码思考] 这里把 shared_ptr 赋给 weak_ptr 成员、再用 tied_ 打标；tied_ 是否多余？何时必须 tie、何时可不 tie？
 void Channel::tie(const std::shared_ptr<void>& obj)
 {
   tie_ = obj;
@@ -44,6 +46,7 @@ void Channel::update()
   loop_->updateChannel(this);
 }
 
+// [读码思考] remove() 为何要求先 disableAll()（isNoneEvent）？若还有关心事件就 remove，可能引发什么竞态？
 void Channel::remove()
 {
   assert(isNoneEvent());
@@ -51,6 +54,7 @@ void Channel::remove()
   loop_->removeChannel(this);
 }
 
+// [读码思考] 先 lock() 出 guard 再进 handleEventWithGuard，这个 RAII guard 在防什么场景？
 void Channel::handleEvent(Timestamp receiveTime)
 {
   std::shared_ptr<void> guard;
@@ -72,6 +76,7 @@ void Channel::handleEventWithGuard(Timestamp receiveTime)
 {
   eventHandling_ = true;
   LOG_TRACE << reventsToString();
+  // [读码思考] 为何 POLLHUP 要在“没有 POLLIN”时才走 closeCallback？HUP 与 IN 同时到来只处理 read，会不会丢关闭通知？
   if ((revents_ & POLLHUP) && !(revents_ & POLLIN))
   {
     if (logHup_)

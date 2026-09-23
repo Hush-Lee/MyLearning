@@ -1,0 +1,55 @@
+下
+了
+
+iv
+
+术语与排版范例
+
+本书大量使用英文术语，甚至有少量英文引文。设计模式的名字一律用英文，
+例如 Observer、Reactor、Singleton。在中文术语不够突出时，也会使用英文，例
+如 class、heap 、event loop、STL algorithm 等。注意几个中文 C++ 术语: 对象
+实体 ( instance )、枯数重载决议 (resolution )、模板具现化 (instantiation )、覆写
+(override ) 虚函数、提领 ( dereference ) 指针。本书中的英语可数名词一般不用复
+数形式，例如两个 class，6 个 syscall; 但有时会用 (s) 强调中文名词是复数。fd 是文
+件描述符 (file descriptor ) 的缩写。“CPU 数目”一般指的是核 (core ) 的数目。容
+量单位 kB、MB、GB 表示的字节数分别为 103 、105、109 ，在特别强调准确数值时，
+会分别用 KiB、MiB 、GiB 表示 220 、220 、230 字节。用诸如 $11.5 表示本书第 11.5 节 ，
+C42 表示上下文中出现的第 42 行代码。[JCP]、[CC2e] 等是参考文献，见书末清单。
+
+一般术语用普通罗马字体，如 mutex、socket; C++ 关键字用无衬线字体，如
+class 、this、mutable; 函数名和 class 名用等宽字体, 如 fork(2) 、muduo: :EventLoop，
+其中 fork(2) 表示系统函数 fork() 的文档位于manpage第2节, 可以通过man 2 fork
+命令查看。如果函数名或类名过长 ，可能会折行，行末有连字号“-"”，如 EventLoop-
+ThreadPoo1。文件路径和 URL 采用罕字体，例如 muduo/base/Dateh 、httpVW/chenshuo.com。
+用中文楷体表示引述别人的话。
+
+代码
+
+本书的示例代码以开源项目的形式发布在 GitHub 上，地址是 httpVWgithubcory
+chenshuorecipes/ 和 http://github.com/chenshuo/muduo/。本书配套页面提供全部源代码打包
+下载，正文中出现的类似 recipesthread 的路径是压缩包内的相对路径，读者不难找到
+其对应的 GitHub URL。本书引用代码的形式如下，左侧数字是文件的行号，右侧的
+“muduo/base/fypesh”是文件路径 1。例如下面这几行代码是 muduo: :string 的typedef。
+muduo/base/Typesh
+
+15 namespace muduo
+
+16 攻
+
+17
+
+18 ##ifdef MUDUO_STD_STRING
+
+19 Using std::string;
+
+20 #else // !MUDUO_STD_STRING
+
+21 typedef __gnu_cxx::__Sso_string string;
+22 #endif
+
+muduo/base/Typesh
+
+1 在第 6、7 两章的 muduo 示例代码中，路径 muduo/example%XXX 会简写为 examplesXXX。此外，第 8 章会
+把 recipes/reactorXXX 简写为 reactor/XXX。
+
+Linux 多线程服务端编程: 使用 muduo C++ 网络库

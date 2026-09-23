@@ -1,0 +1,52 @@
+8.4 实现 TCP 网络库                                                                                          301
+
+Acceptor 的接口中用到了 InetAddress class，这是对 struct sockaddr_in 的简单
+封装，能自动转换字节序，代码从略。InetAddress 具备值语义，是可以拷贝的。
+
+Acceptor 的构造函数用到 createNonblockingorDie() 来创建非阻塞的 socket，
+现在的 Linux 可以一步完成 (S4.11 )，代码如下。
+
+reactor/s04/Sockets0ps.cC
+int sockets::createNonblockingorDie()
+攻
+int Sockfd = ::Socket(AF_INET，
+SOCK_STREAM | SOCK_NONBLOCK | SOCK_CLOEXEC ，
+IPPROTO_TCP) ;
+if (Sockfd < 0)
+攻
+LOG_SYSFATAL << “sockets: :createNonblockingorDie ";
+}
+
+return Sockfd;
+
+reactor/s04/SocketsOps'cC
+
+Acceptor::1listen() 的最后一步让 acceptChannel_ 在 socket 可读的时候调用
+Acceptor: :handleRead()，后者会接受 (accept(2) ) 并回调 newConnectionCal1-
+back_。这里直接把 socket fd 传给 callback，这种传递 int 句柄的做法不够理想，在
+C++1l 中可以先创建 Socket 对象，再用移动语义把 Socket 对象 std: :move() 给回调
+函数，确保资源的安全释放。
+
+reactor/S04/Acceptorcc
+39 void Acceptor: :handleRead()
+40 攻
+41       loop_->assertInLoopThread() ;
+42   InetAddress peerAddr(6) ;
+43   //VFIXME loop until no more
+44   int connfd = acceptSocket_,.accept(&peerAddr) ;
+45   if (connfd >= 0) {
+46    if (newConnectionCallback_) {
+47     newConnectionCallback_(connfd，peerAddr) ;
+48     } else {
+49            Sockets: :close(connfd) ;
+50     】}
+51   】}
+52 】
+reactor/s04/Acceptorcc
+
+注意这里的实现没有考虑文件描述符耗尽的情况，muduo 的处理办法见 $S77。
+还有一个改进措施，在拿到大于或等于 0 的 connfd 之后，非阻塞地 pol1(2) 一下，
+看看 fd 是否可读写。正常情况下 pol11(2) 会返回 writable，表明 connfd 可用。如果
+poll(2) 返回错误，表明 connfd 有问题，应该立刻关闭连接。
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

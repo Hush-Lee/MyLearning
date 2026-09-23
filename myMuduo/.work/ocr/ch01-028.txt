@@ -1,0 +1,94 @@
+DA有 靖
+
+避 避9
+
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+
+35
+36
+
+10                                                              第1章 ”线程安全的对象生命期管理
+
+一个典型的场景是 Observer 模式 〈 代码见 recipes/thread/tesVObservercc )。
+
+class Observer // : boost::noncopyable
+
+{
+
+public:
+virtual ~Observer();
+Virtual void update() = 90;
+民相us
+
+]};
+
+class 0Observable // : boost: :noncopyable
+
+{
+
+public:
+void register_(Observerx Xx);
+void unregister(Observerx x);
+
+void notifyobservyers() {
+for (Observerx x : observers_) { // 这行是 C++11
+x->update(); // (3)
+】
+】
+
+private:
+std: :vector<Observerx> Observers_;
+
+】;
+当 0bservable 通知每一个 0bserver 时 (C17)，它从何得知 Observer 对象 x 还活
+着? 要不试试在 observer 的析构函数里调用 unregister() 来解注册?” 疏难奏效。
+
+class Observer
+
+攻
+// 同前
+void observe(Observablex S)
+S->register_(this);
+Subject_ = Si;
+
+】}
+
+virtual ~Observer() {
+subject_->unregister(this);
+
+直
+
+oObservablex subject_;
+
+];
+
+我们试着让 observer 的析构函数去调用 unregister(this)，这里有两个 race
+conditions。其一: C32 如何得知 subject_ 还活着? 其二: 就算 subject_ 指向某个
+永久存在的对象，那么还是险象环生:
+
+1. 线程 A 执行到 C32 之前，还没有来得及 unregister 本对象。
+2. 线程 B 执行到 C17，x 正好指向是 C32 正在析构的对象。
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

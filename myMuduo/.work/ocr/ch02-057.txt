@@ -1,0 +1,70 @@
+2.1 互斥器 (mutex )
+
+39
+
+(gdb) thread apply all bt
+
+Thread 1 (Thread 31229): # 这是 main() 线程
+
+#@ _ 111_lock_wait () at ../nptl/sysdeps/unix/sysv/Linux/Vx86_64/l1owlevellock.S:136
+
+#1 _L_lock_953 () from /Lib/libpthread.so.0
+
+#2 __pthread_mutex_lock (mutex=0xecd1506) at pthread_mutex_lock.c:61
+#3 muduo: :MutexLock: :lock (this=0xecd150) at test/../Mutex.h:49
+
+#4 MutexLockGuard (this=0xecd150) at test/. ./Mutex.h:75
+
+#5 Request::print (this=0xecd150) at test/MutualDeadLock.cc:51
+
+#6 Inventory::printAl1l (this=0x605aa0) at test/MutualDeadLock.cc:67
+#7 9x00000000009403368 in main () at test/MutualDeadLock .cc:84
+
+Thread 2 (Thread 31236): # 这是 threadFunc() 线程
+
+#0O __111_lock_wait () at ../Vnptl/sysdeps/Vunix/Vsysv/linux/Vx86_64/lowlevellock.S:136
+
+#1  _L_lock_953 () from /lib/libpthread.so.0
+#2  __pthread_mutex_lock (mutex=0x605aa0) at pthread_mutex_lock.c:61
+
+#3 muduo: :MutexLock: :lock (this=0x605aa0，req=0x80) at test/../Mutex.h:49
+
+#4 MutexLockGuard (this=0x605aa0，req=0x80) at test/../Mutex.h:75
+
+#5 Inventory: :remove (this=0x605aa0，req=0x80) at test/MutualDeadLock .cc:19
+
+#6 ~Request (this=0xecd150，...) at test/MutualDeadLock.cc:46
+#7 threadFunc () at test/MutualDeadLock.cc:76
+#8 boost::function0<void>::operator() (this=0x7fff21c10310)
+at /usr/Vinclude/boost/function/Vfunction_template.hpp:1013
+#9 muduo: :Thread: :runInThread (this=0x7fff21c10310) at Thread.cc:113
+#10 muduo: :Thread: :startThread (obj=0x605aa0) at Thread.cc:105
+#11 Start_thread (arg=<value optimized out>) at pthread_create.c:300
+#12 clone () at .,./sysdeps/unix/sysv/1linux/x86_64/clone.S:112
+
+注意到 main() 线程是先调用 Inventory: :printAll(#6) 再调用 Request: :print(#5) ，
+而 threadFunc() 线程是先调用 Request: :~Request(#6) 再调用 Inventory: :remove(#5)。
+这两个调用序列对两个 mutex 的加锁顺序正好相反，于是造成了经典的死锁。见
+图 2-1，Inventory class 的 mutex 的临界区由灰底表示，Request class 的 mutex 的
+临界区由斜纹表示。一旦 main() 线程中的 printAl1(0) 在另一个线程的 -Request() 和
+
+remove() 之间开始执行，死锁已不可避免。
+
+printAll()        print()
+main()
+remove()
+NERSRRSRSS
+threadFunc()   --                     EGG
+threadFunc()
+0s      0.5s      1s      1.5s      2s
+图 2-1
+
+思考: 如果 printAl1() 晚于 remove() 执行，还会出现死锁吗?
+
+练习: 修改程序，让 ~Request0) 在 printAll(C) 和 print() 之间开始执行，
+
+一种可能的死锁时序。
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库
+
+复现另

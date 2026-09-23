@@ -1,0 +1,60 @@
+292                                                                     第8章 ”muduo 网络库设计与实现
+
+的选取，sentry 让 set::lower_bound() 返回的是第一个未到期的 Timer 的迭代器，
+因此 Cl145 的断言中是 < 而非 和。
+
+reactor/s02/TimerQueue<cc
+140 Std: :vector<TimerQueue: :Entry> TimerQueue: :getExpired(Timestamp now)
+
+141 二
+
+142    std: :vector<Entry> expiredi;
+
+143   Entry Sentry = Std::make_pair(Cnow，reinterpret_cast<Timerx>(UINTPTR_MAX) ) ;
+
+144   TimerList::iterator it = timers_.1lower_bound(Csentry) ;
+
+145   assert(it == timers_.end() || now < it->first);
+
+146     std: :copy(timers_.begin()，it，back_inserter(expired));
+
+147  timers_,.erase人(timers_.begin()，it);
+
+148
+149     return expired;
+150 】}
+reactor/s02/TimerQueue:<C
+图 8-2 是 TimerQueue 回调用户代码 onTimer() 的时序图。
+EventLoop             Poller              Channel           TimerQueue             User
+T                     T                     T
+-         loop0) |                      1                     1                     1                     |
+1                     1                     1                     1
+poll()        1                     1                     1                     1
+| 上一和                    1                     1                     1
+|                       1                     1                     1
+|                       1                     1                     1
+|                       1                     1                     1
+timeout
+攻一---一--业 |                     1                     |                     1
+active Channels |                     |                     |                     1
+| handleEvent() ，                     |                     |
+一      一       -一                     handleRead()                     1
+                                               getExpired() |
+1                                            中           1
+|                                                  onTimer()
+1
+1
+1
+L                     1                     工                     1                     1
+1                     1                     1                     1
+图 8-2
+
+8.2.2 ”EventLoop 的改动
+
+EventLoop 新增了几个方便用户使用的定时器接口，这几个函数都转而调用
+TimerQueue: :addTimer() 。注意这几个 EventLoop 成员函数应该允许跨线程使用，比
+方说我想在某个 IO 线程中执行超时回调。这就带来线程安全性方面的问题，muduo
+的解决办法不是加锁，而是把对 TimerQueue 的操作转移到 IO 线程来进行，这会用到
+S8.3 介绍的 EventLoop: :runInLoop() 函数。
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

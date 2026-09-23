@@ -1,0 +1,49 @@
+2.4 封装 MutexLock、MutexLockGuard、Condition                            47
+
+MutexLock 没有提供 trylock() 函数，因为我没有在生成代码中用过它。我想不出什
+么时候程序需要“试着去锁一锁"，或许我写过的代码太简单了 33。
+
+Condition class 的实现有点意思。Pthreads condition variable 允许在 wait()
+的时候指定 mutex，但是我想不出有什么理由一个 condition variable 会和不同的
+mutex 配合使用。Java 的 intrinsic condition 和 Condition class 都不支持这么做，因
+此我觉得可以放弃这一灵活性，老老实实地一对一好了。
+
+相反，boost: :thread 的 condition_variable 是在 wait 的时候指定 mutex，请
+参观其同步原语的庞杂设计
+
+。 Concept 有四种 Lockable 、TimedLockable、SharedLockable 、UpgradeLockable。
+。Lock 有六种: lock_guard、unique_lock、shared_lock、upgrade_lock、up-
+grade_to_unique_lock 、scoped_try_lock。
+
+e Mutex 有七种: mutex、try_mutex、timed_mutex、recursive_mutex、recur-
+
+Sive_try_mutex、recursive_timed_mutex、shared_mutex。
+
+恕我轴钝，见到 boost: :thread 这样如 Rube Goldberg Machine 一样让人眼花
+综乱的库，我只得三拇绕道而行。很不幸 C++11 的线程库也采纳了这套方案。这些
+class 名字也很无厘头，为什么不老老实实用 readers_writer_lock 这样的通俗名字
+呢? 非得增加精神负担，自己发明新名字。我不愿为这样的灵活性付出代价，宁愿自
+己做几个简简单单的一看就明白的 class 来用，这种简单的几行代码的“轮子”造造
+也无妨。提供灵活性固然是本事，然而在不需要灵活性的地方把代码写死，更需要大
+智慧。
+
+下面这个 muduo: :Condition class 简单地封装了 Pthreads condition variable, 用
+起来也容易，见本节前面的例子。这里我用 notify/notifyAll 作为函数名，因为
+signal 有别的含义,， C++ 里的 signal/slot、C 里的 signal handler 等等。就别 overload
+这个术语了。
+
+class Condition : boost::noncopyable
+
+人
+public: // 为了节省版面，单行函数没有正确缩进
+explicit Condition(MutexLock& mutex)
+: mutex_(mutex)
+{f pthread_cond_init(&pcond_，NULL); }
+
+~Condition()《 pthread_cond_destroy(&pcond_); }
+
+3 trylock 的一个用途是用来观察 lock contention，见 [RWC] “Consider using nonblocking synchroniza-
+
+tion routines to monitor contention. “
+
+Linux 多线程服务端编程: 使用 muduo C++ 网络库

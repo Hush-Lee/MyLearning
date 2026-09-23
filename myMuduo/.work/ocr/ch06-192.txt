@@ -1,0 +1,42 @@
+174                                          ，                                         第6章” muduo 网络库简介
+
+10 个数据请求连接，都归属同一个 event loop ，我们认为心跳连接有较高的优先级，
+心跳连接上的事件应该优先处理。但是由于事件循环的特性，如果数据请求连接上
+的数据先于心跳连接到达 (早到 lms )，那么这个 event loop 就会调用相应的 event
+handler 去处理数据请求，而在下一次epoll_wait() 的时候再来处理心跳事件。因此
+在同一个 event loop 中区分连接的优先级并不能达到预想的效果。我们应该用单独的
+event loop 来管理心跳连接，这样就能避免数据连接上的事件阻塞了心跳事件，因为
+它们分属不同的线程。
+
+结语
+
+我在 $3.3 曾写道:
+
+总结起来，我推荐的 C++ 多线程服务端编程模式为: one loop Per thread +
+thread Pool。
+
+。 event loop 用作 non-blockirg IO 和定时器。
+。 thread Pool 用来做计算，具体可以是任务队列或生产者消费者队列。
+
+当时 (2010年2月) 写这篇博客时我还说:“以这种方式写服务器程序，需要一
+个优质的基于 Reactor 模式的网络库来支撑，我只用过in-house 的产品，无从比较并
+推荐市面上常见的 C++ 网络库，抱火。?”
+
+现在有了 muduo 网络库，我终于能够用具体的代码示例把自己的思想完整地表
+达出来了。归纳一下 2 ，实用的方案有5种，muduo 直接支持后4种，见表 6-2。
+
+，                  表 6-2
+方案“名称                                      接受新连接          网络 IO               计算任务
+2 thread-per-connection             1 个线程          和 线程         在网络线程进行
+5 单线程 Reactor                       1 个线程 ”在连接线程进行”在连接线程进行
+8 Reactor + 线程池                      1 个线程 ”在连接线程进行          C2 线程
+9 oneloop perthread                    1 个线程            Ci 线程          在网络线程进行
+11 one loop per thread + 线程池 1个线程            Cn 线程                C2 线程
+
+表 6-2 中的 表示并发连接数目，Cl 和 C2 是与连接数无关、与 CPU 数目有关
+的常数。
+
+3 此表参考了《Characteristics of multithreading models for high-performance IO driven network apPli-
+cations 》 一文 (http//arxivorg/ftp/arxiwWpapers/0909/0909.4934.pdf )。
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

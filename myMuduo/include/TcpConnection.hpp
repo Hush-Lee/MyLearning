@@ -11,6 +11,7 @@ class EventLoop;
 class Channel;
 class Socket;
 class Timestamp;
+// [读码思考] 为什么 TcpConnection 必须继承 enable_shared_from_this？如果在回调里直接传 this 或裸指针，会带来什么生命周期问题？
 class TcpConnection:noncopyable,
 	public std::enable_shared_from_this<TcpConnection>{
 public:
@@ -67,6 +68,7 @@ public:
 
 
 private:
+	// [读码思考] 为什么要拆出 kDisconnecting 这个中间态？如果只有 Connected/Disconnected 两态，shutdown 与 handleClose 并发时会出什么问题？
 	enum StateE{kDisconnected,kConnecting,kConnected,kDisconnecting};
 	//状态转移变量
 	void handleRead(Timestamp reciveTime);
@@ -98,9 +100,11 @@ private:
 	CloseCallback closeCallback_;
 	size_t highWaterMark_;
 	Buffer inputBuffer_;
+	// [读码思考] 为什么发送侧需要独立的 outputBuffer_，而不能像 inputBuffer_ 那样只在读到数据时才增长？它和 channel 的可写事件是什么关系？
 	Buffer outputBuffer_;
 
 	std::any context_;
 
+	// [读码思考] 用 shared_ptr 管理连接时，谁持有引用？若 ioLoop 的 pending functor、TcpServer::connections_、用户回调三方各自持有，连接何时才能真正析构、close(fd) 会落在哪个线程？
 	using TcpConnectionPtr=std::shared_ptr<TcpConnection>;//shared_ptr管理连接
 	};

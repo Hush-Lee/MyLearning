@@ -1,0 +1,41 @@
+2.8 借 shared_ptr 实现 copy-on-write                                                                  57
+
+注意其中用了 shared_ptr::unique() 来判断是不是有人在读，如果有人在读，
+那么我们不能直接修改，因为 query() 并没有全程加锁，只在 getData() 内部有锁。
+shared_ptr: :swap() 把 data_ 替换为新副本，而且我们还在锁里,不会有别的线程来
+读，可以放心地更新。如果别的 reader 线程已经刚刚通过 getData() 拿到了 MapPtr，
+它会读到稍旧的数据。这不是问题，因为数据更新来自网络，如果网络稍有延迟，反
+正 reader 线程也会读到旧的数据。
+
+如果每次都更新全部数据，而且始终是在同一个线程更新数据，临界区还可以进
+一步缩小。
+
+MapPtr parseData(const string& message); // 解析收到的消息，返回新的 MapPtr
+// 函数原型有变，此时网络上传来的是完整的 Map 数据
+
+void CustomerData: :update(const string& message)
+
+人
+// 解析新数据，在临界区之外
+
+MapPtr newData = parseData(message) ;
+if 〈(newData)
+
+{
+MutexLockGuard lock(mutex_) ;
+
+data_.swap(newData); // 不要用 data_= newDatai
+
+】}
+// 旧数据的析构也在临界区外，进一步缩短了临界区
+】
+
+据我们测试，大多数情况下更新都是在原来数据上进行的，拷贝的比例还不到
+19%，很高效。更准确地说，这不是 copy-on-write，而是 copy-on-other-reading。
+
+我们将来可能会采用无锁数据结构，不过目前这个实现已经非常好，可以满足我
+们的要求。
+
+本节介绍的做法与 read-copy-uPdate 颇有相似之处，但理解起来要容易得多。
+
+Linux 多线程服务端编程: 使用 muduo C++ 网络库

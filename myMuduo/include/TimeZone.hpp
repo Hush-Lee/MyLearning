@@ -34,6 +34,7 @@ struct DateTime
 };
 
 // TimeZone for 1970~2100
+// [读码思考] 支持范围被写死为 1970~2100。TZif 本身可表达更长历史，截断对“历史日志回放/出生日期换算”会埋下什么问题？
 class TimeZone {
  public:
   TimeZone() = default;  // an invalid timezone
@@ -65,6 +66,7 @@ class TimeZone {
   explicit TimeZone(std::unique_ptr<Data> data);
 
   std::shared_ptr<Data> data_;
+  // [读码思考] 时区规则表并不小，为何用 shared_ptr 共享 Data 并允许 TimeZone 拷贝，而不是 unique_ptr + 禁止拷贝？对比 Logger::setTimeZone 全局保存一份的用法，哪种所有权模型更贴切？
 
   friend class TimeZoneTestPeer;
 };

@@ -1,0 +1,65 @@
+332                                                                  第8章” muduo 网络库设计与实现
+
+174    reset(expired，now) ;
+175  】}
+
+为了应对这种情况, TimerQueue 会记住在本次调用到期 Timer 期间有哪些 cancel0)
+请求，并且不再把已 cancel() 的 Timer 添加回 timers_ 和 activeTimers_ 当中。
+
+198 void TimerQueue: :reset(const std: :vector<Entry>& expired，Timestamp now)
+199 攻
+
+200    Timestamp nextExpire;
+
+201
+
+202    for (std: :vector<Entry>: :const_iterator it = expired.begin();
+203       it != expired.end(); ++it)
+
+204    {
+
+205 十   ActiveTimer timer(it->second，it->second->sequence());
+
+206 !   ii 〈it->second->repeat()
+
+207 +       && cancelingTimers_.find(timer) == cancelingTimers_.end())
+208      攻
+
+209               it->Ssecond->restart(now) ;
+
+210                 insert(it->second) ;
+
+211      】}
+
+212      else
+
+213      {
+
+214       // FIXME move to a free list
+
+215       delete it->second ;
+
+216      】
+
+217    】}
+
+reactor/s11/TimerOueue.cc
+
+注意 TimerQueue 在执行 Cl70 时没有检查 Timer 是否已撤销，这是因为 Timer-
+Queue: :cancel() 并不提供 strong guarantee。TimerQueue: :getExpired() 和Timer-
+
+Queue: :insert() 均增加了与 activeTimers_ 有关的处理，此处从略。
+
+8.12 TcpClient
+
+有了 Connector，TcpClient 就不难实现了，它的代码与 TcpServer 甚至有几分
+相似 (都有 newConnection 和 removeConnection() 这两个成员郴数 )，只不过每个
+TcpClient 只管理一个 TcpConnection。代码从略，此处谈几个要点:
+
+e。 TcpCclient 具备.TcpConnection 断开之后重新连接的功能，加上 connector 具
+备反复尝试连接的功能，因此客户端和服务端的启动顺序无关紧要。可以先
+启动客户端，一旦服务端启动，半分钟之内即可恢复连接 (由 Connector::
+kMaxRetryDelayMs 常数控制 ); 在客户端运行期间服务端可以重启，客户端也
+会自动重连。
+
+Linux 多线程服务端编程: 使用 muduo C++ 网络库

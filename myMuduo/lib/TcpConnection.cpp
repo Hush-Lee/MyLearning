@@ -77,6 +77,7 @@ void TcpConnection::send(const std::string_view& message)
     else
     {
       void (TcpConnection::*fp)(std::string_view message) = &TcpConnection::sendInLoop;
+      // [读码思考] 跨线程 send 时 bind 的是 string_view（只拷指针+长度），而调用方的缓冲区可能在 runInLoop 返回后就被释放——这里标注的 FIXME 在担心什么？正确做法应该绑定什么类型？
       loop_->runInLoop(
           std::bind(fp,
                     this,     // FIXME
@@ -125,6 +126,7 @@ void TcpConnection::sendInLoop(const void* data, size_t len)
     return;
   }
   // if no thing in output queue, try writing directly
+  // [读码思考] 为什么「outputBuffer 为空且当前没在关注写事件」时才直接 write？若 outputBuffer 还有残留数据却先写新数据，会破坏什么语义？
   if (!channel_->isWriting() && outputBuffer_.readableBytes() == 0)
   {
     nwrote = sockets::write(channel_->fd(), data, len);
@@ -154,6 +156,7 @@ void TcpConnection::sendInLoop(const void* data, size_t len)
   if (!faultError && remaining > 0)
   {
     size_t oldLen = outputBuffer_.readableBytes();
+    // [读码思考] highWaterMarkCallback 为何用 oldLen < highWaterMark_ && oldLen+remaining >= highWaterMark_ 做边沿触发，而不是每次 append 都回调？若改成水平触发会怎样？
     if (oldLen + remaining >= highWaterMark_
         && oldLen < highWaterMark_
         && highWaterMarkCallback_)
@@ -175,6 +178,7 @@ void TcpConnection::shutdown()
   {
     setState(kDisconnecting);
     // FIXME: shared_from_this()?
+    // [读码思考] shutdown 只做「半关闭」（shutdownWrite），为什么不在这里直接 close(fd)？若 outputBuffer 仍有未发送数据却先关写端，对端会看到什么？
     loop_->runInLoop(std::bind(&TcpConnection::shutdownInLoop, this));
   }
 }
@@ -182,6 +186,7 @@ void TcpConnection::shutdown()
 void TcpConnection::shutdownInLoop()
 {
   loop_->assertInLoopThread();
+  // [读码思考] 为什么 shutdownInLoop 里要先判 !channel_->isWriting() 才 shutdownWrite？如果此刻还在等可写事件却强行关写端，handleWrite 会遇到什么？
   if (!channel_->isWriting())
   {
     // we are not writing
@@ -228,6 +233,7 @@ void TcpConnection::forceCloseWithDelay(double seconds)
   if (state_ == kConnected || state_ == kDisconnecting)
   {
     setState(kDisconnecting);
+    // [读码思考] 这里为何用 makeWeakCallback 包一层，而不是直接 bind forceClose？定时器到期时连接可能已析构，WeakCallback 如何避免悬空调用？又为何注释强调 not forceCloseInLoop？
     loop_->runAfter(
         seconds,
         makeWeakCallback(shared_from_this(),
@@ -302,6 +308,7 @@ void TcpConnection::connectEstablished()
   loop_->assertInLoopThread();
   assert(state_ == kConnecting);
   setState(kConnected);
+  // [读码思考] connectEstablished 在 ioLoop 执行、connectDestroyed 却被 TcpServer 投回 baseLoop 执行——这两次线程转移分别在解决什么问题？为何不能都在同一个 loop 里做完？
   channel_->tie(shared_from_this());
   channel_->enableReading();
 
@@ -388,12 +395,14 @@ void TcpConnection::handleClose()
   LOG_TRACE << "fd = " << channel_->fd() << " state = " << stateToString();
   assert(state_ == kConnected || state_ == kDisconnecting);
   // we don't close fd, leave it to dtor, so we can find leaks easily.
+  // [读码思考] 为什么 handleClose 不立刻 close(fd)，而把关闭推迟到析构函数？注释说为了方便查泄漏——这背后还隐含了怎样的线程/生命周期约束？
   setState(kDisconnected);
   channel_->disableAll();
 
   TcpConnectionPtr guardThis(shared_from_this());
   connectionCallback_(guardThis);
   // must be the last line
+  // [读码思考] 为何 closeCallback_ 必须是最后一行？它会触发 TcpServer::removeConnection 并可能让 shared_ptr 计数归零，若放在 connectionCallback_ 之前会发生什么？
   closeCallback_(guardThis);
 }
 

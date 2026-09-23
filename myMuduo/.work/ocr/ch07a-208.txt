@@ -1,0 +1,60 @@
+190                                                   ，                                       第7章 ”muduo 编程示例
+
+G@G@ -29,7 +32,8 Ge
+FILEx* fp = ::fopen(g_file，“"rb”);
+if (fp)
+{
+一      conn->sSetContext(fp) ;
+FilePtr ctx(fp，::fclose);
+二      conn->SsetContext(ctx);
+char buf[kBufSize];
+Size_t nread = ::fread(buf，1，Sizeof buf，fp);
+conn->send(buf，nread) ;
+Ge@ -40,33 +44,19 GG
+LOG_INFO <<“FileServer - no such file”;
+】
+贡
+-~ else
+- 攻
+-    计〔〈!conn->getContext() .empty())
+本  {
+一      FILE* fp = boost::any_cast<FILEx>(conn->getContext() ) ;
+-    if (fp)
+-   攻
+=        : :fclose(fp);
+-   】
+E  】
+ss
+}
+
+十
+
+void onWriteComplete(const TcpConnectionPtr& conn)
+
+- FILE* fp = boost::any_cast<FILEx*>(Conn->getContext());
+
++ const FilePtr& fp = boost::any_cast<const FilePtr&>(conn->getContext());
+char buf[kBufSize];
+
+-~ Size_t nread = ::fread(buf，1，sizeof buf，fp);
+Size_t nread = ::fread(buf，1，sizeof buf，get_pointer(Cfp));
+if (nread > 0)
+攻
+conn->send(buf，nread) ;
+3
+else
+{
+导    : :fclose(Cfp) ;
+一    fp = NULL;
+一    conn->setContext(fp);
+conn->shutdown() ;
+LOG_INFO <<“FileServer -~ done";
+昌
+
+examplesfiletransfer/download3.CC
+
+以上代码体现了现代 C++ 的资源管理思路，即无须手动释放资源，而是通过将
+资源与对象生命期绑定，在对象析构的时候自动释放资源，从而把资源管理转换为对
+象生命期管理，而后者是早已解决了的问题。这正是 C++ 最重要的编程技法: RAII。
+
+Linux 多线程服务端编程: 使用 muduo C++ 网络库

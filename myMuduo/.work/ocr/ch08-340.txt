@@ -1,0 +1,57 @@
+322                                                                     第8章 ”muduo 网络库设计与实现
+
+期探查 TCP 连接是否还存在。一般来说如果有应用层心跳的话，TCP keepalive 不是
+必需的”，但是一个通用的网络库应该暴露其接口。( 本书不涉及 TCP_CORK。)
+
+以下是 TcpConnection: :setTcpNoDelay() 的实现，涉及 3 个文件。
+
+reactor/s09/TcpConnectionh
+
+55    void shutdown() ;
+56 + void setTcpNoDelay(bool on);
+
+reactor/s09/TcpConnectionh
+
+reactor/s09/TcpConnection.CC
+118 void TcpConnection: :setTcpNoDelay(bool on)
+
+119 荆
+
+120    Socket_->SsetTcpNoDelay(on) ;
+
+121 】
+
+reactor/s09/TcpConnection.cc
+
+reactor/s09/Socket.cC
+60 void Socket: :SetTcpNoDelay(bool on)
+61 攻
+62   int optval =on ?1 : 0;
+63      : :SetSsockopt(Sockfd_，IPPROTO_TCP，TCP_NODELAY ，
+64            &optval，sizeof optval) ;
+65   // FIXME CHECK
+66
+reactor/s09/Socket.CC
+
+TcpConnection: :setkeepAlive() 的实现与之类似, 此处从略，  可参考 muduo 源码。
+
+8.9.3 WriteCompleteCcallback 和 HighwWaterMarkCallback
+
+非阻塞网络编程的发送数据比读取数据要困难得多: 一方面是$8.8 提到的“什
+么时候关注 writable 事件”的问题，这只带来编码方面的难度; 另一方面是如果发
+送数据的速度高于对方接收数据的速度，会造成数据在本地内存中堆积，这带来设
+计及安全性方面的难度。muduo 对此的解决办法是提供两个回调，有的网络库把
+它们称为“高水位回调”和“低水位回调”，muduo 使用 HighwWaterMarkCallback 和
+WriteCompleteCallback 这两个名字。WriteCompleteCallback 很容易理解，如果发
+送缓冲区被清空 ，就调用它。TcpCconnection 有两处可能触发此回调:
+
+reactor/s09/TcpConnectioncc
+
+66 _ void TcpConnection: :sendInLoop(const std: :String& message)
+67 苹
+68          loop_->assertInLoopThread();
+
+7 如果没有应用层心跳，而对方机器突然断电，那么本机不会收到 TCP 的 FIN 分节。在没有发送消息的
+情况下，这个“连接”可能一直保持下去。
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

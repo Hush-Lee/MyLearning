@@ -1,0 +1,53 @@
+8.5 TcpServer 接受新连接                                                                                                       307
+
+本节的 TcpConnection 只处理了建立连接，没有处理断开连接〈例如 handle-
+Read() 中的 read(2) 返回 0 )，接收数据的功能很简陋，也不支持发送数据，这些都
+会逐步得到完善。
+
+5s05/test8.cc 试验了目前实现的功能，它实际上是个 discard 服务。但目前它永远不
+会关闭 socket，即永远走不到 else 分支 ( Cl14 )，在遇到对方断开连接的时候会陷人
+busy loop。$8.6 会处理连接的断开。
+
+feactor/s05/test8.cC
+6 void onConnection(const muduo: :TcpConnectionPtr& conn)
+7 攻
+8   if (conn->connected())
+9    {
+10    printf("onConnection(): new connection [%s] from %SNn”，
+11                       conn->name().c_str()，
+12                       conn->peerAddress() .toHostPort().c_str());
+13    和
+14   else
+15    {
+16    printf("onConnection(): connection [%s] is downNn”，
+17                      conn->name().c_str());
+18    】
+19 】}
+20
+21 void onMessage(const muduo: :TcpConnectionPtr& conn，
+22               const charx* data，
+23               ssize_t len)
+24 苹
+25   printf("onMessage():; received %zd bytes from connection [%s]jNn”，
+26        len，conn->name().c_str());
+27 }
+28
+29 int main()
+30 【攻
+31   printf("main(): pid = %d\n"，getpid());
+32
+33   muduo: :InetAddress listenAddr(9981) ;
+34    muduo: :EventLoop loop;
+35
+36   muduo: :TcpServer server(&loop，1listenAddr);
+37        server .setConnectionCallback(onConnection) ;
+38        server .SetMessageCallback(onMessage) ;
+39       Server .Start();
+40
+41    loop.loop() ;
+42
+reactor/s05/test8.cc
+
+以上代码看起来和 muduo 的一般用法已经很接近了。
+
+Linux 多线程服务端编程: 使用 muduo C++ 网络库

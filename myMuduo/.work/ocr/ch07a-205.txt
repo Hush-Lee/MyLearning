@@ -1,0 +1,66 @@
+72 文件传输                                 187
+
+examples/filetransfer/download.cc
+const charx g_file = NULL;
+
+string readFile(const charx filename); // read file content to string
+
+void onConnection(const TcpConnectionPtr& conn)
+{
+
+LOG_INFO << “FileServer - ”<< conn->peerAddress().toIpPort() << ”-> "”
+<< Conn->1ocalAddress() .toIpPort() << ”is "
+<< (conn->connected() ? “UP”: "DOWN"”) ;
+
+if (conn->connected())
+
+人
+
+LOG_INFO << “FileServer - Sending file ”<< g_file
+<< "to ”<< conn->peerAddress() .toIpPort() ;
+
+String fileContent = readFile(g_file);
+
+conn->send(fileCcontent);
+
+conn->shutdown() ;
+
+LOG_INF0O << “FileServer - done";
+
+】}
+】}
+
+int main(int argc，charx argv[])
+{
+LOG_INFO <<“pid = ”<< getpid();
+if (argc > 1)
+{
+g_file = argv[1];
+
+EventLoop 1loop;
+InetAddress listenAddr(2021) ;
+TcpServer server(&loop，1listenAddr，"FileServer"”);
+server.setConnectionCallback(onConnection) ;
+Server.start();
+1oop.1oop() ;
+
+】
+
+else
+
+攻
+fprintf(stderr，“Usage: %s file_for_downloading\n”，argv[0]);
+】
+】}
+
+examples/filetransfer/download.cC
+
+注意每次建立连接的时候我们都去重新读一遍文件，这是考虑到文件有可能被
+其他程序修改。如果文件是 immutable 的，整个程序就可以共享同一个 fileContent
+对象。
+
+这个版本有一个明显的缺陷，即内存消耗与(并发连接数 x 文件大小 ) 成正比，
+文件越大内存消耗越多，如果文件大小上 GB，那几乎就是灾难了。只需要建立少量
+并发连接就能把服务器的内存耗尽，因此我们有了版本二。
+
+Linux 多线程服务端编程: 使用 muduo C++ 网络库

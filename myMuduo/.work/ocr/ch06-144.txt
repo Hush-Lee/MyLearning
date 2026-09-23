@@ -1,0 +1,80 @@
+名
+
+六上上姜睛
+mhwhnr产口则
+
+20
+21
+22
+23
+24
+25
+26
+
+126                                                                                第6章”muduo 网络库简介
+
+在想清楚这些目标之后，我开始第三次尝试编写自己的 C++ 网络库。与前两次
+不同，这次我一开始就想好了库的名字，叫 muduo 〈木铎 ) ?，并在 Google code
+上创建了项目: httpV/code.googlecom/p/muduo/。muduo 以 git 为版本管理工具，托管于
+httpsW/github.com/chenshuo/muduo。muduo 的主体内容在 2010 年 5 月底已经基本完成，8
+月底发布 0.1.0 版，现在(2012年11 月 ) 的最新版本是 0.8.2。
+
+为什么需要网络库
+
+使用 Sockets API 进行网络编程是很容易上手的一项技术，花半天时间读完一两
+篇网上教程，相信不难写出能相互连通的网络程序。例如下面这个网络服务端和客户
+端程序，它用 Python 实现了一个简单的“Hello”协议，客户端发来姓名，服务端返
+回问候语和服务器的当前时间。
+
+hello-serverpy
+#!V/usr/bin/ypython
+
+import Socket，time
+
+Serversocket = Socket.Socket(sSocket.AF_INET，socket.SOCK_STREAM)
+serversocket.bind((′…，8888))
+Serversocket.1isten(5)
+
+while True:
+(clientsocket，address) = serversocket.accept() ##
+data = clientsocket.recv(4096)                 覃
+datetime = time.asctime()+"Nn”
+clientsocket.send('Hello ' + data)           #井
+clientsocket.send('My time is ' + datetime)     提
+clientsocket.close()                         非
+
+等待
+接收
+发回问候
+发送服务器当前时间
+关闭
+
+hello-serverpy
+
+hello-clie
+
+# 省略 import 等                                                T
+Sock = Socket.socket(socket.AF_INET，socket.SOCK_STREAM)
+sock.connect((sys.argv[1]，8888)) “# 服务器地址由命令行指定
+
+sock .send(os.getlogin() + '\n'")    # 发送姓名
+
+message = sock.recv(4096)         # 接收响应
+
+print message                    # 打    果
+Sock .close()                    # 关    接
+
+收响
+印结
+闭连
+
+hello-clientpy
+
+上面两个程序使用了全部主要的 Sockets API, 包括 socket(2) 、bind(2)、1listen(2)、
+accept(2) 、connect(2) 、recv(2) 、send(2) 、close(2) 、gethostbyname(3) 3 等， 似乎网络
+编程一点也不难嘛。在同一台机器上运行上面的服务端和客户端，结果不出意料:
+
+2 这个名字的由来见我的一篇访谈: httpVwwwoschinanetquestion/28 61182。
+3 代码中没有显式调用，而是在 C22 隐式调用。
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

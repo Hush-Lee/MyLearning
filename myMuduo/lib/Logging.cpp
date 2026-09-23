@@ -37,6 +37,7 @@ class LoggerImpl
 __thread char t_errnobuf[512];
 __thread char t_time[64];
 __thread time_t t_lastSecond;
+// [读码思考] 时间字符串、errno 缓冲都放在线程局部，并缓存 t_lastSecond。同一秒内多条日志共享一次时间格式化——若两行日志落在秒边界两侧、或时区被 setTimeZone 改掉，缓存会给出怎样的时间？为何仍选 thread_local 而不是锁+全局缓存？
 
 const char* strerror_tl(int savedErrno)
 {
@@ -117,6 +118,7 @@ Logger::Impl::Impl(LogLevel level, int savedErrno, const SourceFile& file, int l
     basename_(file)
 {
   formatTime();
+  // [读码思考] 这里先 CurrentThread::tid() 再打 tidString——若忘记这次预热调用，首条日志会打出什么线程号？tid 缓存与日志前缀的构造顺序为何重要？
   CurrentThread::tid();
   stream_ << T(CurrentThread::tidString(), CurrentThread::tidStringLength());
   stream_ << T(LogLevelName[level], 6);
@@ -196,6 +198,7 @@ Logger::~Logger()
   g_output(buf.data(), buf.length());
   if (impl_.level_ == FATAL)
   {
+    // [读码思考] FATAL 级别在析构里 flush+abort：调用方还能插入尾部日志吗？与抛异常相比，abort 丢失了什么（其他线程、已写一半的日志、core 策略）？LOG_SYSFATAL 的 toAbort 分支又是如何对应到这里的？
     g_flush();
     abort();
   }

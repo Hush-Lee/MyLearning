@@ -1,0 +1,43 @@
+4.3 ”Linux 上的线程标识                            89
+
+C++ 的iostream 不是线程安全的，因为流式输出
+
+std::cout <<“Now is ”<< time(NULL) ;
+
+等价于两个函数调用
+
+std: :cout.operator<<("Now is ")
+.Operator<<(time(NULL) );
+
+即便 ostream: :operator<<() 做到了线程安全，也不能保证其他线程不会在两次函数
+调用之前向 stdout 输出其他字符。
+
+对于“线程安全的 stdout 输出”这个需求，我们可以改用 printf，以达到安全
+性和输出的原子性。但是这等于用了全局锁，任何时刻只能有一个线程调用 printf，
+恐怕不见得高效。在多线程程序中高效的日志需要特殊设计，见第5章。
+
+4.3 Linux 上的线程标识
+
+POSIX threads 库提供了 pthread_self 函数用于返回当前进程的标识符，其类
+型为 pthread_t。pthread_t 不一定是一个数值类型 ( 整数或指针 )，也有可能是一个
+结构体，因此 Pthreads 专门提供了 pthread_equal 函数用于对比两个线程标识符是
+否相等。这就带来一系列问题，包括;
+
+。 无法打印输出 pthread_t，因为不知道其确切类型。也就没法在日志中用它表
+示当前线程的id。
+
+。 无法比较 pthread_t 的大小或计算其 hash 值，因此无法用作关联容器的 key。
+
+。 无法定义一个非法的 pthread_t 值，用来表示绝对不可能存在的线程 id，因此
+MutexLock class 没有办法有效判断当前线程是否已经持有本锁。
+
+。 pthread_t 值只在进程内有意义，与操作系统的任务调度之间无法建立有效关
+联。比方说在 /proc 文件系统中找不到 pthread_t 对应的 task。
+
+另外，glibc 的 Pthreads 实现实际上把 pthread_t 用作一个结构体指针 ( 它的类
+型是 unsigned long )，指向一块动态分配的内存，而且这块内存是反复使用的。这就
+造成 pthread_t 的值很容易重复。Pthreads 只保证同一进程之内，同一时刻的各个线
+程的id 不同; 不能保证同一进程先后多个线程具有不同的 这，更不要说一台机器上
+多个进程之间的 id 唯一性了。
+
+Linux 多线程服务端编程: 使用 muduo C++ 网络库

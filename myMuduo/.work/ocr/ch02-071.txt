@@ -1,0 +1,71 @@
+2.8 借 shared_ptr 实现 copy-on-write                                                                  5
+
+先来看一个简单的例子，解决 2.1.1 中的 post() 和 traverse() 死锁。2 数据结
+构改成:
+
+typedef std: :vector<Foo> FooList;
+
+typedef boost: :shared_ptr<FooList> FooListPtr;
+MutexLock mutex;
+
+FooListPtr g_foos;
+
+在 read 端，用一个栈上局部 FooListPtr 变量当做“观察者"，它使得 g_foos 的
+引用计数增加 (C6)。traverse() 函数的临界区是 C4~C8，临界区内只读了一次共享
+变量 g_foos (这里多线程并发读写 shared_ptr，因此必须用 mutex 保护 )，比原来
+的写法大为缩短。而且多个线程同时调用 traverse() 也不会相互阻塞。
+
+1 yoid traverse()
+
+2 【
+
+3    FooListPtr foos;
+
+4    {
+
+5      MutexLockGuard lock(Cmutex) ;
+
+6      foos = g_foos;
+
+7      assert(!1g_foos.unique());
+
+8    】
+
+9
+
+10   // assert(!foos.unique()); 这个断言不成立
+11    for (std: :vector<Foo>::const_iterator it = foos->begin();
+12      it != foos->zend(); ++it)
+
+13    {
+
+14       it->doit();
+
+15    】
+
+16 】}
+
+关键看 write 端的 post() 该如何写。按照前面的描述，如果 g_foos.unique()
+为 true，我们可以放心地在原地 (in-Place ) 修改 FooList。如果 g_foos.unique()
+为 false，说明这时别的线程正在读取 FooList，我们不能原地修改，而是复制一份
+(C23 )，在副本上修改 (C27 )。这样就避免了死锁。
+
+17 void post(const Foo& f)
+
+18 攻
+
+19     printf("postN\n") ;
+
+20    MutexLockGuard lock(mutex);
+
+21    if (!g_foos.unique())
+22    攻
+23      g_foos.reset(new FooList(*g_foos));
+24      printf("copy the whole list\n"); // 练习 : 将这句话移出临界区
+25    】
+26         assert(g_foos.unique());
+27         g_foos->push_back(Cf) ;
+28  }
+各 recipes/thread/test/CopyOnWrite testcC
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

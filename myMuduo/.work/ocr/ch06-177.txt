@@ -1,0 +1,73 @@
+6.6 详解 muduo 多线程模型                                                                                159
+
+examples/sudoku/server_basiccc
+const int kCells = 81; // 81 个格子
+
+void onMessage(const TcpConnectionPtr& conn，Bufferx buf，Timestamp)
+{
+
+LOG_DEBUG << conn->name() ;
+
+size_t len = buf->readableBytes();
+
+while (len >= kCells + 2) // 反复读取数据，2 为回车换行字符
+
+{
+const charx* crlf = buf->findCRLF() ;
+
+if (crlf) // 如果找到了一条完整的请求
+
+{
+string request(buf->peek()，crlf); // 取出请求
+String id;
+buf->retrieveUntil(crlf + 2);      // retrieve 已读取的数据
+string: :iterator colon = find(request.begin()，request.end()， ': ');
+if (colon != request.end()) // 如果找到了 id 部分
+攻
+
+id.assign(Crequest.begin()，colon);
+request.erase(request.begin()，colon+1) ;
+】}
+if (request.size() == implicit_cast<size_t>(kCells)) // 请求的长度合法
+攻
+string result = solveSudoku(request); // 求解数独，然后发回响应
+if (id.empty())
+{
+
+conn->Ssend(result+"NrNn"”);
+
+】}
+
+else
+
+{
+
+conn->Send(id+”":"+result+”"NrNn”) ;
+
+】}
+
+】
+else // 非法请求，断开连接
+人
+
+conn->send("Bad RequestINrN\n") ;
+conn->shutdown();
+
+}
+
+】
+else // 请求不完整，退出消息处理函数
+长
+break;
+】
+二
+】
+
+examples/sudoku/server_basic.CC
+Seryer_basiccc 是一个并发服务器，可以同时服务多个客户连接。但是它是单线程
+的，无法发挥多核硬件的能力。
+
+Sudoku 是一个计算密集型的任务 (见 874 中关于其性能的分析 )，其瓶颈在
+CPU。为了让这个单线程 server_basic 程序充分利用 CPU 资源，一个简单的办法是
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

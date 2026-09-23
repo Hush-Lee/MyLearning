@@ -1,0 +1,43 @@
+204                                                                                       第7章” muduo 编程示例
+
+7.4 muduo Buffer 类的设计与使用
+
+本节介绍 muduo 中输入输出缓冲区的设计与实现。文中buffer 指一般的应用层
+缓冲区、组冲技术，Buffer 特指 muduo: :net: :Buffer class。
+
+7.4.1 muduo 的IO 模型
+
+[UNP] 6.2 节总结了 Unix/Linux 上的五种 IO 模型: 阻塞 (blocking )、非阻
+塞 (non-blocking )、IO 复用 (IO mnultiplexing )、信和号驱动 ( signal-driven )、异步
+(asynchronous )。这些都是单线程下的 IO 模型。
+
+Cl0k 问题工 的页面介绍了五种 IO 策略，把线程也纳入考量。 ( 现在 Cl0k 已经
+不是什么问题，C100k 也不是大问题，C1000k 才算得上挑战 )。
+
+在这个多核时代，线程是不可避免的。那么服务端网络编程该如何选择线程模型
+呢? 我赞同 libev 作者的观点2 : one loop Per thread is usually a good model。之前
+我也不止一次表述过这个观点，参见 $3.3 “多线程服务器的常用编程模型”和 86.6
+“详解 muduo 多线程模型"。
+
+如果采用 one loop per thread 的模型，多线程服务端编程的问题就简化为如何
+设计一个高效且易于使用的 event loop ，然后每个线程 run 一个 event loop 就行了
+(当然、同步和互斥是不可或缺的)。在“高效”这方面已经有了很多成熟的范例
+(libev 、libevent、memcached 、redis 、lighttpd、nginx )，在“易于使用”方面我希
+望 muduo 能有所作为。 ( muduo 可算是用现代 C++ 实现了 Reactor 模式，比起原
+始的 Reactor 来说要好用得多。)
+
+event loop 是 non-blocking 网络编程的核心，在现实生活中，non-blocking 几
+乎总是和IO multiplexing 一起使用，原因有两点:
+
+。 没有人真的会用轮询 (busy-pooling ) 来检查某个 non-blocking IO 操作是否完
+成，这样太浪费 CPU cycles。
+
+。 IO mnultiplexing 一般不能和 blocking IO 用在一起，因为 blocking IO 中
+read()/Vwrite()Vaccept()/connect() 都有可能阻塞当前线程，这样线程就没
+办法处理其他 socket 上的 IO 事件了。见 [UNP] 16.6 节“nonblocking accept”
+的例子。
+
+1 http/wwwkegeLcom/cl0khtml
+12 http//podtsteu/httpV/cvsschmorp deytibewevpod#THREADS AND COROUTINES
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

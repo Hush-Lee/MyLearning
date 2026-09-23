@@ -1,0 +1,47 @@
+4.5 善用 _thread 关键字                                                                          97
+
+void foo() // 交替显示源代码和汇编代码
+
+人
+8048494 :      55                   push   %ebp
+8048495 :      89 e5               mov   %esp，%ebp
+g_var = 1;                    // 直接寻址
+8048497 :      c7 05 1c 97 04 08      mov1   $0x1，60x804971c
+804849d :      01 00 00 00
+t_var = 2;                     // 也是直接寻址，用了段寄存器 gs
+80484al1 :      6人贸.眶全古人全   movl “$0x2，%gs:0xfffffffc
+80484a8 :      02 00 00 00
+】
+80484ac:                  5d                                                    pop          %ebp
+80484ad :      Ga3                   ret
+
+__thread 使用规则: 只能用于修饰 POD 类型，不能修饰 class 类型 ，因为无法
+自动调用构造函数和析构函数。__thread 可以用于修饰全局变量、枯数内的静态变
+量，但是不能用于修饰函数的局部变量或者 class 的普通成员变量。另外，__thread
+变量的初始化只能用编译期常量。例如:
+
+__thread string t_obj1("Chen Shuo");  // 错误，不能调用对象的构造函数
+__thread stringx t_obj2 = new string; // 错误，初始化必须用编译期常量
+__thread stringx t_obj3 = NULL;       // 正确，但是需要手工初始化并销毁对象
+__thread 变量是每个线程有一份独立实体，各个线程的变量值互不干扰。除了
+这个主要用途，它还可以修饰那些“值可能会变，带有全局性，但是又不值得用全局
+锁保护”的变量。muduo 代码中用到了好几处 _thread，简单列举如下 :
+
+。 muduo/base/lLoggingcc ”缓存最近一条日志时间的年月日时分秒，如果一秒之内输
+出多条日志，可避免重复格式化。另外, muduo: :strerror_t1把 strerror_r(3)
+做成如同 strerror(3) 一样好用，而且是线程安全的。
+
+e muduo/base/Processlnfocc “用线程局部变量来简化 : :scandir(3) 的使用。
+e muduo/base/Threadcc ”缓存每个线程的idq。
+e muduo/net/EventLoopcc “用于判断当前线程是否只有一个 EventLoop 对象。
+
+以上例子都是 __thread 修饰 POD 类型的变量。
+
+如果要用到 thread local 的 class 对象, 可以考虑使用muduo: :ThreadLocal<T> 和
+muduo: :ThreadLocalSingleton<T> 这两个 class，它能在线程退出时销毁 class 对象。
+例如 examplesasio/chat/server threaded highperformancecc 用 ThreadLocalSingleton 来保存
+每个 EventLoop 线程所管辖的客户连接，以实现高效的消息转发 (P. 260 )。
+
+27 httpy/gccgnu.org/ontinedocs/gcc/Thread 002dLocaLhtml
+
+Linux 多线程服务端编程: 使用 muduo C++ 网络库

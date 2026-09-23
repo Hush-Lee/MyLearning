@@ -1,0 +1,56 @@
+294                                                                      第8章”muduo 网络库设计与实现
+
+写一个字节，这样 IO 线程就从 IO multiplexing 阻塞调用中返回。( 原理类似 HTTP
+longPolling。) 现在 Linux 有了eventfd(2)，可以更高效地唤醒，因为它不必管理组
+冲区。以下是 EventLoop 新增的成员。
+
+reactor/s03/EventLooph
+96   private:
+97
+98    void abortNotInLoopThread() ;
+99 + yoid handleRead(); // waked up
+100 + yoid doPendingFunctors();
+101
+102     typedef std: :vector<Channel*> ChannelList;
+103
+104    bool looping_; /V* atomic */
+105    bool quit_; /x* atomic */
+106 + bool callingPendingFunctors_; /* atomic */
+107    const pid_t threadId_;
+108    Timestamp pollReturnTime_;
+109    boost: :scoped_ptr<Poller> poller_;
+110    boost: :scoped_ptr<TimerQueue> timerQueue_;
+1l11 + int wakeupFd_;
+112 + V/ unlike in TimerQueue，which is an internal class，
+113 + // we don't expose Channel to client.
+114 + boost::scoped_ptr<Channel> wakeupChanne1l_;
+115    ChannelList activeChannels_;
+116 + MutexLock mutex_;
+117 + std::vector<Functor> pendingFunctors_; // e@BuardedBy mutex_
+118  】};
+reactor/s03/EventLooph
+
+wakeupChanne1l_ 用于处理 wakeupFd_ 上的readable 事件，将事件分发至 handle-
+Read() 函数。其中只有 pendingFunctors_ 暴露给了其他线程，因此用 mutex 保护。
+
+queueInLoop() 的实现很简单，将 cb 放人队列，并在必要时唤醒 IO 线程。
+
+reactor/s03/EventLoop.CC
+114 void EventLoop: :queueInLoop(const Functor& cb)
+115
+116   {
+117   MutexLockGuard Lock(mutex_) ;
+118        pendingFunctors_.push_back(cb) ;
+119   】
+120
+121   if (!isInLoopThread() || callingPendingFunctors_)
+122   攻
+123     wakeup() ;
+124   】
+125 】}
+reactor/s03/EventLoop.cC
+
+“必要时”有两种情况，如果调用 queueInLoop() 的线程不是 IO 线程，那么唤醒
+是必需的; 如果在 IO 线程调用 queueInLoop() ，而此时正在调用pending functor，那
+
+Linux 多线程服务端编程: 使用 muduo C++ 网络库

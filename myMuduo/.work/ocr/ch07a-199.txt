@@ -1,0 +1,112 @@
+71 五个简单 TCP 示例                           181
+
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+
+35
+36
+37
+38
+39
+
+41
+42
+43
+45
+47
+49
+
+50
+51
+
+人
+client_.setConnectionCallback(
+boost: :bind(&TimeClient::onConnection，this，_1));
+client_.setMessageCallback(
+boost: :bind(&TimeClient::onMessage，this，_1，_2，_3)) |
+// client_.enableRetry() ;
+】
+
+void connect()
+
+{
+
+client_.connect();
+
+】}
+
+private:
+
+EventLoopx 10oop_;
+TcpClient client_;
+
+void onConnection(const TcpConnectionPtr& conn)
+
+LOG_INFO << conn->localAddress().toIpPort() << ”-> ”
+
+<< conn->peerAddress() .toIpPort() << "is ”
+
+<< (conn->connected() ? “UP”: “DOWN”) ;
+if (!conn->connected())
+{
+loop_->quit() ;
+】}
+
+多
+
+以上 C49 表示如果连接断开，就退出事件循环 〈C82 )，程序也就终止了。
+
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+
+int main(Cint argc，charx argv[])
+{
+LOG_INFO << "pid = ”<< getpid();
+if (argc > 1)
+{
+EventLoop loop;
+InetAddress serverAddr(argv[1]，2037) ;
+
+TimeClient timeClient(&loop，serverAddr) ;
+timeClient.connect();
+1oop.1oop() ;
+
+】
+
+else
+
+攻
+printf("Usage: %s host_ip\n"，argv[6]);
+
+】
+
+】
+
+examples/simpletimeclienttimeclientcc
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

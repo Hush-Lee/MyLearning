@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>Mock Chat</title>
+<style>
+  body { font-family: sans-serif; max-width: 720px; margin: 2rem auto; }
+  #msgs div { margin: .5rem 0; padding: .5rem; border-radius: 6px; }
+  .user-msg { background: #eef; }
+  .ds-markdown { background: #f6f6f6; white-space: pre-wrap; }
+  #bar { display: flex; gap: .5rem; margin-top: 1rem; }
+  #chat-input { flex: 1; min-height: 4rem; }
+</style>
+</head>
+<body>
+<h1>Mock Chat</h1>
+<div id="msgs"></div>
+<div id="stop" style="display:none" aria-label="Stop generating">停止</div>
+<div id="bar">
+  <textarea id="chat-input" placeholder="输入消息"></textarea>
+  <button id="send-btn">发送</button>
+</div>
+<script>
+  const msgs = document.getElementById('msgs');
+  const input = document.getElementById('chat-input');
+  const stop = document.getElementById('stop');
+
+  function sendMsg() {
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = '';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    const user = document.createElement('div');
+    user.className = 'user-msg';
+    user.textContent = text;
+    msgs.appendChild(user);
+    const reply = document.createElement('div');
+    reply.className = 'ds-markdown';
+    msgs.appendChild(reply);
+    stop.style.display = 'block';
+    const full = '收到：' + text + '\n这是一段模拟回复，逐字流式输出。';
+    let i = 0;
+    const timer = setInterval(() => {
+      i += 3;
+      reply.textContent = full.slice(0, i);
+      if (i >= full.length) {
+        clearInterval(timer);
+        reply.textContent = full;
+        stop.style.display = 'none';
+      }
+    }, 120);
+  }
+
+  document.getElementById('send-btn').addEventListener('click', sendMsg);
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMsg(); }
+  });
+</script>
+</body>
+</html>

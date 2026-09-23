@@ -1,0 +1,41 @@
+74 muduo Buffer 类的设计与使用                                                                          211
+
+7.4.5 Buffer 的操作
+
+基本的 read-write cycle
+
+Buffer 初始化后的情况见图 7-4。如果向 Buffer 写人了 200 字节，那么其布局
+如图 7-6 所示。
+
+8 readable = 200                    Wwritable = 824
+一一-           个           叶交                             唤
+0                        人
+readIndex(8) ”writeIndex(208)                                     Size(1032)
+图 7-6
+
+图 7-6 中 writeIndex 向后移动了 200 字节，readIndex 保持不变，readable 和
+writable 的值也有变化。
+
+如果从 Buffer read() & retrieve() (下称“读入”) 了 50 字节，结果如图 7-7
+所示。与图 7-6 相比，readIndex 向后移动 50 字节，writeIndex 保持不变，readable
+和 writable 的值也有变化 (这人句话往后从略 )。
+
+5S8 readable = 1S0              WwWritable = 824
+7                  Nr         全         ANr                                      全                                      n\
+0            4               4                                                  1
+writeIndex(208)                                                           Size(1032)
+readIndex(S8)
+图 7-7
+
+然后又写人了 200 字节，writeIndex 向后移动了 200 字节，readIndex 保持不变，
+如图 7-8 所示。
+
+5S8           readable = 350                WwWritable = 624
+和                 卫斥                                                      \
+0               1                                                                              人
+readIndex(S8)      writeIndex(408)               Size(1032)
+图 7-8
+
+接下来，一次性读人 350 字节，请注意，由于全部数据读完了，readImdex 和
+
+Linux 多线程服务端编程: 使用 muduo C++ 网络库

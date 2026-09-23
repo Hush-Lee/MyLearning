@@ -1,0 +1,54 @@
+111 对象池                                                                                                                                                允
+
+当然这也是能解决的，要用到 $1.11.2 介绍的弱回调技术。
+
+1.11.1 enable_shared_from_this
+
+StockFactory: :get() 把原始指针 this 保存到了 boost: :function 中 (*xx* 处 )，
+如果 StockFactory 的生命期比 Stock 短， 那么 Stock 析构时去回调 StockFac-
+tory: :deleteStock 就会 core dump。似乎我们应该祭出惯用的 shared_ptr 大法
+来解决对象生命期问题，但是 stockFactory: :get() 本身是个成员函数，如何获得一
+个指向当前对象的 shared_ptr<StockFactory> 对象呢?
+
+有办法，用 enable_shared_from_this。这是一个以其派生类为模板类型实参的
+基类模板 4，继承它，this 指针就能变身为 shared_ptr。
+
+class StockFactory : public boost: :enable_shared_from_this<StockFactory>，
+boost: :noncopyable
+ff
+
+为了使用 shared_from_this() ，StockFactory 不能是 stack object，必须是 heap
+object 且由 shared_ptr 管理其生命期，即 :
+
+shared_ptr<StockFactory> stockFactory(Cnew StockFactory) ;
+
+万事俱备，可以让this 摇身一变，化为 shared_ptr<StockFactory> 了。
+
+// version 4
+shared_ptr<Stock> StockFactory: :get(const string& key)
+
+// change
+
+// pStock .reset(new Stock(key) ，
+
+//              boost: :bind(&StockFactory: :deleteStock，this，_1));
+// to
+
+pStock.reset(new Stock(key) ，
+boost: :bind(&StockFactory: :deleteStock ，
+shared_from_this() ，
+
+-1));
+1 sa
+
+这样一来，boost: :function 里保存了一份 shared_ptr<StockFactory>，可以保
+证调用 StockFactory: :deleteStock 的时候那个 StockFactory 对象还活着。
+
+注意一点，shared_from_this() 不能在构造盟数里调用，因为在构造 StockFac-
+tory 的时候，它还没有被交给 shared_ptr 接管。
+
+最后一个问题，StockFactory 的生命期似乎被意外延长了。
+
+14 httpV/en.wikipediaorg/wiki/Curiousty recurring template_pattern
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

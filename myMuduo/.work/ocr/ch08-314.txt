@@ -1,0 +1,55 @@
+296                                                                     第8章 ”muduo 网络库设计与实现
+
+剩下的事情就简单了，在 EventLoop::quit() 中增加几行代码，在必要时唤醒
+IO 线程,让它及时终止循环。思考: 为什么在 IO 线程调用 quit() 就不必 wakeup()?
+
+reactor/s03/EventLoop.CC
+93 ”void EventLoop::quit()
+94 攻
+95     quit_ = true;
+96 + jif(!isInLoopThread())
+97 + 芋
+98 +    Wakeup() ;
+99 + 】}
+100  】
+reactor/s03/EventLoop.cc
+
+EventLoop: :wakeup() 和 EventLoop: :handleRead() 分别对 wakeupFd_ 写人数据
+和读出数据，代码从略。注意 muduo 不是在 EventLoop: :handleRead() 中执行
+doPendingFunctors()，理由见 http//blog.csdn.netysolstice/article/details/6171831#comments。
+
+5s03/test5.cc 是单线程程序，测试了 runInLoop() 和 queueInLoop() 等新函数。
+
+8.3.1 提高 TimerQueue 的线程安全性
+
+前面提到 TimerQueue: :addTimer() 只能在 IO 线程调用，因此 EventLoop: :run-
+After() 系列本数不是线程安全的。下面这段代码在 $8.2 中会 crash，因为它在非 IO
+线程调用了 EventLoop: :runAfter()。
+
+muduo: :EventLoopx g_loop;
+
+void print() { } // 空函数
+
+void threadFunc()
+{
+
+g_Loop->runAfter(1.0，print);
+}
+
+int main()
+
+{
+muduo: :EventLoop loop;
+g_loop = &loop;
+muduo: :Thread t(threadFunc) ;
+t.start();
+loop.loop();
+
+运行结果:
+2b120901 01:36:26.905473Z 17897 FATAL EventLoop: :abortNotInLoopThread -
+EventLoop 0x7fff892d1076 was created in threadId_ = 17896，
+
+current thread id = 17897 - EventLoop.cc:102
+Aborted (core dumped)
+
+Linux 多线程服务端编程: 使用 muduo C++ 网络库

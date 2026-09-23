@@ -1,0 +1,53 @@
+288                                                                       第8章”muduo 网络库设计与实现
+
+63
+64    LOG_TRACE << “EventLoop ”<< this << ”stop looping”;
+65    looping_ = false;
+66  】
+reactor/s01/EventLoop<cc
+以上几个 class 尽管简陋，却构成了 Reactor 模式的核心内容。时序图见图 8-1。
+EventLoop         Poller            ChannelA       ChannelB
+了              于                  于              于
+loop()              1                  1              1
+1                  1              1
+poll)      |                  1
+1              1
+一        1              1
+fllActiveChannels()  |              1
+|国一一                       1
+二一=~一====-==~===~一-~一-~                   1              1
+active Channels                                  1                           1
+1                  1              1
+1      handleEvent()  1    USer       1
+|                  callbacks      |
+1                   -一    1
+1                                |
+|                  | handleEvent() |    USer
+[RE人           callbacks
+1                  1               一人
+1                  1
+poll()      1                  1
+站                 1
+L                                1              1
+1              |
+
+图 8-1
+
+我们现在可以终止事件循环, 只要将 quit_设为true即可, 但是quit() 不是立刻
+发生的，它会在 EventLoop: :loop() 下一次检查 while 〈(!quit_) 的时候起效 ( C53 )。
+如果在非当前IO 线程调用 quit(), 延迟可以长达数秒, 将来我们可以唤醒 EventLoop
+以缩小延时。但是 quit() 不是中断或 signal，而是设标志，如果 EventLoop: :loop()
+正阻塞在某个调用中，quit() 不会立刻生效。
+
+reactor/s0TVEventLoop.cC
+68 void EventLoop::quit()
+69 {
+70      quit_ = true;
+71      // wakeup() ;
+72 }
+reactor/s01/EventLoop:CcC
+
+EventLoop: :updateChannel() 在检查断言之后调用 Poller: :updateChannel()，
+EventLoop 不关心 Poller 是如何管理 channel 列表的。
+
+Linux 多线程服务端编程: 使用 muduo C++ 网络库

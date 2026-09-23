@@ -1,0 +1,42 @@
+64                       .                          第3章 ”多线程服务器的适用场合与常用编程模型
+
+上面十几行代码就实现了一个简单的固定数目的线程池，功能大概相当于 Java
+中的ThreadPoolExecutor 的某种“配置"。当然，在真实的项目中，这些代码都应该
+封装到一个 class 中，而不是使用全局对象。另外需要注意一点: Foo 对象的生命期，
+第 1 章详细讨论了这个问题。
+
+muduo 的线程池* 比这个略复杂，因为要提供 stop() 操作。
+
+除了任务队列，还可以用 BlockingQueue<T> 实现数据的生产者消费者队列，即
+T是数据类型 ”而非函数对象，queue 的消费者 (s) 从中拿到数据进行处理。
+
+BlockingQueue<T> 是多线程编程的利器，它的实现可参照 Java util.concurrent
+里的 (Array1Linked)BlockingQueue。这份 Java 代码可读性很高，代码的基本结构和
+教科书一致 (1个mutex, 2个 condition variables )，健壮性要高得多。如果不想自己
+实现, 用现成的库更好。muduo 里有一个基本的实现, 包括无界的BlockingQueue 和
+有界的 BoundedBlockingQueue 两个 class。有兴趣的读者还可以试试 ntel Threading
+Building Blocks 里的 concurrent_queue<T>，人性能估计会更好。
+
+3.3.3 ”推荐模式
+
+总结起来,我推荐的 C++ 多线程服务端编程模式为: one (event) loop Per thread
++ thread pool。
+
+。 event loop (也叫 IO loop ) 用作 IO multiplexing，配合 non-blocking IO 和年
+时需。
+。 thread pool 用来做计算，有具体可以是任务队列或生产者消费者队列。
+
+以这种方式写服务器程序，需要一个优质的基于 Reactor 模式的网络库来支撑，
+muduo 正是这样的网络库。
+
+程序里具体用几个 loop 、线程池的大小等参数需要根据应用来设定，基本的原
+则是“阻抗匹配"，使得 CPU 和 IO 都能高效地运作，具体的例子见 P. 80。
+
+此外，程序里或许还有个别执行特殊任务的线程，比如logging，这对应用程序
+来说基本是不可见的，但是在分配资源 (CPU 和IO ) 的时候要算进去，以免高估了
+系统的容量。
+
+8 muduo/base/ThreadPooLihcd
+9? 例如 std: :string 或 google: :protobuf: :Messagex。
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

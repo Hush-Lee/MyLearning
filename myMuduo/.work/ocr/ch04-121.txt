@@ -1,0 +1,48 @@
+4.10 ”多线程与 signal                                                                                       103
+
+fork() 一般不能在多线程程序中调用宗，因为 Linux 的 fork() 只克隆当前
+线程的 thread of control，不克隆其他线程。fork() 之后，除了当前线程之外，其
+他线程都消失了。也就是说不能一下子 fork() 出一个和父进程一样的多线程子进
+程。Linux 没有 forkall() 这样的系统调用，forkal1l() 其实也是很难办的 (从语意
+上 )，因为其他线程可能等在 condition variable 上，可能阻塞在系统调用上，可能等
+着 mutex 以跨和人临界区，还可能在密集的计算中，这些都不好全盘搬到子进程里。
+
+fork() 之后子进程中只有一个线程，其他线程都消失了，这就造成一个危险的
+局面。其他线程可能正好位于临界区之内，持有了某个锁，而它突然死亡，再也没有
+机会去解锁了。如果子进程试图再对同一个 mutex 加锁，就会立刻死锁。在 fork()
+之后，子进程就相当于处于 signal handler 之中，你不能调用线程安全的函数 ( 除
+非它是可重和人的 )，而只能调用异步信号安全 (async-signal-safe ) 的因数。比方说，
+fork() 之后，子进程不能调用:
+
+。 malloc(3)。因为 malloc() 在访问全局状态时几乎肯定会加锁。
+
+。 任何可能分配或释放内存的函数, 包括 new、map: :insert()、snprintf 33 .……:
+
+。 任何 Pthreads 函数。你不能用 pthread_cond_signal() 去通知父进程，只能通
+过读写 pipe(2) 来同步 冯。
+
+se。 printf() 系列晒数，因为其他线程可能恰好持有 stdout/stderr 的锁。
+
+。除了man 7 signal 中明确列出的“signal 安全”函数之外的任何函数。
+
+照此看来，唯一安全的做法是在 fork() 之后立即调用 exec() 执行另一个程序，
+彻底隔断子进程与父进程的联系。
+
+不得不说，同样是创建进程，Windows 的 CreateProcess() 函数的顾虑要少得
+多，因为它创建的进程跟当前进程关联较少。
+
+4.10 ”多线程与 signal
+
+Linux/Unix 的信号 ( signal ) 与多线程可谓是水火不容 5。在单线程时代，编写
+信号处理函数 (signal handler ) 就是一件坏手的事情，由于 signal 打断了正在运行
+
+31 httpy/wwwlinuxprodrammingblog .cor/threads-and-fork-think-twice-before-using-them
+
+32 httpy/www<cppblog.cortymons/archive/2008/06/01/51836.html
+
+33 在浮点数转换为字符串的时候有可能需要动态分配内存。
+
+34 见 httpy/githubcormychenshuo/muduo-protorpc 中 Zurg slave 示例的 Process: :start()。
+35 httpy/wwwlinuxprogrammingblog.corall-about-linux-signals?page=11
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

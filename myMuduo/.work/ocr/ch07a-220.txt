@@ -1,0 +1,82 @@
+202                                                                                第7章” muduo 编程示例
+
+51 “ private:
+52   void onConnection(const TcpConnectionPtr& conn)
+
+53   攻
+
+54     LOG_INFO << conn->1localAddress() .toIpPort() << ”-> ”
+55           << conn->peerAddress() .toIpPort() << ”is ”
+56           << (conn->connected() ? “UP”: ”DOWN”);
+
+和
+
+58     MutexLockGuard lock(mutex_);
+
+59    if (conn->connected())
+
+60     {
+
+61       connection_ = conn;
+
+62     】}
+
+63     else
+
+64     {
+
+65              connection_.reset();
+
+66     }
+
+67   】
+
+把收到的消息打印到屏幕，这个函数由 EventLoop 线程调用，但是不用加锁，因
+为 printf() 是线程安全的。注意这里不能用 std: :cout<<，它不是线程安全的。
+
+69       void onStringMessage(const TcpConnectionPtr&，
+
+70                      const string& message，
+71                         Timestamp)
+72    攻
+73     printf(”"<<< %SN\n"”，message.Cc_str());
+74    】
+数据成员 :
+
+76   EventLoopx loop_;
+
+77   TcpClient client_;
+
+78   LengthHeaderCodec codec_;
+
+79   MutexLock mutex_;
+
+80   TcpConnectionPtr connection_;
+
+81 】};
+
+examples/asio/chatyclient.cC
+
+main() 函数里除了例行公事，还要启动 EventLoop 线程和读取键盘输入。
+examples/asio/chatyclientcC
+
+83 int main(int argc，charx argyv[])
+
+84 【
+
+85   LOG_INFO << "pid = ”<< getpid();
+86   if (argc > 2)
+
+87   {
+
+88     EventLoopThread loopThread;
+
+89     uint16_t port = static_cast<uint16_t>(atoi(argv[2]));
+90     InetAddress serverAddr(argv[1]，port) ;
+
+91
+
+92         ChatClient client(loopThread.startLoop()，serverAddr) ;
+93           client.connect();
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

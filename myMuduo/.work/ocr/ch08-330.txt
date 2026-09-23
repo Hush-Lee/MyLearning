@@ -1,0 +1,77 @@
+312                                                                第8章 ”muduo 网络库设计与实现
+
+EventLoop 和 Poller 的改动
+
+本节 TcpConnection 不再是只生不灭，因此要求 EventLoop 也提供 unregister
+功能。EventLoop 新增了 removeChannel() 成员本数，它会调用 Poller: :remove-
+Channel()，后者定义如下，复杂度为 O(log N)。
+
+reactor/s06/Pollercc
+95 void Poller::removeChannel(Channel* channel)
+
+96 二
+
+97       assertInLoopThread();
+
+98   LOG_TRACE << "fd = ”<< channel->fd();
+
+99   assert(channels_.find(Cchannel->fd()) != channels_.end());
+100   assert(channels_[channel->fd()] == channel);
+
+101   assert(channe1->isNoneEvent());
+
+102   int idx = channel->index();
+
+103   assert(0 <= idx && idx < Static_cast<int>(pollfds_.size()));
+104    const struct pollfd& pfd = pollfds_[idx]; (void)pfd;
+
+105   assert(pfd.fd == -channel->fd()-1 && pfd.events == channel->events());
+106   Size_t n = channels_.erase(channel->fd());
+
+107   assert(n == 1); (void)n;
+
+108   if (implicit_cast<size_t>(idx) == pollfds_.size()-1) {
+109            pollfds_.pop_back();
+
+110    else {
+
+111     int channelAtEnd = pollfds_.back() .fd;
+
+112    iter_swap(pollfds_.begin()+idx，pollfds_.end()-1);
+113      计 〔(channelAtEnd < 9) {
+
+114       channe1lAtEnd = -channelAtEnd-1;
+
+115     】
+
+116           channels_[channelAtEnd]->set_index(idx);
+
+117           pollfds_.pop_back() ;
+
+118   】
+
+119 下
+
+reactor/s06/Pollercc
+
+注意其中从数组 pol1fds_ 中删除元素是 O(1) 复杂度，办法是将待删除的元素与
+最后一个元素交换，再 pol1fds_.pop_back()。这需要相应地修改 p. 286 的代码:
+
+reactor/s06/Pollercc
+79       // update existing one
+80       assert(channels_.find(channel->fd()) != channels_.end());
+81      assert(channels_[channel->fd()] == channel);
+82      int idx = channel->index();
+83      assert(0 <= idx && idx < static_cast<int>(pollfds_.size()));
+84       struct pollfd& pfd = pollfds_[idx];
+85 !    assert(pfd.fd == channel->fd() ||1 pfd.fd == -channel->fd()-1);
+86      pfd.events = static_cast<short>(channel->events()) ;
+87      pfd.revents = 0;
+88       ji 〈channe1l->isNoneEvent()) {
+89         // ignore this pollfd
+90  !      pfd.fd = -channe1l->fd()-1;
+91       】
+
+reactor/s06/Pollercc
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

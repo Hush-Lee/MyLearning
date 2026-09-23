@@ -1,0 +1,42 @@
+214                                                                                       第7章。” muduo 编程示例
+
+8              readable = 1350 writable = 0
+一一一                                                  AN\
+0              委
+readIndex(8)                                          writeIndex(1358)
+Size(1358)
+ 7-14
+8              readable = 1350 ”writable = 0 cheap expandable
+=                         汪                         Wi                             Ar                             N\
+本四
+1
+1
+0                                            人|
+readIndex(8)                        writeIndex(1358)                               capacity(O)
+Size(1358)
+图 7-15
+
+思考题: 为什么我们不需要调用 reserve() 来预先分配空间? 因为 Buffer 在
+构造郴数里把初始 size() 设为 1KiB，这样当 size() 超过 1KiB 的时候 vector 会把
+capacity() 加倍，等于说 resize() 蔡我们做了 reserve() 的事。用一段简单的代码
+验证一下:
+
+vector<char> vec;
+printf("%zd %zd\n"”，vec.Size()，vec.capacity());
+vec.resize(1024) ;
+printf("”%zd %zd\n"”，vec.Ssize()，vec.capacity());
+vec.resize(1300) ;
+printf("%zd %zd\n"，vec.Size()，vec.capacity());
+
+0 0       # 一开始 size() 和 capacity() 都是 9
+1024 1024 “”# resize(1024) 之后 size() 和 capacity() 都是 1024
+1366 2048 “# resize(稍大) 之后 capacity() 翻倍，相当于 reserve(2648)
+
+细心的读者可能会发现用 capacity() 也不是完美的，它有优化的余地。具体
+来说，vector: :resize() 会初始化 (memset()/bzero() ) 内存，而我们不需要它初
+始化，因为反正立刻就要填人数据。比如，在图 7-15 的基础上写入 200 字节，由
+于 capacity() 足够大，不会重新分配内存，这是好事; 但是 vector: :resize() 会
+先把那 200 字节 memset() 为0 (见图 7-16 )，然后 muduo Buffer 再填人数据 ( 见
+图 7-17 )。这么做稍微有点浪费，不过我不打算优化它，除非它确实造成了性能瓶
+
+Linux 多线程服务端编程: 使用 muduo C++ 网络库

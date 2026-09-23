@@ -1,0 +1,52 @@
+8.3 ”EventLoop: :runInLoop() 函数                                                                                          297
+
+借助 EventLoop: :runInLoop() ，我们可以很容易地将 TimerQueue: :addTimer()
+做成线程安全的，而且无须用锁。办法是让 addTimer() 调用 runInLoop() ，把实际工
+作转移到 IO 线程来做。先新增一个 addTimerInLoop() 成员函数:
+
+reactor/s03/TimerOueueh
+52    typedef std: :pair<Timestamp，Timerx> Entry;
+53     typedef std: :set<Entry> TimerList;
+54
+55 + void addTimerInLoop(Timerx* timer);
+56    // called when timerfd alarms
+57    void handleRead() ;
+reactor/s03/TimerQueueh
+
+然后把 addTimer() 拆成两部分，拆分后的 addTimer() 只负责转发，addTimer-
+InLoop() 完成修改定时器列表的工作。
+
+feactor/s03/TimerQueue.CCc
+107 TimerId TimerQueue: :addTimer(Cconst TimerCallback& cb，
+108                                Timestamp when，
+109                         double interval)
+110 《
+111    Timerx timer = new Timer(cb，when，interval) ;
+112 + loop_->runInLoop(
+113 十    boost::bind(&TimerQueue::addTimerInLoop，this，timer));
+114 + return TimerIdCtimer);
+115 +}
+116
+117 +void TimerQueue::addTimerInLoop(Timerx timer)
+118 +{f
+119        loop_->assertInLoopThread() ;
+120    bool earliestChanged = insert(timer);
+121
+122   if (earliestChanged)
+123    攻                              “
+124     resetTimerfd(timerfd_，timer->expiration());
+125    】}
+126 - return TimerIdCtimer);
+127  }
+feactor/s03/TimerQOueue.Cc
+
+这样无论在哪个线程调用 addTimer() 都是安全的了，上一页的代码也能正常运行。
+
+8.3.2 ”EventLoopThread class
+
+IO 线程不一定是主线程，我们可以在任何一个线程创建并运行 EventLoop。一个
+程序也可以有不止一个 IO 线程，我们可以按优先级将不同的 socket 分给不同的 IO
+线程，避免优先级反转。为了方便将来使用，我们定义 EventLoopThread class，这正
+是 one loop Per thread 的本意。
+
+Linux 多线程服务端编程: 使用 muduo C++ 网络库

@@ -1,0 +1,52 @@
+108                                            第5章。 高效的多线程日志
+
+诊断日志不光是给程序员看的，更多的时候是给运维人员看的，因此日志的内容
+应避免造成误解，不要误导调查故障的主攻方向，拖延故障解决的时间。
+
+一个日志库大体可分为前端7 ( frontend ) 和后端8 (backend ) 两部分。前端是
+供应用程序使用的接口 (API)，并生成日志消息 (log message ); 后端则负责把日志
+消息写到目的地 (destination )。这两部分的接口有可能简单到只有一个回调函数:
+
+void output(const charx message，int len);
+
+其中的 message 字符串是一条完整的日志消息，包含日志级别、时间戳、源文件位
+置、线程 id 等基本字段，以及程序输出的具体消息内容。
+
+在多线程程序中,前端和后端都与单线程程序无甚区别，无非是每个线程有自己
+的前端，整个程序共用一个后端。但难点在于将日志数据从多个前端高效地传输到后
+端?。这是一个典型的多生产者 - 单消费者问题，对生产者 (前端 ) 而言，要尽量做
+到低延迟、低 CPU 开销、无阻塞;对消费者〈 后端 ) 而言，要做到足够大的吞吐量，
+并占用较少资源。
+
+对 C++ 程序而言，最好整个程序(包括主程序和程序库 ) 都使用相同的日志库，
+程序有一个整体的日志输出，而不要各个组件有各自的日志输出。从这个意义上讲，
+日志库是个 singleton。
+
+C++ 日志库的前端大体上有两种 API 风格:
+
+e。C/Java 的printf(fmt，...) 风格，例如
+log_info("Received X%d bytes from X%SsS”"，len，getClientName().c_str());
+
+。C++ 的 stream << 风格，例如
+
+LOG_INFO << “Received ”<< len << ”bytes from ”<< getClientName();
+
+muduo 日志库是 C++ stream 风格，这样用起来更自然,不必费心保持格式字符
+串与参数类型的一致性，可以随用随写，而且是类型安全1 的。
+
+stream 风格的另一个好处是当输出的日志级别高于语句的日志级别时，打印日
+志是个空操作 卫，运行时开销接近零。比方说当日志级别为 WARNING 时，LoG_INFO <<
+
+7 muduo/base/Logging{hcd
+
+8 muduo/base/LogFilefhcd
+
+? muduo/base/AsyncLoggingfhucd
+
+10 printf(fmt，...) 风格在 C++ 中也可以做到类型安全, 但是在 C++1ll 引入 variadic template 之前很费
+
+劲。因为 C++ 不允许把 non-POD 对象通过可变参数 ( ... ) 传人函数。Pantheios 日志库用的是重载函数
+模板的办法 (httpVwwwpantheios.org )。
+1 httpV/wwwdrdobbscom/cpp/201804215
+
+Linux 多线程服务端编程: 使用 muduo C++ 网络库

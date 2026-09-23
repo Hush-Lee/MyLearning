@@ -1,0 +1,64 @@
+2.5 ”线程安全的 Singleton 实现                                                                               49
+
+有“神牛”指出由于乱序执行的影响，DCL 是靠不住的了 3 习。Java 开发者还算幸
+运，可以借助内部静态类的装载来实现。C++ 就比较惨，要么次次锁，要么 eager
+initialize，或者动用 memory barrier 这样的“大杀器”4。接下来 Java 5 修订了内存
+模型，并给 volatile 赋予了 acquire/release 语义，这下 DCL (with volatile ) 又是安
+全的了。然而 C++ 的内存模型还在修订中乞，C++ 的 volatile 目前还不能 ( 将来也难
+说) 保证 DCL 的正确性 (只在 Visual C++ 2005 及以上版本有效 )。
+
+其实没那么麻烦，在实践中用 pthread_once 就行:
+
+muduo/base/Singletonh
+template<typename T>
+class Singleton : boost::noncopyable
+攻
+public:
+static T& instance()
+{
+pthread_once(&ponce_，&Singleton: :init);
+return *xVvalue_;
+
+】}
+
+private :
+Singleton() ;
+~Singleton();
+
+static void init()
+
+{
+
+value_ = new T();
+
+}
+
+private:
+static pthread_once_t ponce_;
+Static Tx value_;
+
+并
+
+// 必须在头文件中定义 static 变量
+template<typename T>
+
+pthread_once_t Singleton<T>: :ponce_ = PTHREAD_ONCE_INIT;
+
+temp1late<typename T>
+Tx Singleton<T>: :value_ = NULL;
+
+muduo/base/singletonh
+
+3 httpV/wwwcsumdedu/-pugMjava/memoryModeVDoubleCheckedLockinghtml
+
+38 httpy/wwwjavaworldcorwjw-02-2001iw-0209-double.html
+
+3 这个又让我想起了 SQL 注入，10 年前用字符串拼接出 SQL 语句是 Web 开发的通行做法，直到有一天
+有人利用这个漏洞越权获得并修改网站数据，人们才幅然醒悟，赶紧修补。
+
+和4 http/wwwaristeiacor/PapersDDJ JuL_Aug_2004 revisedpdf
+
+生 C++ll 已经有了全新定义的内存模型，见 httpWscottmeyersblogspotcom/2012/04/information-on-c11-memory-
+modeLhtml。
+
+Linux 多线程服务端编程: 使用 muduo C++ 网络库

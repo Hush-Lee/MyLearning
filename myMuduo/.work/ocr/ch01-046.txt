@@ -1,0 +1,44 @@
+28                                                      第1章 ”线程安全的对象生命期管理
+
+。 shared_ptr 是值语意，当心意外延长对象的生命期。例如 boost: :bind 和容器
+都可能拷贝 shared_ptr。
+
+。 weak_ptr 是 shared_ptr 的好搭档，可以用作弱回调、对象池等。
+
+。 认真阅读一遍 boost: :shared_ptr 的文档，能学到很多东西:
+httpV/wwwboost.org/doctibs/releaseylibs/smart_ptr/shared_ptrhtm
+
+。 保持开放心态，留意更好的解决办法，比如 C++11 引入的 unique_ptr。忘掉已
+被废弃的 auto_ptr。
+
+shared_ptr 是TR1 的一部分，即 C++ 标准库的一部分，值得花一点时间去学习
+掌握了，对编写现代的 C++ 程序有莫大的帮助。我个人的经验是，一周左右就能基
+本掌握各种用法与常见陷阱，比学 STL 还快。网络上有一些对 shared_ptr 的批评，
+那可以算作故意误用的例子，就好比故意访问失效的迁代器来证明 std: :vector 不安
+全一样。
+
+正确使用标准库〈含 shared_ptr ) 作为自动化的内存/资源管理器，解放大脑，
+从此告别内存错误。
+
+1.14 Observer 之雇
+
+本章 $1.8 把 shared_ptr/weak_ptr 应用到 Observer 模式中，部分解决了其线程
+安全问题。我用 Observer 举例，因为这是一个广为人知的设计模式，但是它有本质
+的问题。
+
+Observer 模式的本质问题在于其面向对象的设计。换句话说，我认为正是面向
+对象 (OO ) 本身造成了 Observer 的缺点。0bserver 是基类，这带来了非常强的耦
+合，强度仅次于友元 ( friend )。这种耦合不仅限制了成员函数的名字、参数、返回值，
+还限制了成员郴数所属的类型 ( 必须是 Observer 的派生类 )。
+
+Observer class 是基类，这意味着如果 Foo 想要观察两个类型的事件 (比如时钟
+和温度 )，需要使用多继承。这还不是最糕的，如果要重复观察同一类型的事件
+(比如工秒一次的心跳和 30 秒一次的自检 )，就要用到一些伎俩来 work around，因
+为不能从一个 Base class 继承两次。
+
+1 备岩在《垃圾收集机制批判》中说: 在 C++ 中，new 出来的对象没有 delete，这就导致了 memory leak。
+但是 C++ 早就有了克服这一问题的办法一一smart pointer。通过使用标准库里设计精致的各种 STL 容器，
+还有例如 Boost 库 (差不多是个准标准库了) 中的4 个 smart pointers，C++ 程序员只要花上一个星期的时
+间学习最新的资料，就可以拍着胸腾说: “我写的程序没有 memory leakl 。
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

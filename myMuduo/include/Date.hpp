@@ -18,6 +18,7 @@ struct tm;
 ///
 /// This class is immutable.
 /// It's recommended to pass it by value, since it's passed in register on x64.
+/// [读码思考] 注释强调“按值传递、走寄存器”。与 const Date& 相比，前提条件是什么（大小、无虚函数、ABI）？若成员膨胀到无法进寄存器，这条建议还成立吗？
 ///
 class Date 
           // public boost::less_than_comparable<Date>,
@@ -94,6 +95,7 @@ class Date
   // [0, 1, ..., 6] => [Sunday, Monday, ..., Saturday ]
   int weekDay() const
   {
+    // [读码思考] 公式是 (julianDayNumber_+1)%7，偏移 +1 从何而来（儒略日与星期的对应锚点）？若用 y/m/d 三元组存储，算星期和加减天数会复杂多少？
     return (julianDayNumber_+1) % kDaysPerWeek;
   }
 

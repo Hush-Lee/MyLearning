@@ -1,0 +1,74 @@
+71 五个简单 TCP 示例                                                                                               179
+
+daytime
+
+daytime 是短连接协议，在发送完当前时间后，由服务端主动断开连接。它只需
+要关注“三个半事件”中的“连接已建立”事件，事件处理函数如下 :
+
+examples/simple/daytime/daytime.cC
+27 void DaytimeServer: :onConnection(const TcpConnectionPtr& conn)
+
+28 区
+
+29   LOG_INFO << “DaytimeServer - ”<< conn->peerAddress() .toIpPort() << ”-> ”
+30             << conn->1localAddress() .toIpPort() << ”is ”
+
+31            << (conn->connected() ? "UP”: "DOWN”);
+
+32    if 〈〔(conn->connected())
+
+33    攻
+
+34      conn->send(Timestamp: :now().toFormattedString() +“\n");
+
+35      conn->shutdown() ;
+
+36    】
+
+37 】
+
+examples/simple/daytime/daytime.CC
+
+C34 发送时间字符串，C35 主动断开连接。剩下的都是例行公事的代码，为节省
+篇幅，此处从略。
+
+用 netcat 扮演客户端，运行结果如下 :
+
+$ nc 127.0.0.1 2013
+2611-62-62 03:31:26.622647 。” # 服务器返回的时间字符串，UTC 时区
+
+time
+
+time 协议与 daytime 极为类似，只不过它返回的不是日期时间字符串，而是一
+个 32-bit 整数，表示从 1970-01-01 00:00:00Z 到现在的秒数。当然,，这个协议有“2038
+年问题”。服务端只需要关注“三个半事件”中的“连接已建立”事件，事件处理函
+数如下:
+
+examples/simpletime人time.cC
+27 void TimeServer: :onConnection(const muduo: :net::TcpConnectionPtr& conn)
+
+28 攻
+
+29    LOG_INFO << “TimeServer - ”<< conn->peerAddress().toIpPort() << ”-> ”
+30             << conn->localAddress() .toIpPort() << ”is ”
+
+31            << (conn->connected() ? “UP”: “DOWN”) ;
+
+32   if (conn->connected())
+
+33   和
+
+34      time_t now = ::time(NULL);
+
+35     int32_t be32 = sockets: :hostToNetwork32(Sstatic_cast<int32_t>(now)) ;
+36      conn->send(&be32，sizeof be32);
+
+37      conn->shutdown();
+
+38   】
+
+39 】
+
+examples/simpletimeAtime.CC
+
+Linux 多线程服务端编程: 使用 muduo C++ 网络库

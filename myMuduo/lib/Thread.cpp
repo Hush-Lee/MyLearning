@@ -24,6 +24,7 @@ pid_t gettid(){
 	return static_cast<pid_t>(::syscall(SYS_gettid));
 }
 void after_fork(){
+	// [读码思考] fork 后子进程只有调用线程，为何必须把 t_cachedTid 清零并重设线程名？若父进程刚缓存过 tid，子进程继续用旧值会误标哪些日志/绑定？
 	CurrentThread::t_cachedTid=0;
 	CurrentThread::t_threadName="main";
 	CurrentThread::tid();
@@ -45,6 +46,7 @@ struct ThreadData{
 	std::latch* latch_;
 	ThreadData(ThreadFunc func,const std::string& name,pid_t* tid ,std::latch* latch):
 		func_(std::move(func)),
+		// [读码思考] 初始化列表写了 func_/tid_/latch_，却没有用参数 name 初始化 name_。runInThread 里设置的线程名会是什么？这个漏初始化对 prctl(PR_SET_NAME) 与日志前缀有何连锁影响？
 		tid_(tid),
 		latch_(latch){
 		
@@ -54,6 +56,7 @@ struct ThreadData{
 		tid_=nullptr;
 		latch_->count_down();	
 		latch_=nullptr;
+		// [读码思考] 先写 tid 再 count_down，随后才设置线程名。为何 tid 握手必须发生在用户 func_ 之前？若反过来（先跑 func_ 再同步 tid），start() 返回后读 tid() 会怎样？指针置 nullptr 是在防哪类悬空访问？
 		CurrentThread::t_threadName=name_.empty()?"muduo Thread":name_.c_str();
 		::prctl(PR_SET_NAME,CurrentThread::t_threadName);
 		try{
@@ -142,6 +145,7 @@ void Thread::start(){
 	}else{
 		latch_.wait();
 		assert(tid_>0);
+		// [读码思考] pthread_create 成功路径里没有任何 started_=true。随后 started()/~Thread() 的 detach 判断、重复 start 的 assert 各会变成什么行为？状态机应如何收敛到“已启动且 tid 就绪”？
 	}
 }
 

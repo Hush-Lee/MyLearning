@@ -1,0 +1,14 @@
+/home/hermes/Documents/Workspace/MyLearning/SDLRe/bin/CMakeFiles/test.dir
+/home/hermes/Documents/Workspace/MyLearning/SDLRe/bin/CMakeFiles/edit_cache.dir
+/home/hermes/Documents/Workspace/MyLearning/SDLRe/bin/CMakeFiles/rebuild_cache.dir
+/home/hermes/Documents/Workspace/MyLearning/SDLRe/bin/lib/CMakeFiles/SDL2Lib.dir
+/home/hermes/Documents/Workspace/MyLearning/SDLRe/bin/lib/CMakeFiles/test.dir
+/home/hermes/Documents/Workspace/MyLearning/SDLRe/bin/lib/CMakeFiles/edit_cache.dir
+/home/hermes/Documents/Workspace/MyLearning/SDLRe/bin/lib/CMakeFiles/rebuild_cache.dir
+/home/hermes/Documents/Workspace/MyLearning/SDLRe/bin/src/CMakeFiles/SDLRE.dir
+/home/hermes/Documents/Workspace/MyLearning/SDLRe/bin/src/CMakeFiles/test.dir
+/home/hermes/Documents/Workspace/MyLearning/SDLRe/bin/src/CMakeFiles/edit_cache.dir
+/home/hermes/Documents/Workspace/MyLearning/SDLRe/bin/src/CMakeFiles/rebuild_cache.dir
+/home/hermes/Documents/Workspace/MyLearning/SDLRe/bin/test/CMakeFiles/test.dir
+/home/hermes/Documents/Workspace/MyLearning/SDLRe/bin/test/CMakeFiles/edit_cache.dir
+/home/hermes/Documents/Workspace/MyLearning/SDLRe/bin/test/CMakeFiles/rebuild_cache.dir

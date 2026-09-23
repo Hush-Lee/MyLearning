@@ -1,0 +1,57 @@
+182                                                                                   第7章“” muduo 编程示例
+
+注意 TcpConnection 对象表示“一次”TCP 连接，连接断开之后不能重建。
+TcpClient 重试之后新建的连接会是另一个 TcpConnection 对象。
+
+程序的运行结果如下 (有折行 )，假设 time server 运行在本机:
+
+$ ./Simple_timeclient 127.0.0.1
+2011-02-02 904:160:35.181717 4296 INFO pid = 4296 - timeclient.cc:71
+2011-02-02 04:10:35.183668 4296 INFO TcpClient: :connect[TimeClient] -
+
+connecting to 127.0.0.1:2037 - TcpClient.cc:60
+2011-02-02 04:10:35.185178 4296 INFO 127.0.0.1:40960 -> 127.0.0.1:2037
+
+is UP - timeclient.cc:39
+2011-02-02 04:10:35.185279 4296 INFO Server time = 1296619835，
+
+2011-02-02 04:10:35.000006 - timeclient.cc:56
+2011-62-02 04:10:35.185354 4296 INFO 127.0.0.1:40960 -> 127.0.0.1:2037
+
+is DOWN -~ timeclient.cc:39
+
+echo
+
+前面几个协议都是单向接收或发送数据，echo 是我们遇到的第一个双向的协议:
+服务端把客户端发过来的数据原封不动地传回去。它只需要关注“三个半事件”中的
+“消息/数据到达”事件，事件处理函数已在 p. 139 列出，这里复制一遍。
+
+examples/simple/echo/echocc
+33 void EchoServer: :onMessage(const muduo: :net: :TcpConnectionPtr& conn，
+
+34                                          muduo: :net::Bufferx buf ，
+35                            muduo: :Timestamp time)
+36 {
+
+37     muduo: :String msg(buf->retrieveAl1AsString());
+38   LOG_INFO << conn->name() << ”echo ”<< msg.size() << ”bytes，”
+
+39          <<“data received at ”<< time.toString();
+40       conn->send(msg) ;
+41 】}
+
+examples/simple/echoyechocc
+
+这段代码实现的不是行回显 (line echo ) 服务，而是有一点数据就发送一点数
+据。这样可以避免客户端恶意地不发送换行字符，而服务端又必须缓存已经收到的数
+据，导致服务器内存暴涨。但这个程序还是有一个安全漏洞，即如果客户端故意不断
+发送数据，但从不接收，那么服务端的发送缓冲区会一直堆积，导致内存暴涨。解决
+办法可以参考下面的 chargen 协议，或者在发送缓冲区累积到一定大小时主动断开连
+接。一般来说，非阻塞网络编程中正确处理数据发送比接收数据要困难，因为要应对
+对方接收缓慢的情况。
+
+练习1: 修改 Echoserver: :onMessage() ，实现大小写互换。
+练习2: 修改 EchoServer: :onMessage() ，实现 ROT13 加密 1。
+1 http//en wikipedia.org/wiki/ROT13
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

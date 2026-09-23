@@ -1,0 +1,3 @@
+{
+    "database": "pgsql:host=codecompass-pg;port=5432;database=codecompass;user=codecompass;password=codecompass"
+}

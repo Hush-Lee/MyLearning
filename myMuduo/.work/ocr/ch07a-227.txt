@@ -1,0 +1,42 @@
+74 muduo Buffer 类的设计与使用                                                                       209
+
+线程安全? ”muduo: :net: :Buffer 不是线程安全的 (其安全性跟 std: :vector 相
+同 )，这么设计的理由如下:
+
+。 对于 inputbuffer，onMessage() 回调始终发生在该 TcpConnection 所属的那个
+IO 线程，应用程序应该在 onMessage() 完成对 input buffer 的操作，并且不要
+把 inputbuffer 暴露给其他线程。这样所有对 input buffer 的操作都在同一个线
+程，Buffer class 不必是线程安全的。
+
+。 对于 output buffer，应用程序不会直接操作它，而是调用 TcpConnec-
+tion: :send() 来发送数据，后者是线程安全的。
+
+代码中用 EventLoop: :assertInLoopThread() 保证以上假设成立。
+
+如果 TcpCconnection: :send() 调用发生在该 TcpConnection 所属的那个 IO 线程，
+那么它会转而调用 TcpConnection: :sendInLoop() ，sendInLoop() 会在当前线程 (也
+就是 IO 线程 ) 操作 output buffer; 如果 TcpConnection: :send() 调用发生在别的
+线程，它不会在当前线程调用 sendInLoop() ，而是通过 EventLoop: :runInLoop() 把
+sendInLoop() 函数调用转移到 IO 线程 (听上去颇为神奇? )，这样 sendInLoop() 还
+是会在 IO 线程操作 output buffer，不会有线程安全问题。当然，跨线程的函数转移
+调用涉及函数参数的跨线程传递，一种简单的做法是把数据拷贝一份，绝对安全。
+
+另一种更为高效的做法是用 swap()。这就是为什么 TcpConnection: :send() 的
+某个重载以 Bufferx 为参数，而不是 const Buffer&，这样可以避免拷贝，而用
+Buffer: :swap() 实现高效的线程间数据转移。( 最后这点，仅为设想，暂未实现。目
+前仍然以数据拷贝方式在线程间传递，略微有些性能损失。 )
+
+7.4.4 _ Buffer 的数据结构
+
+Buffer 的内部是一个 std: :vector<char>，它是一块连续的内存。此外，Buffer
+有两个 data member，指向该 vector 中的元素。这两个 index 的类型是 int，不是
+char*, 目的是应对迭代器失效。 muduo Buffer 的设计参考了 Netty 的 ChannelBuffer
+和1libevent 1.4.x 的 evbuffer。不过，其 Prependable 可算是一点“微创新"。
+
+在介绍 Buffer 的数据结构之前，先简单说一下后面示意图中表示指针或下标的
+箭头所指位置的具体含义。对于长度为 10 的字符串“Chen Shuo\n"，如果 P0 指向第
+0个字符 (白色区域的开始 )，P1 指向第 5个字符 〈灰色区域的开始 )，P2 指向'\n'
+之后的那个位置 (通常是 end() 迭代器所指的位置 )，那么精确的画法如图 7-3 的左
+图所示，简略的画法如图 7-3 的右图所示，后文都采用这种简略画法。
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

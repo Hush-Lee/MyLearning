@@ -1,0 +1,52 @@
+1.14 Observer 之订                                                                                                                                  29
+
+现在的语言一般可以绕过 Observer 模式的限制，比如 Java 可以用匿名内部类，
+Java 8 用 Closure，C# 用 delegate，C++ 用 boost: :function/ boost::bindz2o 。
+
+在 C++ 里为了替换 Observer，可以用 Signal/Slots，我指的不是 QT 那种靠语
+言扩展的实现，而是完全靠标准库实现的 thread safe 、race condition free、thread
+contention free 的 Signal/Slots，并且不强制要求 shared_ptr来管理对象，也就是说
+完全解决了 $1.8 列出的 Observer 遗留问题。这会用到 $2.8 介绍的“借 shared_ptr
+实现 copy-on-write”技术。
+
+在 C++ll 中，借助 variadic template，实现最简单 〈trivial ) 的一对多回调可谓
+不费吹灰之力，代码如下。
+
+recipes/thread/9ignalSlotTriviaLh
+temp1late<typename Signature>
+
+Class SignalTrivial;
+
+// NOT thread safe !!!
+template <typename RET，typename . . .ARGS>
+class SignalTrivial<RET(ARGS. ..)>
+
+{
+public:
+typedef std: :function<void (ARGS...)> Functor;
+
+void connect(Functor&& func)
+
+{
+functors_.push_back(std: :forward<Functor>(func) ) ;
+}
+void cal1(ARGS&&... args)
+{
+for (const Functor& f: functors_)
+蜂
+Fargsasesy;
+】
+】}
+private :
+std: :Vector<Functor> functors_;
+};
+
+recipes/thread/SignalslotTriviaLh
+
+我们不难把以上基本实现扩展为线程安全的 Signal/Slots，并且在 Slot 析构时
+自动 unregister。有兴趣的读者可仔细阅读完整实现的代码 ( recipes/thread/Signalsloth )。
+
+20见S115“以boost::function 和boost::bind 取代虚函数”", 还有备岩的《functionVbind 的救赎 (上 )
+{ http:Wblogcsdn.netymyaryarticle/details/5928531 )。
+
+Linux 多线程服务端编程: 使用 muduo C++ 网络库

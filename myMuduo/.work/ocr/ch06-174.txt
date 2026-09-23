@@ -1,0 +1,51 @@
+156                                                                             第6章 ”muduo 网络库简介
+
+CPU 使用率对比〈 百分比是 top(1) 显示的数值 ):
+
+。 10 000 并发连接，4 workers/threads，muduo 是4x 83%，Nginx 是4x 75%
+。 1000 并发连接，4 workers/threads，muduo 是4x 85%，Nginx 是4x78%
+
+初看起来 Nginx 的 CPU 使用率略低，但是实际上二者都已经把 CPU 资源耗尽
+了。与 CPU benchmark 不同，涉及 IO 的 benchmark 在满负载下的 CPU 使用率不
+会达到 100%，因为内核要占用一部分时间处理 IO。这里的数值差异说明 muduo 和
+Nginx 在满负荷的情况下，用户态和内核态的比重略有区别。
+
+测试结果显示 muduo 多数情况下略快，Nginx 和 muduo 在合适的条件下 qps
+(每秒请求数 ) 都能超过 10 万。值得说明的是，muduo 没有实现完整的 HTTP 服
+务器，而只是实现了满足最基本要求的 HTTP 协议，因此这个测试结果并不是说明
+muduo 比 Nginx 更适合用做 httpd，而是说明 muduo 在性能方面没有犯低级错误。
+
+6.5.4 muduo 与 ZeroMQ 的延迟对比
+
+本节我们用 ZeroMQ 自带的延迟和吞吐量测试 二 与 muduo 做一对比，muduo
+代码位于 examples/zeromq/。测试的内容很简单，可以认为是 $6.5.1 Ping Pong 测试的
+翻版，不同之处在于这里的消息的长度是固定的，收到完整的消息再 echo 回发送方，
+如此往复。测试结果如图 6-10 所示，横轴为消息的长度，纵轴为单程延迟 (微秒 )。
+可见在消息长度小于 16KiB 时，muduo 的延迟稳定地低于 ZeroMQ。
+
+muduo vs. ZeroMQ latency on GbE
+
+350.0
+
+250.0 |;
+200.0 |
+
+150.0  }一
+
+Average latency [us]
+lower is better
+
+1000
+
+50.0      一           -    一
+0.0    人                      一-一-一
+1|12|4]|8116|3|64|128]2561512|lk|l zk 4k| ask l6kl
+
+一一muduo 43.2 43.1 43.1 43.6 443 447| 118 | 本加| 133 | 149 165 181 3154 230 |
+-可-ZeroMQ| 62.2 | 1618| 61.9| 62.4 | 62.8 E9 138 | | 149 | 155 154 | 172 | 193 206 182 ?89 | |
+
+图 6-10
+
+天 httpV/wwwzeromq.orq/resultsperf-howto
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

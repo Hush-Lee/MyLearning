@@ -1,0 +1,42 @@
+2.3 ”不要用读写锁和信号量                                                                                               43
+
+注意到 countDownLatch: :countDown() 使用的是 condition::notifyAll()，而前面
+P. 41 的 enqueue() 使用的是 condition: :notify()，这都是有意为之。请读者思考，如
+果交换两种用法会出现什么情况?
+
+互斥器和条件变量构成了多线程编程的全部必备同步原语，用它们即可完成任何
+多线程同步任务，二者不能相互替代。2 我认为应该精通这两个同步原语的用法，先
+学会编写正确的、安全的多线程程序，再在必要的时候考虑用其他“高技术”手段提
+高性能，如果确实能提高性能的话。千万不要连 mutex 都还没学会、用好,一上来就
+考虑 lock-free 设计28。
+
+2.3 ”不要用读写锁和信号量
+
+读写锁 ( Readers-Writer lock，简写为 rwlock ) 是个看上去很美的抽象，它明确
+区分了 read 和 write 两种行为。
+
+初学者常干的一件事情是，一见到某个共享数据结构频繁读而很少写，就把
+mmutex 替换为 rwlock。甚至首选 rwlock 来保护共享状态，这不见得是正确的。2
+
+。 从正确性方面来说，一种典型的易犯错误是在持有 read lock 的时候修改了共
+享数据。这通常发生在程序的维护阶段，为了新增功能，程序员不小心在原来
+read lock 保护的函数中调用了会修改状态的函数。这种错误的后果跟无保护并
+发读写共享数据是一样的。
+。 从性能方面来说，读写锁不见得比普通 mutex 更高效。无论如何 reader lock 加
+锁的开销不会比 mutex lock 小，因为它要更新当前 reader 的数目。如果临界区
+很小3，锁竞争不激烈，那么 mutex 往往会更快。见 $1.9 的例子。
+。reader lock 可能允许提升(upgrade ) 为 writer lock，也可能不允许提升3。考
+虑 8$2.1.1 的 post() 和 traverse() 示例，如果用读写锁来保护 foos 对象，那么
+post() 应该持有写锁，而 traverse() 应该持有读锁。如果人允许把读锁提升为
+写锁，后果跟使用 recursive mutex 一样，会造成欠代器失效，程序裔溃。如果
+不允许提升，后果跟使用 non-recursive mutex 一样，会造成死锁。我宁愿程序
+死锁，留个“全尸”好查验。
+2 就像与非门和了D 触发器构成了数字电路设计所需的全部基础元件一样，用它们可以完成任何组合和同
+步时序逻辑电路设计。
+28 httpypwwwdrdobbs.comycppylock-free-code-a-false-sense-of-security/210600279
+2 [RWC] “Be wary of readers/Vwriter locks.”
+
+30 在多线程编程中，我们总是设法缩短临界区 ，不是吗?
+3引 Pthreads rwlock 不允许提升。
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

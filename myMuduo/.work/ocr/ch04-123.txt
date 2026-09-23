@@ -1,0 +1,47 @@
+411 Linux 新增系统调用的启示                                                                    105
+
+4.11 Linux 新增系统调用的启示
+
+本节的内容源自我的一篇同名博客 笃，省略了 signalfd、timerfd、eventfd 等
+内容，对此感兴趣的读者可阅读原文。
+
+大致从 Linux 内核 2.6.27 起，凡是会创建文件描述符的 syscall 一般都增加了额
+外的 flags 参数，可以直接指定 0_NONBLOCK 和 FD_CLOEXEC，例如:
+
+ee accept4 -2.0.28
+
+ee。 eventfd2 - 2.0.27
+
+e inotify_init1 -2.6.27
+e pipe2 - 2.6.27
+
+e Signalfd4 - 2.6.27
+
+e timerfd_create - 2.60.25
+
+以上6个 syscall，除了最后一个是 2.6.25 的新功能，甚余的都是增强原有的调用，把
+数字尾号去掉就是原来的 syscall。
+
+O_NONBLOCK 的功能是开启“非阻塞 IO”，而文件描述符默认是阻塞的。这些创建
+文件描述符的系统调用能直接设定 0_NONBLOCK 选项，其或许能反映当前 Linux (服
+务端) 开发的风向，即我在 $3.3 里推荐的 one loop Per thread + (non-blocking IO
+with IO multiplexing )。从这些内核改动来看，non-blocking IO 已经主流到让内核
+增加 syscall 以节省一次 fcnt1(2) 调用的程度了。
+
+另外，以下新系统调用可以在创建文件描述符时开启 FD_CLOEXEC 选项:
+
+e dup3 - 2.6.27
+e epol1l_create1 - 2.6.27
+e Socket - 2.6.27
+
+FD_CLOEXEC 的功能是让程序 exec() 时，进程会自动关闭这个文件描述符。而文
+件描述默认是被子进程继承的 〈这是传统 Unix 的一种典型 IPC，比如用 pipe(2) 在
+父子进程间单向通信 )。
+
+以上8个新 syscall 都允许直接指定 FD_CLOEXEC，或许说明 fork() 的主要目的
+已经不再是创建 worker Process 并通过共享的文件描述符和父进程保持通信，而是
+像 Windows 的 CreateProcess 那样创建“干净”的进程 (fork() 之后立刻 exec() )，
+
+饶 http://blog.csdnunet/Solstice/article/detail%5327881
+
+Linux 多线程服务端编程: 使用 muduo C++ 网络库

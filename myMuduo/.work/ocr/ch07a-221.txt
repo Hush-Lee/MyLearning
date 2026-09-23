@@ -1,0 +1,69 @@
+73 Boost.Asio 的聊天服务器                                                                            203
+
+95
+96
+97
+98
+99
+100
+101
+102
+103
+104
+105
+
+std::string linei
+while (std: :getline(std::cin，lLine))
+攻
+client.write(line);
+了
+
+client.disconnect();
+
+】
+
+else
+
+{
+printf("Usage: %s host_ip port\n"，argv[6]);
+
+】
+】
+
+examples/asio/chat/client.cC
+
+C92 ChatClient 使用 EventLoopThread 的 EventLoop，而不是通常的主线程的
+
+EventLoop。AC97 发送数据行。
+
+简单测试
+
+打开三个命令行窗口 ，在第一个窗口运行:
+$ ./Vasio_chat_server 3000
+
+在第二个窗口运行:
+$ ./Vasio_chat_client 127.0.0.1 3600
+
+在第三个窗口运行同样的命令:
+$ ./asio_chat_client 127.0.0.1 3000
+
+这样就有两个客户端进程参与聊天。在第二个窗口里输入一些字符并回车,字符
+
+会出现在本窗口和第三个窗口中。
+
+代码示例中还有另外三个 server 程序，都是多线程的，详细介绍在 P. 260。
+
+e Server threaded:cc 使用多线程 TcpServer，并用 mutex 来保护共享数据。
+
+。 Server threaded_ efficient'cc 对共享数据以 $2.8 “借 shared_ptr 实现 copy-on-write”
+的手法来降低锁竞争。
+
+。 server threaded highperformance:cc 采用 thread local 变量，实现多线程高效转发，这
+个例子值得仔细阅读理解。
+
+8$78 会介绍 muduo 中的定时器，并实现 Boost.Asio 教程中的 timer2~5 示例，
+
+以及带流量统计功能的 discard 和 echo 服务器〈来自 Java Netty )。流量等于单位时
+间内发送或接收的字节数，这要用到定时器功能。
+
+Linux 多线程服务端编程: 使用 muduo C++ 网络库

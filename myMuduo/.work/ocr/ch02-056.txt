@@ -1,0 +1,70 @@
+17
+18
+19
+20
+21
+
+23
+24
+25
+26
+
+38                                                                                                 第2章 ”线程同步精要
+
+void print() const __attribute__((noinline))
+
+{
+
+muduo: :MutexLockGuard lock(mutex_);
+es
+
+】
+
+private:
+mutable muduo: :MutexLock mutex_;
+
+下
+
+Inventory class 还有一个功能是打印全部已知的 Request 对象。Inventory: :
+printAl1() 里的逻辑单独看是没问题的，但是它有可能引发死锁。
+
+void Inventory: :printAl1() const
+
+{
+
+muduo: :MutexLockGuard lock(mutex_);
+sleep(1); // 为了容易复现死锁，这里用了迈时
+for (std: :set<Requestx>: :const_iterator it = requests_.begin();
+it != requests_.end();
+小HE》
+二
+(Cx*it)->print();
+】
+printf("Inventory: :printAl1() unlockedNn");
+
+}
+下面这个程序运行起来发生了死锁:
+
+void threadFunc()
+
+Requestx* req = new Request;
+req->process() ;
+delete req;
+
+】}
+
+int main()
+{
+muduo: :Thread thread(threadFunc ) ;
+thread .start();
+usleep(506 * 1000);    // 为了让另一个线程等在前面第 14 行的 sleep() 上。
+g_inventory.printAl1();
+thread. join() ;
+
+通过 gdb 查看两个线程的函数调用栈，我们发现两个线程都等在 mutex 上
+(__111_lock_wait )，估计是发生了死锁。因为一个程序中的线程一般只会等在
+condition variable 上，或者等在 epoll_wait 上 (P. 73 )。
+
+$ gdb ./Vmutual_deadlock core
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库

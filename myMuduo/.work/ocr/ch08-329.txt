@@ -1,0 +1,56 @@
+8.6 ”TcpConnection 断开连接                                                                                                    311
+
+TcpServer 的改动
+TcpServer 向 TcpConnection 注册 Closecallback，用于接收连接断开的消息。
+
+reactor/s06/TCpServercC
+50 void TcpServyer: :newConnection(int sockfd，const InetAddress& peerAddr)
+51 攻
+
+此处省略没有变化的代码。
+
+TcpConnectionPtr conn(
+new TcpConnection(1loop_，connName，sockfd，1lLocalAddr，peerAddr) ) ;
+
+connections_[connName] = conn;
+conn->setConnectionCcallback(CconnectionCallback_) ;
+conn->setMessageCallback(messageCallback_) ;
+
++ conn->setCloseCallback(
+
+十      boost: :bind(&TcpServer: :removeConnection，this，_1));
+conn->connectEstablished();
+
+zz8838828
+
+Teactor/s06/TcpServercC
+
+通常 TcpServer 的生命期长于它建立的TcpConnection, 因此不用担心 TcpServer
+对象失效。在 muduo 中，Tcpserver 的析构函数会关闭连接，因此也是安全的。
+
+TcpServer: :removeConnection() 把 conn 从 ConnectionMap 中移除。这时 Tcp-
+Connection 已经是命悬一线: 如果用户不持有 TcpConnectionPtr 的话，conn 的引用
+计数已降到 1。注意这里一定要用 EventLoop: :queueInLoop() ，否则就会出现 P. 274
+讲的对象生命期管理问题。另外注意这里用 boost: :bind 让 TcpCconnection 的生命期
+长到调用 connectDestroyed() 的时刻。
+
+reactor/s06/TcpServercc
+73 void TcpServer: :removeConnection(const TcpConnectionPtr& conn)
+74 攻
+75       loop_->assertInLoopThread();
+76   LOG_INFO << “TcpServer: : removeConnection [”<< name_
+77          << "] - connection ”<< conn->name() ;
+78   size_t n = connections_.erase(conn->name());
+79   assert(n == 1); (void)n;
+80   1oop_->queueInLoop(
+81            boost: :bind(&TcpConnection: :connectDestroyed，conn) ) ;
+82 】
+reactor/s06/TcpSeryercc
+
+思考并验证: 如果用户不持有 TcpConnectionPtr, 那么 TcpConnection 对象究竟
+在什么时候析构?
+
+有兴趣的读者可以单步跟踪连接断开的流程，s06/test8.cc 不会陷人busy loop。目
+前的做法不是最简洁的, 但是可以几乎原封不动地用到多线程 TcpServer 中 (88.10 )。
+
+Linux 多线程服务端编程: 使用muduo C++ 网络库
