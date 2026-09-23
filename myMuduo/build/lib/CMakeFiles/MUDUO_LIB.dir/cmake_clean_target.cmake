@@ -1,3 +1,0 @@
-file(REMOVE_RECURSE
-  "libMUDUO_LIB.a"
-)

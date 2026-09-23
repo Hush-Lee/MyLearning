@@ -1,1 +1,0 @@
-/usr/bin/c++ -g -Wl,--dependency-file=CMakeFiles/myMuduo.dir/link.d CMakeFiles/myMuduo.dir/main.cpp.o -o myMuduo

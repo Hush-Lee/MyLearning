@@ -1,0 +1,24 @@
+# Added by Hush-Lee @ 2026-09-23
+# ---------------------------------------------------------------------------
+# 说明：本仓库是 MyLearning 单仓（monorepo），根目录下并排放着 myMuduo / sdb /
+# VulkanDemo 等多个学习项目。下面的规则**只作用于 myMuduo/**，不波及其他项目。
+#
+# 为什么规则写在这里而不是 myMuduo/.gitignore：
+#   myMuduo/ 目录本身的属主是 uid 960、权限 755，当前用户(1000)对目录无写权限，
+#   无法在该目录下新建文件。等所有权改回 1000 后，可以把下面这段搬进
+#   myMuduo/.gitignore 并把路径前缀去掉。
+#
+# 另注：myMuduo/ 下原本有个 .gitignor（少了结尾的 e），git 从不读取它，
+#   所以 build/ 与 .cache/ 一直被当作普通文件跟踪。该文件已从索引移除。
+# ---------------------------------------------------------------------------
+
+# ===== myMuduo 构建产物 =====
+# 每次 cmake 都会重写，且含 *.o / *.a / 可执行文件，不应入库
+myMuduo/build/
+
+# ===== myMuduo 下的隐藏文件 / 隐藏目录（任意层级）=====
+# 覆盖 .cache(clangd 索引) / .work(OCR tessdata、临时脚本) / .workbuddy(本地记忆)
+# / .kdev4(IDE) / .codecompass-workspace / .gitignor 等全部点开头条目
+myMuduo/**/.*
+# 例外：真正的忽略规则文件本身要保留（目前它在上层，这条为将来搬移留后路）
+!myMuduo/.gitignore

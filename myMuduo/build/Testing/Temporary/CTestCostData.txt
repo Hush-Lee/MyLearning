@@ -1,3 +1,0 @@
-http_test 0 0
----
-http_test
