@@ -1,0 +1,13 @@
+[Unit]
+Description=每天扫描一次，把命中文件移进待删除区
+
+[Timer]
+# 每天 03:10 跑（可改，见下方注释）
+OnCalendar=*-*-* 03:10:00
+# 关机错过的话，下次开机补跑一次
+Persistent=true
+# 随机错峰，避免多台机器同时打磁盘
+RandomizedDelaySec=10min
+
+[Install]
+WantedBy=timers.target

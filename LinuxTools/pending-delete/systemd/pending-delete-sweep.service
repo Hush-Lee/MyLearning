@@ -1,0 +1,12 @@
+[Unit]
+Description=pending-delete: 扫描配置目录并移进待删除区
+Documentation=file:%h/.local/bin/pending-delete
+
+[Service]
+Type=oneshot
+Environment=HOME=%h
+ExecStart=%h/.local/bin/pending-delete sweep
+
+# 注意：不能加 ProtectHome=read-only —— mv 需要对源目录的写权限
+NoNewPrivileges=yes
+PrivateTmp=yes

@@ -1,0 +1,9 @@
+{
+  "name": "myllm",
+  "version": "0.1.0",
+  "description": "Learning deep learning with Modern C++ (following the book Deep Learning with Modern C++)",
+  "dependencies": [
+    "eigen3"
+  ],
+  "builtin-baseline": "b61d33065508ba0d5e393206abb3cb2366299699"
+}

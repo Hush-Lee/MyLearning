@@ -1,0 +1,11 @@
+[Unit]
+Description=pending-delete: 清空待删除区里超过保留期的批次
+Documentation=file:%h/.local/bin/pending-delete
+
+[Service]
+Type=oneshot
+Environment=HOME=%h
+ExecStart=%h/.local/bin/pending-delete purge
+
+NoNewPrivileges=yes
+PrivateTmp=yes

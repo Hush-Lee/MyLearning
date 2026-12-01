@@ -1,0 +1,11 @@
+[Unit]
+Description=每天清一次待删除区里超过保留期的批次
+
+[Timer]
+# 放在 sweep 之后 20 分钟，保证同一天新进来的批次不会立刻被判过期
+OnCalendar=*-*-* 03:30:00
+Persistent=true
+RandomizedDelaySec=10min
+
+[Install]
+WantedBy=timers.target

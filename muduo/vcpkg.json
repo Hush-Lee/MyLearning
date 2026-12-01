@@ -1,0 +1,6 @@
+{
+  "name": "muduo",
+  "version": "1.0.0",
+  "description": "C++23 muduo-style network library scaffold using C++ modules",
+  "dependencies": []
+}

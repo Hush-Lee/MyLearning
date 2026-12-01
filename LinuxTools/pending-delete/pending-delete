@@ -1,0 +1,231 @@
+#!/usr/bin/env bash
+#
+# pending-delete —— 两段式延迟删除
+#
+#   sweep   按配置扫描目录，把命中文件移进「待删除区」（保留目录结构）
+#   purge   清掉待删除区里超过保留期的批次
+#   status  列出待删除区现有批次及其年龄
+#
+# 之所以分两段：sweep 只是 mv，误判了还能原样捞回来；真正不可撤销的 rm
+# 由 purge 在 RETENTION_DAYS 天之后才做。
+#
+set -euo pipefail
+
+# ─────────────────────────────────────────────────────────────
+# 要改的就是这一段
+# ─────────────────────────────────────────────────────────────
+RETENTION_DAYS="${RETENTION_DAYS:-7}"       # purge：待删除区里放多少天才真删（要求：7 天）
+MIN_AGE_DAYS="${MIN_AGE_DAYS:-3}"           # sweep：文件至少多少天没改动才移走；0 = 不筛年龄（要求：3 天）
+PRUNE_EMPTY_DIRS="${PRUNE_EMPTY_DIRS:-1}"   # sweep：移完文件后是否顺手删掉空目录（1/0）
+DRY_RUN="${DRY_RUN:-0}"                     # 1 = 只打印不执行
+
+CONFIG="${PENDING_DELETE_CONFIG:-${XDG_CONFIG_HOME:-$HOME/.config}/pending-delete/dirs.conf}"
+PENDING_DIR="${PENDING_DELETE_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/pending-delete}"
+LOCK="${PENDING_DELETE_LOCK:-${XDG_RUNTIME_DIR:-/tmp}/pending-delete.lock}"
+
+# ─────────────────────────────────────────────────────────────
+PROG=${0##*/}
+log()  { printf '%s [%s] %s\n' "$(date '+%F %T')" "$1" "${2-}"; }
+die()  { log ERROR "$*"; exit 1; }
+debug() { [[ $DRY_RUN == 1 ]] && log "DRY-RUN" "$*"; return 0; }
+
+# 配置里只做 ~ 展开，其余按字面量处理
+expand_tilde() { local p=$1; printf '%s' "${p/#\~/$HOME}"; }
+
+# 只裁掉首尾空白，保留名字内部的空格（"Telegram Desktop" 不能被切成 "Telegram"）
+trim() {
+    local s=$1
+    s=${s#"${s%%[![:space:]]*}"}
+    while [[ $s == *[[:space:]] ]]; do s=${s%[[:space:]]}; done
+    printf '%s' "$s"
+}
+
+# 解析配置文件，逐段回调
+#   回调参数：$1 = 目录，其余 = 该目录的 ignore 规则
+parse_config() {
+    local cb=$1 file=$2
+    local line dir="" raw
+    local -a ign=()
+
+    flush() { [[ -n $dir ]] && "$cb" "$dir" "${ign[@]:-}"; }
+    while IFS= read -r line || [[ -n $line ]]; do
+        line=${line%%$'\r'}                       # 容忍 CRLF
+        [[ $line =~ ^[[:space:]]*$ ]] && continue  # 空行
+        [[ $line =~ ^[[:space:]]*# ]] && continue  # 注释行
+        if [[ $line =~ ^[[:space:]] ]]; then
+            raw=$(trim "$line")
+            [[ -n $dir ]] && ign+=("$raw")
+        else
+            flush || true
+            dir=$line
+            ign=()
+        fi
+    done <"$file"
+    dir=${dir:-}
+    flush || true
+}
+
+# ── sweep ────────────────────────────────────────────────────
+sweep_one() {
+    local d=$1; shift
+    local -a ign=("$@")
+    [[ ${ign[0]:-} == "" ]] && ign=()
+
+    local dir; dir=$(expand_tilde "$d")
+    if [[ ! -d $dir ]]; then
+        log WARN "跳过（不是目录或不存在）: $dir"
+        return 0
+    fi
+    # 别把自己吞了
+    if [[ $(cd "$dir" && pwd -P) == "$(cd "$PENDING_DIR" 2>/dev/null && pwd -P)" ]]; then
+        log WARN "跳过（就是待删除区本身）: $dir"
+        return 0
+    fi
+
+    log INFO "扫描 $dir ${ign:+(忽略: ${ign[*]})}"
+
+    local -a expr=(-mindepth 1)
+    expr+=('(' -path "$PENDING_DIR" -prune ')')
+    expr+=(-o)
+    if ((${#ign[@]})); then
+        local first=1 p
+        for p in "${ign[@]}"; do
+            ((first)) || expr+=(-o)
+            first=0
+            if [[ $p == */* ]]; then
+                expr+=('(' -path "$dir/$p" -prune ')')
+            else
+                expr+=('(' -name "$p" -prune ')')
+            fi
+        done
+        expr+=(-o)
+    fi
+    if ((MIN_AGE_DAYS > 0)); then
+        expr+=('(' -type f -mtime +$((MIN_AGE_DAYS - 1)) -print0 ')')
+    else
+        expr+=('(' -type f -print0 ')')
+    fi
+
+    local -a hits=()
+    mapfile -d '' -t hits < <(find "$dir" "${expr[@]}" 2>/dev/null || true)
+    ((${#hits[@]})) || { log INFO "  无命中"; return 0; }
+
+    local slug; slug=$(basename "$dir")
+    local batch="$PENDING_DIR/$STAMP/$slug"
+    local f rel dest n=0
+    for f in "${hits[@]}"; do
+        rel=${f#"$dir"/}
+        dest="$batch/$rel"
+        if [[ $DRY_RUN == 1 ]]; then
+            debug "  将移动 $f -> $dest"
+            ((++n))
+            continue
+        fi
+        mkdir -p -- "$(dirname -- "$dest")"
+        if [[ -e $dest ]]; then          # 同名冲突，加后缀而不是覆盖
+            local i=1
+            while [[ -e ${dest}.$i ]]; do ((++i)); done
+            dest="$dest.$i"
+        fi
+        if mv -- "$f" "$dest" 2>/dev/null; then
+            ((++n))
+        else
+            log WARN "  移动失败，跳过: $f"
+        fi
+    done
+
+    if ((PRUNE_EMPTY_DIRS == 1)) && [[ $DRY_RUN == 0 ]]; then
+        find "$dir" -mindepth 1 -type d -empty -delete 2>/dev/null || true
+    fi
+
+    local tag=""; [[ $DRY_RUN == 1 ]] && tag="（dry-run，未实际移动）"
+    log INFO "  移走 $n 个文件$tag -> $batch"
+}
+
+sweep() {
+    [[ -f $CONFIG ]] || die "配置文件不存在: $CONFIG"
+    STAMP=$(date '+%Y%m%d-%H%M%S')
+    [[ $DRY_RUN == 0 ]] && mkdir -p -- "$PENDING_DIR"
+    parse_config sweep_one "$CONFIG"
+}
+
+# ── purge ────────────────────────────────────────────────────
+purge() {
+    [[ -d $PENDING_DIR ]] || { log INFO "待删除区不存在，跳过: $PENDING_DIR"; return 0; }
+    if ((RETENTION_DAYS <= 0)); then
+        log WARN "RETENTION_DAYS=$RETENTION_DAYS，按保护策略不删除任何东西"
+        return 0
+    fi
+    local -a victims=()
+    mapfile -d '' -t victims < <(find "$PENDING_DIR" -mindepth 1 -maxdepth 1 \
+                                      -mtime +$((RETENTION_DAYS - 1)) -print0 2>/dev/null || true)
+    ((${#victims[@]})) || { log INFO "没有超过 ${RETENTION_DAYS} 天的批次"; return 0; }
+
+    local e
+    for e in "${victims[@]}"; do
+        if [[ $DRY_RUN == 1 ]]; then
+            debug "将删除 $e"
+            continue
+        fi
+        if rm -rf -- "$e"; then
+            log INFO "已删除 $e"
+        else
+            log WARN "删除失败: $e"
+        fi
+    done
+    local tag=""; [[ $DRY_RUN == 1 ]] && tag="（dry-run，未实际删除）"
+    log INFO "purge 完成：${#victims[@]} 个批次，保留期 ${RETENTION_DAYS} 天$tag"
+}
+
+# ── status ───────────────────────────────────────────────────
+status() {
+    echo "配置文件 : $CONFIG"
+    echo "待删除区 : $PENDING_DIR"
+    echo "保留期   : ${RETENTION_DAYS} 天"
+    echo "扫描年龄 : ${MIN_AGE_DAYS} 天（0=不限）"
+    echo
+    if [[ ! -d $PENDING_DIR ]]; then
+        echo "（待删除区为空）"
+        return 0
+    fi
+    printf '%-18s %-6s %s\n' "批次" "天数" "路径"
+    local d days
+    while IFS= read -r d; do
+        days=$(( ( $(date +%s) - $(stat -c %Y "$d") ) / 86400 ))
+        printf '%-18s %-6s %s\n' "$(basename "$d")" "${days}d" "$d"
+    done < <(find "$PENDING_DIR" -mindepth 1 -maxdepth 1 -printf '%p\n' 2>/dev/null | sort)
+}
+
+# ── main ─────────────────────────────────────────────────────
+case ${1-} in
+    -n|--dry-run) DRY_RUN=1; shift ;;
+esac
+
+mkdir -p -- "$(dirname -- "$LOCK")" 2>/dev/null || LOCK=/tmp/pending-delete.lock
+exec 9>"$LOCK"
+if command -v flock >/dev/null 2>&1; then
+    flock -n 9 || { log INFO "已有实例在运行，退出"; exit 0; }
+fi
+
+STAMP=""
+case ${1-} in
+    sweep)  sweep  ;;
+    purge)  purge  ;;
+    status) status ;;
+    *)
+        cat <<EOF
+用法: $PROG [选项] <sweep|purge|status>
+
+  sweep   按 $CONFIG 扫描，把文件移进待删除区
+  purge   删除待删除区里超过 RETENTION_DAYS 天的批次
+  status  查看待删除区现有批次与年龄
+
+选项:
+  -n, --dry-run   只打印不执行
+
+可调变量（环境变量覆盖）:
+  RETENTION_DAYS=$RETENTION_DAYS  MIN_AGE_DAYS=$MIN_AGE_DAYS  PRUNE_EMPTY_DIRS=$PRUNE_EMPTY_DIRS
+EOF
+        exit 1
+        ;;
+esac

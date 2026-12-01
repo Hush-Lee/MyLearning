@@ -1,0 +1,21 @@
+# CMake 构建产物
+build/
+build-*/
+cmake-build-*/
+
+# vcpkg 在 manifest 模式下把依赖安装到构建目录
+vcpkg_installed/
+
+# IDE / clangd
+.cache/
+compile_commands.json
+.vscode/
+.kdev4/
+*.kdev4
+
+# 编译中间文件
+*.o
+*.obj
+*.a
+*.so
+*.exe

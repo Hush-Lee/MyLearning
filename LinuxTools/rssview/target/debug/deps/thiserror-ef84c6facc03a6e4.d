@@ -1,0 +1,14 @@
+/home/hermes/Documents/Workspace/MyLearning/LinuxTools/rssview/target/debug/deps/thiserror-ef84c6facc03a6e4.d: /home/hermes/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/lib.rs /home/hermes/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/aserror.rs /home/hermes/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/display.rs /home/hermes/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/var.rs /home/hermes/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/private.rs /home/hermes/Documents/Workspace/MyLearning/LinuxTools/rssview/target/debug/build/thiserror-2a2ace9117c7add0/out/private.rs
+
+/home/hermes/Documents/Workspace/MyLearning/LinuxTools/rssview/target/debug/deps/libthiserror-ef84c6facc03a6e4.rlib: /home/hermes/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/lib.rs /home/hermes/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/aserror.rs /home/hermes/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/display.rs /home/hermes/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/var.rs /home/hermes/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/private.rs /home/hermes/Documents/Workspace/MyLearning/LinuxTools/rssview/target/debug/build/thiserror-2a2ace9117c7add0/out/private.rs
+
+/home/hermes/Documents/Workspace/MyLearning/LinuxTools/rssview/target/debug/deps/libthiserror-ef84c6facc03a6e4.rmeta: /home/hermes/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/lib.rs /home/hermes/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/aserror.rs /home/hermes/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/display.rs /home/hermes/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/var.rs /home/hermes/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/private.rs /home/hermes/Documents/Workspace/MyLearning/LinuxTools/rssview/target/debug/build/thiserror-2a2ace9117c7add0/out/private.rs
+
+/home/hermes/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/lib.rs:
+/home/hermes/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/aserror.rs:
+/home/hermes/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/display.rs:
+/home/hermes/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/var.rs:
+/home/hermes/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/src/private.rs:
+/home/hermes/Documents/Workspace/MyLearning/LinuxTools/rssview/target/debug/build/thiserror-2a2ace9117c7add0/out/private.rs:
+
+# env-dep:OUT_DIR=/home/hermes/Documents/Workspace/MyLearning/LinuxTools/rssview/target/debug/build/thiserror-2a2ace9117c7add0/out

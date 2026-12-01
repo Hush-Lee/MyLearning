@@ -1,9 +1,32 @@
-list(APPEND flags "-std=c++20")
-
-add_executable(muduo main.cpp)
-include_directories(../include)
-target_compile_options(muduo
-	PRIVATE
-		${flags}
-	)
-
+# Module implementation units for the muduo target.
+# Interface units stay under modules/; implementations live here.
+target_sources(muduo
+    PRIVATE
+        base/timestamp.cpp
+        base/logger.cpp
+        base/currentThread.cpp
+        base/fileUtil.cpp
+        base/logFile.cpp
+        base/asyncLogging.cpp
+        base/threadPool.cpp
+        net/buffer.cpp
+        net/inetAddress.cpp
+        net/socket.cpp
+        net/channel.cpp
+        net/timer.cpp
+        net/timerQueue.cpp
+        net/eventLoop.cpp
+        net/eventLoopThread.cpp
+        net/acceptor.cpp
+        net/tcpConnection.cpp
+        net/tcpServer.cpp
+        net/poller/poller.cpp
+        net/poller/factory.cpp
+        net/poller/epoll/epollPoller.cpp
+        net/poller/poll/pollPoller.cpp
+        net/poller/select/selectPoller.cpp
+        http/httpRequest.cpp
+        http/httpResponse.cpp
+        http/httpContext.cpp
+        http/httpServer.cpp
+)
